@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:Ads_app/core/di/service_locator.dart';
+import 'package:Ads_app/data/model/apis/language_model.dart';
+import 'package:get/get.dart';
+import 'package:Ads_app/core/services/local_storage_service.dart';
+import 'package:Ads_app/core/constants/storage_keys.dart';
+import 'package:Ads_app/data/model/apis/login_request_model.dart';
+import 'package:Ads_app/data/repository/login_repository.dart';
+import 'package:Ads_app/view/screens/main_screen.dart';
+
+class LoginController extends GetxController {
+  LoginController({required this.storage, required this.loginRepository});
+  final LocalStorageService storage;
+  final LoginRepository loginRepository;
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+
+  RxBool showPassword = true.obs;
+  RxBool isLoading = false.obs;
+  RxBool rememberMe = false.obs;
+
+  final RegExp emailReq = RegExp(
+    r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$',
+  );
+
+  @override
+  void onInit() {
+    super.onInit();
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+
+    emailController.text = storage.getEmail();
+    rememberMe.value = storage.getRememberMe();
+  }
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
+
+  void toggleShowPassword() {
+    showPassword.value = !showPassword.value;
+  }
+
+  void toggleRememberMe(bool? value) {
+    if (value != null) {
+      rememberMe.value = value;
+    }
+  }
+
+  void changeLanguage(String culture) async {
+    Get.updateLocale(Locale(culture));
+
+    storage.saveAppLanguage(
+      langModel: LanguageModel(id: "", culture: culture, isActive: true),
+    );
+
+    languageService.refreshAppLanguage();
+  }
+
+  Future<void> login() async {
+    final isValid = formKey.currentState?.validate() ?? false;
+
+    if (!isValid) {
+      Get.snackbar('خطأ', 'يرجى التحقق من البيانات المدخلة');
+      return;
+    }
+
+    isLoading.value = true;
+
+    final result = await loginRepository.login(
+      loginRequest: LoginRequestModel(
+        email: emailController.text.trim(),
+        password: passwordController.text,
+      ),
+    );
+
+    isLoading.value = false;
+
+    result.fold(
+      (errors) {
+        final message = errors.isNotEmpty
+            ? errors.first.message ?? 'حدث خطأ ما'
+            : 'حدث خطأ ما';
+        Get.snackbar('خطأ', message);
+      },
+      (loginData) async {
+        await storage.setAccessToken(value: loginData.accessToken ?? '');
+        await storage.setRefreshToken(value: loginData.refreshToken ?? '');
+
+        if (rememberMe.value) {
+          await storage.setEmail(value: emailController.text.trim());
+        } else {
+          await storage.remove(key: StorageKeys.userEmail);
+        }
+
+        await storage.setRememberMe(value: rememberMe.value);
+        await storage.setLoggedIn(value: true);
+
+        Get.off(() => MainScreen());
+      },
+    );
+  }
+}

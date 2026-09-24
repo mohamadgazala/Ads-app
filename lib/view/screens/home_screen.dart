@@ -1,0 +1,285 @@
+import 'package:flutter/material.dart';
+import 'package:Ads_app/core/colors/app_colors.dart';
+import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/shared/widget/product_card.dart';
+import 'package:Ads_app/shared/widget/widgets.dart';
+import 'package:location/location.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String selectedCity = 'حمص';
+  final List<String> cities = ['حمص', 'دمشق', 'حلب', 'اللاذقية', 'حماة'];
+  late Location location;
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xFFF8F9FA),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 18.0,
+                vertical: 8.0,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 20.r(context),
+                        // backgroundImage: AssetImage('assets/images/profile.png'),
+                      ),
+
+                      SizedBox(width: 15.w(context)),
+
+                      Expanded(
+                        child: Container(
+                          height: 40.w(context),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(25),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 10.r(context),
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Image.asset(
+                                'assets/images/homeimages/location-pin-svgrepo (1) 1.png',
+                                color: Colors.grey,
+                                width: 20.w(context),
+                                height: 20.h(context),
+                              ),
+
+                              SizedBox(width: 5.w(context)),
+
+                              DropdownButtonHideUnderline(
+                                child: DropdownButton<String>(
+                                  value: selectedCity,
+                                  icon: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    color: Colors.grey,
+                                  ),
+                                  style: TextStyle(
+                                    color: AppColors.black,
+                                    fontSize: 11.sp(context),
+                                    fontFamily: 'Cairo',
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                  onChanged: (String? newValue) {
+                                    if (newValue != null) {
+                                      setState(() {
+                                        selectedCity = newValue;
+                                      });
+                                    }
+                                  },
+                                  items: cities.map((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+                                ),
+                              ),
+
+                              Container(
+                                height: 22.h(context),
+                                width: 1.w(context),
+                                color: AppColors.secondary,
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                ),
+                              ),
+
+                              Expanded(
+                                child: TextField(
+                                  decoration: InputDecoration(
+                                    hintText: 'ابحث عن أي شيء تريده...',
+                                    hintStyle: TextStyle(
+                                      fontFamily: 'Cairo',
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.secondary,
+                                      fontSize: 11.sp(context),
+                                    ),
+                                    border: InputBorder.none,
+                                    isDense: true,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(width: 15.w(context)),
+
+                      Container(
+                        width: 40.w(context),
+                        height: 40.h(context),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 10.r(context),
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: IconButton(
+                          icon: Image.asset(
+                            'assets/images/homeimages/notification 1.png',
+                          ),
+                          color: Colors.black87,
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 30.h(context)),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Column(
+                        children: [
+                          CategoryCard(
+                            imagePath: 'assets/images/homeimages/images 2.png',
+                            label: 'إلكترونيات',
+                          ),
+                          SizedBox(height: 20.h(context)),
+                          CategoryCard(
+                            imagePath: 'assets/images/homeimages/images 3.png',
+                            label: 'وظائف',
+                            labelRight: 35,
+                            labelBottom: 6,
+                          ),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          Productgridcard(
+                            imagePath:
+                                'assets/images/homeimages/car-running-on-road-city-600nw-2647951177 1.png',
+                            label: 'سيارات',
+                            adsCount: '182',
+                          ),
+                          SizedBox(height: 20.h(context)),
+                          Productgridcard(
+                            imagePath:
+                                'assets/images/homeimages/image prodact 2.png',
+                            label: 'عقارات',
+                            adsCount: '153',
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 25.h(context)),
+
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 18),
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'أفضل الصفقات القريبة منك',
+                      style: TextStyle(
+                        fontFamily: 'Cairo',
+                        fontSize: 14.sp(context),
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 21.h(context)),
+                  Row(
+                    children: [
+                      ProductCard(
+                        imagePath: 'assets/images/homeimages/download 3.png',
+                        price: '   150',
+                        title: '    حذاء نايك اسود ',
+                      ),
+                      SizedBox(width: 27.w(context)),
+                      ProductCard(
+                        imagePath:
+                            'assets/images/homeimages/Screenshot_20260402_061011_Google 6.png',
+                        price: '   700',
+                        title: '    بلاي ستيشن5',
+                      ),
+                      SizedBox(width: 27.w(context)),
+
+                      ProductCard(
+                        imagePath:
+                            'assets/images/homeimages/Screenshot_20260402_061011_Google 3.png',
+                        price: '   1000',
+                        title: '    كاميرا كانون',
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 25.h(context)),
+
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 18),
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'وصل حديثا',
+                      style: TextStyle(
+                        fontFamily: 'Cairo',
+                        fontSize: 14.sp(context),
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 21.h(context)),
+                  Row(
+                    children: [
+                      ProductCard(
+                        imagePath:
+                            'assets/images/homeimages/m126234-0051_Slide3_landscape-1024x1024 3.png',
+                        price: '   15000',
+                        title: '    ساعة Rolex',
+                      ),
+                      SizedBox(width: 27.w(context)),
+                      ProductCard(
+                        imagePath: 'assets/images/homeimages/download 11.png',
+                        price: '   12000',
+                        title: '    G class brabus',
+                      ),
+                      SizedBox(width: 27.w(context)),
+
+                      ProductCard(
+                        imagePath:
+                            'assets/images/homeimages/2020-cadillac-escalade-001-1567021710 1.png',
+                        price: '   15000',
+                        title: '    escoade 2020 ',
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
