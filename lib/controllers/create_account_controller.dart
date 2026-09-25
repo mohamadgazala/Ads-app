@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:Ads_app/controllers/base_controller.dart';
+import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/data/model/apis/register_request_model.dart';
 import 'package:Ads_app/data/repository/register_repository.dart';
 import 'package:Ads_app/view/screens/login_screen.dart';
 
-class CreateAccountController extends GetxController {
+class CreateAccountController extends BaseController {
   CreateAccountController({
     required this.storage,
     required this.registerRepository,
@@ -22,7 +24,6 @@ class CreateAccountController extends GetxController {
 
   RxBool showPassword = false.obs;
   RxBool showConfirmPassword = false.obs;
-  RxBool isLoading = false.obs;
 
   final RegExp emailReq = RegExp(
     r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$',
@@ -66,7 +67,7 @@ class CreateAccountController extends GetxController {
       return;
     }
 
-    isLoading.value = true;
+    setRxRequestStatus(RequestStatus.loading);
 
     final result = await registerRepository.register(
       registerRequest: RegisterRequestModel(
@@ -77,7 +78,7 @@ class CreateAccountController extends GetxController {
       ),
     );
 
-    isLoading.value = false;
+    setRxRequestStatus(RequestStatus.sucsess);
 
     result.fold(
       (errors) {

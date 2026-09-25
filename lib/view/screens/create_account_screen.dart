@@ -130,7 +130,7 @@ class CreateAccountScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 30.h(context)),
                     Obx(
-                      () => controller.isLoading.value
+                      () => controller.isLoading
                           ? const CircularProgressIndicator()
                           : AppButton(
                               text: 'انشاء الحساب',

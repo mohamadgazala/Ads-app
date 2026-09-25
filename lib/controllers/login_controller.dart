@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:Ads_app/controllers/base_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
+import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:Ads_app/data/model/apis/language_model.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
@@ -8,7 +10,7 @@ import 'package:Ads_app/data/model/apis/login_request_model.dart';
 import 'package:Ads_app/data/repository/login_repository.dart';
 import 'package:Ads_app/view/screens/main_screen.dart';
 
-class LoginController extends GetxController {
+class LoginController extends BaseController {
   LoginController({required this.storage, required this.loginRepository});
   final LocalStorageService storage;
   final LoginRepository loginRepository;
@@ -17,7 +19,6 @@ class LoginController extends GetxController {
   late final TextEditingController passwordController;
 
   RxBool showPassword = true.obs;
-  RxBool isLoading = false.obs;
   RxBool rememberMe = false.obs;
 
   final RegExp emailReq = RegExp(
@@ -69,7 +70,7 @@ class LoginController extends GetxController {
       return;
     }
 
-    isLoading.value = true;
+    setRxRequestStatus(RequestStatus.loading);
 
     final result = await loginRepository.login(
       loginRequest: LoginRequestModel(
@@ -78,7 +79,7 @@ class LoginController extends GetxController {
       ),
     );
 
-    isLoading.value = false;
+    setRxRequestStatus(RequestStatus.sucsess);
 
     result.fold(
       (errors) {
