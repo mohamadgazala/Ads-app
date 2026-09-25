@@ -2,36 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/shared/widget/message_conversation_card.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 
 class MassegScreen extends StatelessWidget {
   MassegScreen({super.key});
 
   final List<Map<String, dynamic>> _conversations = [
     {
-      'name': 'خالد',
-      'message': 'ما هي مساحة الحديقة الخلفية للمنزل',
-      'time': 'منذ 3 دقائق',
+      'name': 'Khaled',
+      'message': 'What is the backyard area of the house?',
+      'time': '3 minutes ago',
       'avatar': 'assets/images/mainImages/avatar1.png',
       'isUnread': true,
     },
     {
-      'name': 'ربيع',
-      'message': 'ما هي مساحة الحديقة الخلفية للمنزل',
-      'time': 'منذ 27 دقائق',
+      'name': 'Rabee',
+      'message': 'What is the backyard area of the house?',
+      'time': '27 minutes ago',
       'avatar': 'assets/images/mainImages/avatar1.png',
       'isUnread': false,
     },
     {
-      'name': 'ضياء',
-      'message': 'ما هي مساحة الحديقة الخلفية للمنزل',
-      'time': 'منذ 10 دقائق',
+      'name': 'Diaa',
+      'message': 'What is the backyard area of the house?',
+      'time': '10 minutes ago',
       'avatar': 'assets/images/mainImages/avatar1.png',
       'isUnread': true,
     },
     {
-      'name': 'بسام',
-      'message': 'ما هي مساحة الحديقة الخلفية للمنزل',
-      'time': 'منذ 36 دقائق',
+      'name': 'Bassam',
+      'message': 'What is the backyard area of the house?',
+      'time': '36 minutes ago',
       'avatar': 'assets/images/mainImages/avatar1.png',
       'isUnread': false,
     },
@@ -50,7 +51,7 @@ class MassegScreen extends StatelessWidget {
               children: [
                 SizedBox(height: 12.h(context)),
                 Text(
-                  'الرسائل',
+                  translation('messages_title'),
                   style: TextStyle(
                     fontFamily: 'Cairo',
                     fontSize: 24.sp(context),
@@ -67,7 +68,7 @@ class MassegScreen extends StatelessWidget {
                     textAlign: TextAlign.right,
                     style: TextStyle(fontFamily: 'Cairo'),
                     decoration: InputDecoration(
-                      hintText: 'إبحث عن محادثة',
+                      hintText: translation('search_conversation_hint'),
                       hintStyle: TextStyle(
                         fontFamily: 'Cairo',
                         color: Colors.grey,

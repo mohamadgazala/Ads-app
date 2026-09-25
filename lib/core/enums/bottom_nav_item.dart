@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/view/screens/add_screen.dart';
 import 'package:Ads_app/view/screens/home_screen.dart';
 import 'package:Ads_app/view/screens/masseg_screen.dart';
@@ -72,16 +73,16 @@ enum BottomNavItem {
   String get title {
     switch (this) {
       case BottomNavItem.home:
-        return 'الرئيسية';
+        return translation('nav_home');
       case BottomNavItem.masseg:
-        return 'الرسائل';
+        return translation('nav_messages');
       case BottomNavItem.add:
-        return '';
+        return translation('nav_add');
       case BottomNavItem.save:
-        return 'المحفوظات';
+        return translation('nav_saved');
 
       case BottomNavItem.profil:
-        return 'الملف الشخصي';
+        return translation('nav_profile');
     }
   }
 

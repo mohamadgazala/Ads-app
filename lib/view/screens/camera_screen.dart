@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/services/camera_service.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key});
@@ -25,7 +26,7 @@ class _CameraScreenState extends State<CameraScreen> {
     if (!success && mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('تعذر تشغيل الكاميرا')));
+      ).showSnackBar(SnackBar(content: Text(translation('camera_error'))));
     }
   }
 

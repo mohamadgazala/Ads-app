@@ -3,6 +3,7 @@ import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
 
 class CreateAccountScreen extends StatelessWidget {
@@ -32,7 +33,7 @@ class CreateAccountScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 19.h(context)),
                     Text(
-                      'إنشاء حساب',
+                      translation('create_account_title'),
                       style: TextStyle(
                         fontSize: 16.sp(context),
                         fontFamily: 'Cairo',
@@ -41,7 +42,7 @@ class CreateAccountScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
-                      'ادخل المعلومات المطلوبة أدناه',
+                      translation('create_account_subtitle'),
                       style: TextStyle(
                         fontSize: 12.sp(context),
                         fontFamily: 'Cairo',
@@ -52,11 +53,11 @@ class CreateAccountScreen extends StatelessWidget {
                     SizedBox(height: 51.h(context)),
                     AppTextField(
                       controller: controller.fullNameController,
-                      hintText: 'الاسم الكامل',
+                      hintText: translation('full_name_hint'),
                       prefixIconpath: 'assets/images/user.png',
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'الاسم الكامل مطلوب';
+                          return translation('full_name_required');
                         }
                         return null;
                       },
@@ -64,14 +65,14 @@ class CreateAccountScreen extends StatelessWidget {
                     SizedBox(height: 30.h(context)),
                     AppTextField(
                       controller: controller.emailController,
-                      hintText: 'البريد الالكتروني',
+                      hintText: translation('email_hint'),
                       prefixIconpath: 'assets/images/email.png',
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'البريد الإلكتروني مطلوب';
+                          return translation('email_required');
                         }
                         if (!controller.emailReq.hasMatch(value)) {
-                          return 'البريد الإلكتروني غير صحيح';
+                          return translation('email_invalid');
                         }
                         return null;
                       },
@@ -80,7 +81,7 @@ class CreateAccountScreen extends StatelessWidget {
                     Obx(
                       () => AppTextField(
                         controller: controller.passwordController,
-                        hintText: 'كلمة المرور',
+                        hintText: translation('password_hint'),
                         prefixIconpath: 'assets/images/lock.png',
                         obscureText: !controller.showPassword.value,
                         suffixIcon: InkWell(
@@ -93,10 +94,10 @@ class CreateAccountScreen extends StatelessWidget {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'كلمة المرور مطلوبة';
+                            return translation('password_required');
                           }
                           if (!controller.passwordReq.hasMatch(value)) {
-                            return 'كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص';
+                            return translation('password_requirements');
                           }
                           return null;
                         },
@@ -106,7 +107,7 @@ class CreateAccountScreen extends StatelessWidget {
                     Obx(
                       () => AppTextField(
                         controller: controller.confirmPasswordController,
-                        hintText: 'تأكيد كلمة المرور',
+                        hintText: translation('confirm_password_hint'),
                         prefixIconpath: 'assets/images/lock.png',
                         obscureText: !controller.showConfirmPassword.value,
                         suffixIcon: InkWell(
@@ -119,10 +120,10 @@ class CreateAccountScreen extends StatelessWidget {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'تأكيد كلمة المرور مطلوب';
+                            return translation('confirm_password_required');
                           }
                           if (value != controller.passwordController.text) {
-                            return 'كلمتا المرور غير متطابقتين';
+                            return translation('passwords_not_match');
                           }
                           return null;
                         },
@@ -133,7 +134,7 @@ class CreateAccountScreen extends StatelessWidget {
                       () => controller.isLoading
                           ? const CircularProgressIndicator()
                           : AppButton(
-                              text: 'انشاء الحساب',
+                              text: translation('create_account_button'),
                               onPressed: controller.createAccount,
                             ),
                     ),
@@ -142,7 +143,7 @@ class CreateAccountScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'بالمتابعة, أنت توافق على ',
+                          translation('by_continuing_you_agree'),
                           style: TextStyle(
                             fontFamily: 'Cairo',
                             fontWeight: FontWeight.w400,
@@ -150,9 +151,9 @@ class CreateAccountScreen extends StatelessWidget {
                             color: AppColors.secondary,
                           ),
                         ),
-                        TextButtons(text: 'الشروط والاحكام'),
+                        TextButtons(text: translation('terms_conditions')),
                         Text(
-                          ' و ',
+                          translation('and_text'),
                           style: TextStyle(
                             fontFamily: 'Cairo',
                             fontWeight: FontWeight.w400,
@@ -160,7 +161,7 @@ class CreateAccountScreen extends StatelessWidget {
                             color: AppColors.secondary,
                           ),
                         ),
-                        TextButtons(text: 'سياسة الخصوصية'),
+                        TextButtons(text: translation('privacy_policy')),
                       ],
                     ),
                     SizedBox(height: 20.h(context)),

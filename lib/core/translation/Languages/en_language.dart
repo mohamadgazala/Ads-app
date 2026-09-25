@@ -4,9 +4,9 @@ class ENLanguage {
     '404_status_error_message': 'User not exist',
     '401_status_error_message': 'An authentication error occurred',
 
-    'general_attention': 'attention',
-    'general_information': 'information',
-    'general_ok': 'Ok',
+    'general_attention': 'Attention',
+    'general_information': 'Information',
+    'general_ok': 'OK',
     'general_yes': 'Yes',
     'general_no': 'No',
     'general_delete': 'Delete!!',
@@ -19,20 +19,104 @@ class ENLanguage {
     'general_confirm': 'Confirm',
     'general_add_new': 'Add New',
     'general_logout': 'Logout!!',
-    'general_confirm_logout_message': 'Confirm Logout ?',
-    'general_confirm_cancel_message': 'Confirm the cancellation',
+    'general_confirm_logout_message': 'Confirm Logout?',
+    'general_confirm_cancel_message': 'Confirm cancellation',
     'general_all': 'All',
-    "general_check_connection": "Please Check Your Internet Connection",
-    "general_open_settings": "Open Settings",
-    "general_active_gps":
-        "The app requires location services to function properly. Please enable it in your device's settings.",
-    "general_active_location":
-        "The app requires location permission to function properly. Please grant permission.",
-    "general_permission_denide":
-        "Location permission has been permanently denied. Please enable it in the app settings.",
+    'general_check_connection': 'Please check your internet connection',
+    'general_open_settings': 'Open Settings',
+    'general_active_gps':
+        'The app requires location services to function properly. Please enable it in your device settings.',
+    'general_active_location':
+        'The app requires location permission to function properly. Please grant permission.',
+    'general_permission_denied':
+        'Location permission has been permanently denied. Please enable it in the app settings.',
 
-    "login_button_text": "Login",
-    "arabic_language": "Arabic",
-    "english_language": "English",
+    'login_button_text': 'Login',
+    'arabic_language': 'Arabic',
+    'english_language': 'English',
+
+    //!--- auth / login -------
+    'login_title': 'Login',
+    'login_subtitle': 'Enter your email and password',
+    'email_hint': 'Email',
+    'email_required': 'Email is required',
+    'email_invalid': 'Invalid email address',
+    'password_hint': 'Password',
+    'password_required': 'Password is required',
+    'password_min_length': 'Password must be at least 6 characters',
+    'remember_me': 'Remember me',
+    'forgot_password': 'Forgot password?',
+    'login_button': 'Login',
+    'or_continue_with': 'Or continue with',
+    'apple_button': 'Apple',
+    'google_button': 'Google',
+    'no_account': "Don't have an account?",
+    'create_account': 'Create Account',
+
+    //!--- create account -------
+    'create_account_title': 'Create Account',
+    'create_account_subtitle': 'Enter the required information below',
+    'full_name_hint': 'Full Name',
+    'full_name_required': 'Full name is required',
+    'password_requirements':
+        'Password must contain at least 8 characters, one uppercase, one lowercase, one number, and one special character',
+    'confirm_password_hint': 'Confirm Password',
+    'confirm_password_required': 'Confirm password is required',
+    'passwords_not_match': 'Passwords do not match',
+    'create_account_button': 'Create Account',
+    'by_continuing_you_agree': 'By continuing, you agree to ',
+    'terms_conditions': 'Terms and Conditions',
+    'and_text': ' and ',
+    'privacy_policy': 'Privacy Policy',
+
+    //!--- home -------
+    'city_homs': 'Homs',
+    'city_damascus': 'Damascus',
+    'city_aleppo': 'Aleppo',
+    'city_lattakia': 'Latakia',
+    'city_hama': 'Hama',
+    'search_hint': 'Search for anything you want...',
+    'category_electronics': 'Electronics',
+    'category_jobs': 'Jobs',
+    'category_cars': 'Cars',
+    'category_real_estate': 'Real Estate',
+    'best_deals_near_you': 'Best deals near you',
+    'newly_arrived': 'Newly arrived',
+    'ads_count_suffix': ' ads',
+
+    //!--- profile -------
+    'profile_title': 'Profile',
+    'logout_button': 'Logout',
+
+    //!--- saved -------
+    'saved_title': 'Saved',
+
+    //!--- messages -------
+    'messages_title': 'Messages',
+    'search_conversation_hint': 'Search conversations',
+
+    //!--- add ad -------
+    'add_ad_title': 'Add Ad',
+
+    //!--- camera -------
+    'camera_error': 'Failed to start camera',
+
+    //!--- bottom navigation -------
+    'nav_home': 'Home',
+    'nav_messages': 'Messages',
+    'nav_add': '',
+    'nav_saved': 'Saved',
+    'nav_profile': 'Profile',
+
+    //!--- errors / snackbar -------
+    'error_title': 'Error',
+    'please_verify_data': 'Please verify the entered data',
+    'something_went_wrong': 'Something went wrong',
+
+    //!--- error screen -------
+    'error_joke_message':
+        "It is not an error because the engineer doesn't make mistakes, Flutter just likes to joke with you!",
+    'see_joke_button': 'See the Joke',
+    'joke_details_title': 'Joke Details',
   };
 }

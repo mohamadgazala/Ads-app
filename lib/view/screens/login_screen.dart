@@ -62,7 +62,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 19.h(context)),
                     Text(
-                      'تسجيل الدخول',
+                      translation('login_title'),
                       style: TextStyle(
                         fontSize: 16.sp(context),
                         fontFamily: 'Cairo',
@@ -71,7 +71,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
-                      'ادخل بريدك الالكتروني وكلمة المرور',
+                      translation('login_subtitle'),
                       style: TextStyle(
                         fontFamily: 'Cairo',
                         fontWeight: FontWeight.w400,
@@ -82,14 +82,14 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 51.h(context)),
                     AppTextField(
                       controller: controller.emailController,
-                      hintText: 'البريد الالكتروني',
+                      hintText: translation('email_hint'),
                       prefixIconpath: 'assets/images/email.png',
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'البريد الإلكتروني مطلوب';
+                          return translation('email_required');
                         }
                         if (!controller.emailReq.hasMatch(value)) {
-                          return 'البريد الإلكتروني غير صحيح';
+                          return translation('email_invalid');
                         }
                         return null;
                       },
@@ -98,7 +98,7 @@ class LoginScreen extends StatelessWidget {
                     Obx(
                       () => AppTextField(
                         controller: controller.passwordController,
-                        hintText: 'كلمة المرور',
+                        hintText: translation('password_hint'),
                         prefixIconpath: 'assets/images/lock.png',
                         obscureText: controller.showPassword.value,
                         suffixIcon: InkWell(
@@ -111,9 +111,9 @@ class LoginScreen extends StatelessWidget {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'كلمة المرور مطلوبة';
+                            return translation('password_required');
                           } else if (value.length < 6) {
-                            return 'كلمة المرور يجب ألا تقل عن 6 أحرف';
+                            return translation('password_min_length');
                           }
                           return null;
                         },
@@ -129,7 +129,7 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'تذكرني',
+                          translation('remember_me'),
                           style: TextStyle(
                             fontFamily: 'Cairo',
                             fontSize: 12.sp(context),
@@ -137,7 +137,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         const Spacer(),
                         TextButtons(
-                          text: 'نسيت كلمة المرور',
+                          text: translation('forgot_password'),
                           isUnderLine: false,
                         ),
                       ],
@@ -147,7 +147,7 @@ class LoginScreen extends StatelessWidget {
                       () => controller.isLoading
                           ? CircularProgressIndicator()
                           : AppButton(
-                              text: 'تسجيل ',
+                              text: translation('login_button'),
                               onPressed: controller.login,
                             ),
                     ),
@@ -160,7 +160,7 @@ class LoginScreen extends StatelessWidget {
                             horizontal: 10.w(context),
                           ),
                           child: Text(
-                            'أو المتابعة مع',
+                            translation('or_continue_with'),
                             style: TextStyle(
                               fontSize: 13.sp(context),
                               color: AppColors.secondary,
@@ -175,12 +175,12 @@ class LoginScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         SocialButton(
-                          text: 'Apple',
+                          text: translation('apple_button'),
                           imagepath: 'assets/images/apple.png',
                         ),
                         SizedBox(width: 18.w(context)),
                         SocialButton(
-                          text: 'Google',
+                          text: translation('google_button'),
                           imagepath: 'assets/images/google.png',
                         ),
                       ],
@@ -190,7 +190,7 @@ class LoginScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'ليس لديك حساب؟',
+                          translation('no_account'),
                           style: TextStyle(
                             fontFamily: 'Cairo',
                             fontWeight: FontWeight.w400,
@@ -199,7 +199,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 5.w(context)),
                         TextButtons(
-                          text: 'انشاء حساب',
+                          text: translation('create_account'),
                           widget: const CreateAccountScreen(),
                         ),
                       ],

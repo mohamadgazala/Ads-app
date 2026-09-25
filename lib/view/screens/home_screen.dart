@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/shared/widget/product_card.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
 import 'package:location/location.dart';
@@ -13,12 +14,21 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String selectedCity = 'حمص';
-  final List<String> cities = ['حمص', 'دمشق', 'حلب', 'اللاذقية', 'حماة'];
+  String selectedCity = 'city_homs';
+  late List<String> cities;
   late Location location;
+
   @override
   void initState() {
     super.initState();
+    cities = [
+      translation('city_homs'),
+      translation('city_damascus'),
+      translation('city_aleppo'),
+      translation('city_lattakia'),
+      translation('city_hama'),
+    ];
+    selectedCity = translation('city_homs');
   }
 
   @override
@@ -113,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Expanded(
                                 child: TextField(
                                   decoration: InputDecoration(
-                                    hintText: 'ابحث عن أي شيء تريده...',
+                                    hintText: translation('search_hint'),
                                     hintStyle: TextStyle(
                                       fontFamily: 'Cairo',
                                       fontWeight: FontWeight.w400,
@@ -166,12 +176,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           CategoryCard(
                             imagePath: 'assets/images/homeimages/images 2.png',
-                            label: 'إلكترونيات',
+                            label: translation('category_electronics'),
                           ),
                           SizedBox(height: 20.h(context)),
                           CategoryCard(
                             imagePath: 'assets/images/homeimages/images 3.png',
-                            label: 'وظائف',
+                            label: translation('category_jobs'),
                             labelRight: 35,
                             labelBottom: 6,
                           ),
@@ -182,14 +192,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           Productgridcard(
                             imagePath:
                                 'assets/images/homeimages/car-running-on-road-city-600nw-2647951177 1.png',
-                            label: 'سيارات',
+                            label: translation('category_cars'),
                             adsCount: '182',
                           ),
                           SizedBox(height: 20.h(context)),
                           Productgridcard(
                             imagePath:
                                 'assets/images/homeimages/image prodact 2.png',
-                            label: 'عقارات',
+                            label: translation('category_real_estate'),
                             adsCount: '153',
                           ),
                         ],
@@ -202,7 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 18),
                     alignment: Alignment.centerRight,
                     child: Text(
-                      'أفضل الصفقات القريبة منك',
+                      translation('best_deals_near_you'),
                       style: TextStyle(
                         fontFamily: 'Cairo',
                         fontSize: 14.sp(context),
@@ -241,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 18),
                     alignment: Alignment.centerRight,
                     child: Text(
-                      'وصل حديثا',
+                      translation('newly_arrived'),
                       style: TextStyle(
                         fontFamily: 'Cairo',
                         fontSize: 14.sp(context),

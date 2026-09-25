@@ -6,6 +6,7 @@ import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/data/model/apis/register_request_model.dart';
 import 'package:Ads_app/data/repository/register_repository.dart';
 import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 
 class CreateAccountController extends BaseController {
   CreateAccountController({
@@ -63,7 +64,10 @@ class CreateAccountController extends BaseController {
     final isValid = formKey.currentState?.validate() ?? false;
 
     if (!isValid) {
-      Get.snackbar('خطأ', 'يرجى التحقق من البيانات المدخلة');
+      Get.snackbar(
+        translation('error_title'),
+        translation('please_verify_data'),
+      );
       return;
     }
 
@@ -83,9 +87,9 @@ class CreateAccountController extends BaseController {
     result.fold(
       (errors) {
         final message = errors.isNotEmpty
-            ? errors.first.message ?? 'حدث خطأ ما'
-            : 'حدث خطأ ما';
-        Get.snackbar('خطأ', message);
+            ? errors.first.message ?? translation('something_went_wrong')
+            : translation('something_went_wrong');
+        Get.snackbar(translation('error_title'), message);
       },
       (registerData) async {
         await storage.setAccessToken(value: registerData.accessToken ?? '');

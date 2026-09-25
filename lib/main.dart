@@ -95,10 +95,10 @@ class CustomErrorScreen extends StatelessWidget {
                 color: Color(0xFF7CB342),
               ),
               const SizedBox(height: 24),
-              const Text(
-                "It is not an error because the engineer doesn't make mistakes, Flutter just likes to joke with you!",
+              Text(
+                translation('error_joke_message'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF33691E),
@@ -127,9 +127,9 @@ class CustomErrorScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text(
-                  'See the Joke',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                child: Text(
+                  translation('see_joke_button'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -149,7 +149,7 @@ class JokeDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        title: const Text('Joke Details'),
+        title: Text(translation('joke_details_title')),
         backgroundColor: const Color(0xFF90A4AE),
         elevation: 0,
       ),

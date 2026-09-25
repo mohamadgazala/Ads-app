@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/data/repository/taskrepository.dart';
 import 'package:Ads_app/data/model/apis/taskmodel.dart';
 
@@ -50,7 +51,7 @@ class _TaskScreenState extends State<TaskScreen> {
             }
 
             if (!snapshot.hasData || snapshot.data!.isEmpty) {
-              return const Center(child: Text('No Data'));
+              return Center(child: Text(translation('general_all')));
             }
 
             final result = snapshot.data!;

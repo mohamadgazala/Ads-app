@@ -1,23 +1,122 @@
 class TRLanguage {
   static Map<String, String> get map => {
+    //!--- general -------
     '404_status_error_message': 'Kullanıcı mevcut değil',
     '401_status_error_message': 'Bir kimlik doğrulama hatası oluştu',
-    "general_attention": "dikkat",
-    "general_information": "bilgi",
-    "general_ok": "Ok",
-    "general_yes": "Evet",
-    "general_no": "Hay?r",
-    "general_delete": "Sil!!",
-    "general_confirm_delete_message": "Silmeyi onayl?yor musunuz?",
-    "general_field_required": "zorunlu alanlard?r",
-    "general_save": "Kaydet",
-    "general_save_continue": "Kaydet ve devam Et",
-    "general_edit": "D�zenle",
-    "general_cancel": "iptal et",
-    "general_confirm": "Onayla",
-    "general_add_new": "Yeni ekle",
-    "general_logout": "�?k?? Yap!!",
-    "general_confirm_logout_message": "Oturumu Kapatmay? Onayl?yor musunuz?",
+
+    'general_attention': 'Dikkat',
+    'general_information': 'Bilgi',
+    'general_ok': 'Tamam',
+    'general_yes': 'Evet',
+    'general_no': 'Hayır',
+    'general_delete': 'Sil!!',
+    'general_confirm_delete_message': 'Veriyi silmeyi onaylıyor musunuz?',
+    'general_field_required': 'Alan zorunludur',
+    'general_save': 'Kaydet',
+    'general_save_continue': 'Kaydet ve Devam Et',
+    'general_edit': 'Düzenle',
+    'general_cancel': 'İptal',
+    'general_confirm': 'Onayla',
+    'general_add_new': 'Yeni Ekle',
+    'general_logout': 'Çıkış Yap!!',
+    'general_confirm_logout_message': 'Çıkış yapmayı onaylıyor musunuz?',
     'general_confirm_cancel_message': 'İptal işlemini onaylayın',
+    'general_all': 'Tümü',
+    'general_check_connection': 'Lütfen internet bağlantınızı kontrol edin',
+    'general_open_settings': 'Ayarları Aç',
+    'general_active_gps':
+        'Uygulamanın düzgün çalışması için konum servisleri gereklidir. Lütfen cihaz ayarlarından etkinleştirin.',
+    'general_active_location':
+        'Uygulamanın düzgün çalışması için konum izni gereklidir. Lütfen izin verin.',
+    'general_permission_denied':
+        'Konum izni kalıcı olarak reddedildi. Lütfen uygulama ayarlarından etkinleştirin.',
+
+    'login_button_text': 'Giriş Yap',
+    'arabic_language': 'Arapça',
+    'english_language': 'İngilizce',
+
+    //!--- auth / login -------
+    'login_title': 'Giriş Yap',
+    'login_subtitle': 'E-posta ve şifrenizi girin',
+    'email_hint': 'E-posta',
+    'email_required': 'E-posta gerekli',
+    'email_invalid': 'Geçersiz e-posta adresi',
+    'password_hint': 'Şifre',
+    'password_required': 'Şifre gerekli',
+    'password_min_length': 'Şifre en az 6 karakter olmalıdır',
+    'remember_me': 'Beni hatırla',
+    'forgot_password': 'Şifremi unuttum?',
+    'login_button': 'Giriş Yap',
+    'or_continue_with': 'Veya şununla devam et',
+    'apple_button': 'Apple',
+    'google_button': 'Google',
+    'no_account': 'Hesabınız yok mu?',
+    'create_account': 'Hesap Oluştur',
+
+    //!--- create account -------
+    'create_account_title': 'Hesap Oluştur',
+    'create_account_subtitle': 'Aşağıdaki gerekli bilgileri girin',
+    'full_name_hint': 'Ad Soyad',
+    'full_name_required': 'Ad soyad gerekli',
+    'password_requirements':
+        'Şifre en az 8 karakter, bir büyük harf, bir küçük harf, bir rakam ve bir özel karakter içermelidir',
+    'confirm_password_hint': 'Şifreyi Onayla',
+    'confirm_password_required': 'Şifre onayı gerekli',
+    'passwords_not_match': 'Şifreler eşleşmiyor',
+    'create_account_button': 'Hesap Oluştur',
+    'by_continuing_you_agree': 'Devam ederek, ',
+    'terms_conditions': 'Kullanım Şartları',
+    'and_text': ' ve ',
+    'privacy_policy': 'Gizlilik Politikası',
+
+    //!--- home -------
+    'city_homs': 'Homs',
+    'city_damascus': 'Dimaşk',
+    'city_aleppo': 'Halep',
+    'city_lattakia': 'Lazkiye',
+    'city_hama': 'Hama',
+    'search_hint': 'İstediğiniz her şeyi arayın...',
+    'category_electronics': 'Elektronik',
+    'category_jobs': 'İşler',
+    'category_cars': 'Araçlar',
+    'category_real_estate': 'Emlak',
+    'best_deals_near_you': 'Sana yakın en iyi fırsatlar',
+    'newly_arrived': 'Yeni gelenler',
+    'ads_count_suffix': ' ilan',
+
+    //!--- profile -------
+    'profile_title': 'Profil',
+    'logout_button': 'Çıkış Yap',
+
+    //!--- saved -------
+    'saved_title': 'Kayıtlı',
+
+    //!--- messages -------
+    'messages_title': 'Mesajlar',
+    'search_conversation_hint': 'Sohbet ara',
+
+    //!--- add ad -------
+    'add_ad_title': 'İlan Ekle',
+
+    //!--- camera -------
+    'camera_error': 'Kamera başlatılamadı',
+
+    //!--- bottom navigation -------
+    'nav_home': 'Ana Sayfa',
+    'nav_messages': 'Mesajlar',
+    'nav_add': '',
+    'nav_saved': 'Kayıtlı',
+    'nav_profile': 'Profil',
+
+    //!--- errors / snackbar -------
+    'error_title': 'Hata',
+    'please_verify_data': 'Lütfen girilen verileri doğrulayın',
+    'something_went_wrong': 'Bir hata oluştu',
+
+    //!--- error screen -------
+    'error_joke_message':
+        'Bu bir hata değil çünkü mühendis hata yapmaz, Flutter sadece sizinle şaka yapmayı sever!',
+    'see_joke_button': 'Şakayı Gör',
+    'joke_details_title': 'Şaka Detayları',
   };
 }

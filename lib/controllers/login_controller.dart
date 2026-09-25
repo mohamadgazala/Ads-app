@@ -9,6 +9,7 @@ import 'package:Ads_app/core/constants/storage_keys.dart';
 import 'package:Ads_app/data/model/apis/login_request_model.dart';
 import 'package:Ads_app/data/repository/login_repository.dart';
 import 'package:Ads_app/view/screens/main_screen.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
 
 class LoginController extends BaseController {
   LoginController({required this.storage, required this.loginRepository});
@@ -66,7 +67,10 @@ class LoginController extends BaseController {
     final isValid = formKey.currentState?.validate() ?? false;
 
     if (!isValid) {
-      Get.snackbar('خطأ', 'يرجى التحقق من البيانات المدخلة');
+      Get.snackbar(
+        translation('error_title'),
+        translation('please_verify_data'),
+      );
       return;
     }
 
@@ -84,9 +88,9 @@ class LoginController extends BaseController {
     result.fold(
       (errors) {
         final message = errors.isNotEmpty
-            ? errors.first.message ?? 'حدث خطأ ما'
-            : 'حدث خطأ ما';
-        Get.snackbar('خطأ', message);
+            ? errors.first.message ?? translation('something_went_wrong')
+            : translation('something_went_wrong');
+        Get.snackbar(translation('error_title'), message);
       },
       (loginData) async {
         await storage.setAccessToken(value: loginData.accessToken ?? '');
