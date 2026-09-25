@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
-import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 //الي الكتابة من تحت
 class CategoryCard extends StatelessWidget {
@@ -31,12 +31,7 @@ class CategoryCard extends StatelessWidget {
           right: labelRight,
           child: Text(
             label,
-            style: TextStyle(
-              color: AppColors.white,
-              fontFamily: 'Cairo',
-              fontSize: 11.sp(context),
-              fontWeight: FontWeight.w600,
-            ),
+            style: AppTextStyle.s11_w600(color: AppColors.white),
           ),
         ),
       ],

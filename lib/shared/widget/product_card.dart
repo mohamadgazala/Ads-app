@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class ProductCard extends StatelessWidget {
   final String imagePath;
@@ -22,19 +23,18 @@ class ProductCard extends StatelessWidget {
         color: AppColors.white,
       ),
       width: 100.w(context),
-      height: 118.w(context),
+    height: 118.w(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Image.asset(imagePath),
-          Text('$price\$', style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(
+            '$price\$',
+            style: AppTextStyle.s12_w700(color: AppColors.black),
+          ),
           Text(
             title,
-            style: TextStyle(
-              fontFamily: 'Cairo',
-              fontWeight: FontWeight.w800,
-              fontSize: 10.sp(context),
-            ),
+            style: AppTextStyle.s10_w800(color: AppColors.black),
           ),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class SavedScreen extends StatefulWidget {
   const SavedScreen({super.key});
@@ -18,11 +19,7 @@ class _SavedScreenState extends State<SavedScreen> {
           alignment: Alignment.topCenter,
           child: Text(
             translation('saved_title'),
-            style: TextStyle(
-              fontFamily: 'Cairo',
-              fontSize: 20.sp(context),
-              fontWeight: FontWeight.w800,
-            ),
+            style: AppTextStyle.s20_w800(color: AppColors.black),
           ),
         ),
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class TextButtons extends StatelessWidget {
   final Widget? widget;
@@ -27,15 +27,10 @@ class TextButtons extends StatelessWidget {
       },
       child: Text(
         text,
-        style: TextStyle(
-          decoration: isUnderLine
-              ? TextDecoration.underline
-              : TextDecoration.none,
-          fontSize: fontSize!.sp(context),
+        style: AppTextStyle.s10_w400(color: AppColors.text).copyWith(
+          fontSize: fontSize!.toDouble(),
+          decoration: isUnderLine ? TextDecoration.underline : TextDecoration.none,
           decorationColor: AppColors.text,
-          color: AppColors.text,
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
         ),
       ),
     );

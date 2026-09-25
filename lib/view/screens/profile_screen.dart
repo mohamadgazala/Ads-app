@@ -1,9 +1,11 @@
+import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/constants/storage_keys.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/app_button.dart';
 import 'package:Ads_app/view/screens/login_screen.dart';
 
@@ -32,11 +34,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               alignment: Alignment.topCenter,
               child: Text(
                 translation('profile_title'),
-                style: TextStyle(
-                  fontFamily: 'Cairo',
-                  fontSize: 20.sp(context),
-                  fontWeight: FontWeight.w800,
-                ),
+                style: AppTextStyle.s20_w800(color: AppColors.black),
               ),
             ),
             SizedBox(height: 100.h(context)),

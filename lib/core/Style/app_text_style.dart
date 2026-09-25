@@ -375,4 +375,58 @@ class AppTextStyle extends TextStyle {
         height: fontHeight,
         overflow: TextOverflow.ellipsis,
       );
+
+  const AppTextStyle.s7_w400({required Color color})
+    : super(
+        color: color,
+        fontSize: 7,
+        fontWeight: FontWeight.w400,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
+  const AppTextStyle.s10_w800({required Color color})
+    : super(
+        color: color,
+        fontSize: 10,
+        fontWeight: FontWeight.w800,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
+  const AppTextStyle.s11_w600({required Color color})
+    : super(
+        color: color,
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
+  const AppTextStyle.s15_w400({required Color color})
+    : super(
+        color: color,
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
+  const AppTextStyle.s15_w700({required Color color})
+    : super(
+        color: color,
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
+  const AppTextStyle.s20_w800({required Color color})
+    : super(
+        color: color,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
 }

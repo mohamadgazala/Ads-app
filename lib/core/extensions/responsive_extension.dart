@@ -19,8 +19,8 @@ extension ResponsiveExtension on num {
     return this * ((scaleW + scaleH) / 2);
   }
 
-  double sp(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
-    return this * (screenWidth / 390);
-  }
+  // double sp(BuildContext context) {
+  //   double screenWidth = MediaQuery.of(context).size.width;
+  //   return this * (screenWidth / 390);
+  // }
 }

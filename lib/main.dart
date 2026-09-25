@@ -3,6 +3,7 @@ import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
 import 'package:Ads_app/core/services/camera_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 //import 'package:Ads_app/view/screens/login_screen.dart';
 import 'package:Ads_app/view/screens/splash_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -98,12 +99,7 @@ class CustomErrorScreen extends StatelessWidget {
               Text(
                 translation('error_joke_message'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF33691E),
-                  height: 1.4,
-                ),
+                style: AppTextStyle.s20_w600(color: Color(0xFF33691E)),
               ),
               const SizedBox(height: 40),
 
@@ -129,7 +125,7 @@ class CustomErrorScreen extends StatelessWidget {
                 },
                 child: Text(
                   translation('see_joke_button'),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: AppTextStyle.s16_w700(color: Colors.white),
                 ),
               ),
             ],
@@ -149,7 +145,10 @@ class JokeDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        title: Text(translation('joke_details_title')),
+        title: Text(
+          translation('joke_details_title'),
+          style: AppTextStyle.s16_w600(color: Colors.white),
+        ),
         backgroundColor: const Color(0xFF90A4AE),
         elevation: 0,
       ),
@@ -166,11 +165,7 @@ class JokeDetailsScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Text(
               errorDetails.exceptionAsString(),
-              style: const TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 14,
-                color: Color(0xFF37474F),
-              ),
+              style: AppTextStyle.s14_w400(color: Color(0xFF37474F)).copyWith(fontFamily: 'monospace'),
             ),
           ),
         ),

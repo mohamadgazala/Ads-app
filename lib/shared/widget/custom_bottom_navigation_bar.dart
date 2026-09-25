@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/enums/bottom_nav_item.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class CustombottomNavigationBar extends StatelessWidget {
   final BottomNavItem currentItem;
@@ -35,10 +36,7 @@ class CustombottomNavigationBar extends StatelessWidget {
                   SizedBox(height: 4.h(context)),
                   Text(
                     item.title,
-                    style: TextStyle(
-                      fontSize: 10.sp(context),
-                      color: isSelected ? AppColors.primary : null,
-                    ),
+                    style: AppTextStyle.s10_w400(color: isSelected ? AppColors.primary : AppColors.black),
                   ),
                 ],
               ),

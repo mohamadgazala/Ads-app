@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
+import 'package:Ads_app/core/colors/app_colors.dart';
 
 class MessageConversationCard extends StatelessWidget {
   final String lastMessage;
@@ -9,7 +11,6 @@ class MessageConversationCard extends StatelessWidget {
   final String name;
 
 
-  
   const MessageConversationCard({
     super.key,
     required this.name,
@@ -48,11 +49,7 @@ class MessageConversationCard extends StatelessWidget {
                 alignment: Alignment.topLeft,
                 child: Text(
                   time,
-                  style: const TextStyle(
-                    fontFamily: 'Cairo',
-                    fontSize: 8,
-                    color: Colors.grey,
-                  ),
+                  style: AppTextStyle.s8_w400(color: Colors.grey),
                 ),
               ),
               const SizedBox(height: 8),
@@ -72,11 +69,7 @@ class MessageConversationCard extends StatelessWidget {
                           children: [
                             Text(
                               name,
-                              style: const TextStyle(
-                                fontFamily: 'Cairo',
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: AppTextStyle.s15_w700(color: AppColors.black),
                             ),
                             if (isUnread) ...[
                               const SizedBox(width: 6),
@@ -96,11 +89,7 @@ class MessageConversationCard extends StatelessWidget {
                           lastMessage,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontSize: 13,
-                            color: Colors.grey.shade600,
-                          ),
+                          style: AppTextStyle.s13_w400(color: Colors.grey.shade600),
                         ),
                       ],
                     ),

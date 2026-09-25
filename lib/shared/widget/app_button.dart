@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class AppButton extends StatelessWidget {
   final Color? backgroundColor;
@@ -36,12 +37,7 @@ class AppButton extends StatelessWidget {
 
       child: Text(
         text,
-        style: TextStyle(
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-          fontSize: 15.sp(context),
-          color: AppColors.white,
-        ),
+        style: AppTextStyle.s15_w400(color: textColor ?? AppColors.white),
       ),
     );
   }

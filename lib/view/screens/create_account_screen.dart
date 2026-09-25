@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
 
 class CreateAccountScreen extends StatelessWidget {
@@ -34,21 +35,12 @@ class CreateAccountScreen extends StatelessWidget {
                     SizedBox(height: 19.h(context)),
                     Text(
                       translation('create_account_title'),
-                      style: TextStyle(
-                        fontSize: 16.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: AppTextStyle.s16_w700(color: AppColors.black),
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
                       translation('create_account_subtitle'),
-                      style: TextStyle(
-                        fontSize: 12.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.secondary,
-                      ),
+                      style: AppTextStyle.s12_w400(color: AppColors.secondary),
                     ),
                     SizedBox(height: 51.h(context)),
                     AppTextField(
@@ -144,22 +136,12 @@ class CreateAccountScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('by_continuing_you_agree'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
-                            color: AppColors.secondary,
-                          ),
+                          style: AppTextStyle.s10_w400(color: AppColors.secondary),
                         ),
                         TextButtons(text: translation('terms_conditions')),
                         Text(
                           translation('and_text'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
-                            color: AppColors.secondary,
-                          ),
+                          style: AppTextStyle.s10_w400(color: AppColors.secondary),
                         ),
                         TextButtons(text: translation('privacy_policy')),
                       ],

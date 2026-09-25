@@ -4,6 +4,7 @@ import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
 import 'create_account_screen.dart';
 
@@ -63,21 +64,12 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 19.h(context)),
                     Text(
                       translation('login_title'),
-                      style: TextStyle(
-                        fontSize: 16.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: AppTextStyle.s16_w700(color: AppColors.black),
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
                       translation('login_subtitle'),
-                      style: TextStyle(
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 12.sp(context),
-                        color: AppColors.secondary,
-                      ),
+                      style: AppTextStyle.s12_w400(color: AppColors.secondary),
                     ),
                     SizedBox(height: 51.h(context)),
                     AppTextField(
@@ -130,10 +122,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         Text(
                           translation('remember_me'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontSize: 12.sp(context),
-                          ),
+                          style: AppTextStyle.s12_w400(color: AppColors.black),
                         ),
                         const Spacer(),
                         TextButtons(
@@ -161,10 +150,7 @@ class LoginScreen extends StatelessWidget {
                           ),
                           child: Text(
                             translation('or_continue_with'),
-                            style: TextStyle(
-                              fontSize: 13.sp(context),
-                              color: AppColors.secondary,
-                            ),
+                            style: AppTextStyle.s13_w400(color: AppColors.secondary),
                           ),
                         ),
                         Expanded(child: Divider(color: AppColors.secondary)),
@@ -191,11 +177,7 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('no_account'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
-                          ),
+                          style: AppTextStyle.s10_w400(color: AppColors.black),
                         ),
                         SizedBox(width: 5.w(context)),
                         TextButtons(

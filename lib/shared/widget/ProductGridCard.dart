@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 //الي كتابة فوق يسار
 class Productgridcard extends StatelessWidget {
@@ -27,12 +28,7 @@ class Productgridcard extends StatelessWidget {
           top: 7,
           child: Text(
             label,
-            style: TextStyle(
-              color: AppColors.white,
-              fontFamily: 'Cairo',
-              fontSize: 12.sp(context),
-              fontWeight: FontWeight.w700,
-            ),
+            style: AppTextStyle.s12_w700(color: AppColors.white),
           ),
         ),
         Positioned(
@@ -40,12 +36,7 @@ class Productgridcard extends StatelessWidget {
           top: 28,
           child: Text(
             '$adsCount${translation('ads_count_suffix')}',
-            style: TextStyle(
-              color: AppColors.white,
-              fontFamily: 'Cairo',
-              fontSize: 7.sp(context),
-              fontWeight: FontWeight.w400,
-            ),
+            style: AppTextStyle.s7_w400(color: AppColors.white),
           ),
         ),
       ],

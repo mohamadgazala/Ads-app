@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/product_card.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
 import 'package:location/location.dart';
@@ -89,12 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     Icons.keyboard_arrow_down,
                                     color: Colors.grey,
                                   ),
-                                  style: TextStyle(
-                                    color: AppColors.black,
-                                    fontSize: 11.sp(context),
-                                    fontFamily: 'Cairo',
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                                  style: AppTextStyle.s11_w400(color: AppColors.black),
                                   onChanged: (String? newValue) {
                                     if (newValue != null) {
                                       setState(() {
@@ -124,12 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 child: TextField(
                                   decoration: InputDecoration(
                                     hintText: translation('search_hint'),
-                                    hintStyle: TextStyle(
-                                      fontFamily: 'Cairo',
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.secondary,
-                                      fontSize: 11.sp(context),
-                                    ),
+                                    hintStyle: AppTextStyle.s11_w400(color: AppColors.secondary),
                                     border: InputBorder.none,
                                     isDense: true,
                                   ),
@@ -213,11 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     alignment: Alignment.centerRight,
                     child: Text(
                       translation('best_deals_near_you'),
-                      style: TextStyle(
-                        fontFamily: 'Cairo',
-                        fontSize: 14.sp(context),
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: AppTextStyle.s14_w800(color: AppColors.black),
                     ),
                   ),
                   SizedBox(height: 21.h(context)),
@@ -252,11 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     alignment: Alignment.centerRight,
                     child: Text(
                       translation('newly_arrived'),
-                      style: TextStyle(
-                        fontFamily: 'Cairo',
-                        fontSize: 14.sp(context),
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: AppTextStyle.s14_w800(color: AppColors.black),
                     ),
                   ),
                   SizedBox(height: 21.h(context)),

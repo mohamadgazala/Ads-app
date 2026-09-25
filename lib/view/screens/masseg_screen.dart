@@ -3,6 +3,7 @@ import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/shared/widget/message_conversation_card.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 
 class MassegScreen extends StatelessWidget {
   MassegScreen({super.key});
@@ -52,11 +53,7 @@ class MassegScreen extends StatelessWidget {
                 SizedBox(height: 12.h(context)),
                 Text(
                   translation('messages_title'),
-                  style: TextStyle(
-                    fontFamily: 'Cairo',
-                    fontSize: 24.sp(context),
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyle.s24_w700(color: AppColors.black),
                 ),
                 SizedBox(height: 20.h(context)),
                 Container(
@@ -66,13 +63,10 @@ class MassegScreen extends StatelessWidget {
                   ),
                   child: TextField(
                     textAlign: TextAlign.right,
-                    style: TextStyle(fontFamily: 'Cairo'),
+                    style: AppTextStyle.s14_w400(color: AppColors.black),
                     decoration: InputDecoration(
                       hintText: translation('search_conversation_hint'),
-                      hintStyle: TextStyle(
-                        fontFamily: 'Cairo',
-                        color: Colors.grey,
-                      ),
+                      hintStyle: AppTextStyle.s14_w400(color: Colors.grey),
                       prefixIcon: Image.asset('assets/images/search-alt 1.png'),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 14),
