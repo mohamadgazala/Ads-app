@@ -12,4 +12,4 @@ class AppTranslations extends Translations {
   };
 }
 
-translation(String key) => key.tr;
+String translation(String key) => key.tr;

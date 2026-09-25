@@ -83,7 +83,7 @@ class MassegScreen extends StatelessWidget {
                   child: ListView.separated(
                     physics: BouncingScrollPhysics(),
                     itemCount: _conversations.length,
-                    separatorBuilder: (_, __) =>
+                    separatorBuilder: (_, _) =>
                         SizedBox(height: 15.h(context)),
                     itemBuilder: (context, index) {
                       final item = _conversations[index];

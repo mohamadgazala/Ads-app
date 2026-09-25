@@ -89,7 +89,7 @@ class LocalStorageService {
   }
 
   void saveAppLanguage({required LanguageModel langModel}) {
-    Map<String, dynamic> data = new Map<String, dynamic>();
+    Map<String, dynamic> data = <String, dynamic>{};
     data = LanguageModel.toMap(langModel);
     String language = jsonEncode(data);
     set(

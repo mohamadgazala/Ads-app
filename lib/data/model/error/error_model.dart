@@ -11,8 +11,8 @@ class ErrorModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
-    data['key'] = this.key;
-    data['message'] = this.message;
+    data['key'] = key;
+    data['message'] = message;
     return data;
   }
 }
