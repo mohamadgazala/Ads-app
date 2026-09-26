@@ -19,7 +19,7 @@ class LoginController extends BaseController {
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
 
-  RxBool showPassword = true.obs;
+  RxBool showPassword = false.obs;
   RxBool rememberMe = false.obs;
 
   final RegExp emailReq = RegExp(
@@ -76,37 +76,41 @@ class LoginController extends BaseController {
 
     setRxRequestStatus(RequestStatus.loading);
 
-    final result = await loginRepository.login(
-      loginRequest: LoginRequestModel(
-        email: emailController.text.trim(),
-        password: passwordController.text,
-      ),
-    );
+    try {
+      final result = await loginRepository.login(
+        loginRequest: LoginRequestModel(
+          email: emailController.text.trim(),
+          password: passwordController.text,
+        ),
+      );
 
-    setRxRequestStatus(RequestStatus.sucsess);
+      result.fold(
+        (errors) {
+          final message = errors.isNotEmpty
+              ? errors.first.message ?? translation('something_went_wrong')
+              : translation('something_went_wrong');
+          Get.snackbar(translation('error_title'), translation(message));
+        },
+        (loginData) async {
+          await storage.setAccessToken(value: loginData.accessToken ?? '');
+          await storage.setRefreshToken(value: loginData.refreshToken ?? '');
 
-    result.fold(
-      (errors) {
-        final message = errors.isNotEmpty
-            ? errors.first.message ?? translation('something_went_wrong')
-            : translation('something_went_wrong');
-        Get.snackbar(translation('error_title'), message);
-      },
-      (loginData) async {
-        await storage.setAccessToken(value: loginData.accessToken ?? '');
-        await storage.setRefreshToken(value: loginData.refreshToken ?? '');
+          if (rememberMe.value) {
+            await storage.setEmail(value: emailController.text.trim());
+          } else {
+            await storage.remove(key: StorageKeys.userEmail);
+          }
 
-        if (rememberMe.value) {
-          await storage.setEmail(value: emailController.text.trim());
-        } else {
-          await storage.remove(key: StorageKeys.userEmail);
-        }
+          await storage.setRememberMe(value: rememberMe.value);
+          await storage.setLoggedIn(value: true);
 
-        await storage.setRememberMe(value: rememberMe.value);
-        await storage.setLoggedIn(value: true);
-
-        Get.off(() => MainScreen());
-      },
-    );
+          Get.off(() => MainScreen());
+        },
+      );
+    } catch (e) {
+      Get.snackbar(translation('error_title'), translation(e.toString()));
+    } finally {
+      setRxRequestStatus(RequestStatus.sucsess);
+    }
   }
 }

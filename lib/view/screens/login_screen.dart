@@ -15,179 +15,176 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = loginController;
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) {
-                            return Column(
-                              children: [
-                                AppButton(
-                                  text: translation('arabic_language'),
-                                  onPressed: () {
-                                    controller.changeLanguage('ar');
-                                    Navigator.pop(context);
-                                  },
-                                ),
-                                AppButton(
-                                  text: translation('english_language'),
-                                  onPressed: () {
-                                    controller.changeLanguage('en');
-                                    Navigator.pop(context);
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      },
-                      icon: Icon(Icons.language),
-                    ),
-                    SizedBox(height: 52.h(context)),
-                    Image.asset(
-                      'assets/images/logo.png',
-                      width: 86.w(context),
-                      height: 86.h(context),
-                    ),
-                    SizedBox(height: 19.h(context)),
-                    Text(
-                      translation('login_title'),
-                      style: AppTextStyle.s16_w700(color: AppColors.black),
-                    ),
-                    SizedBox(height: 5.h(context)),
-                    Text(
-                      translation('login_subtitle'),
-                      style: AppTextStyle.s12_w400(color: AppColors.secondary),
-                    ),
-                    SizedBox(height: 51.h(context)),
-                    AppTextField(
-                      controller: controller.emailController,
-                      hintText: translation('email_hint'),
-                      prefixIconpath: 'assets/images/email.png',
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Form(
+              key: controller.formKey,
+              child: Column(
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (context) {
+                          return Column(
+                            children: [
+                              AppButton(
+                                text: translation('arabic_language'),
+                                onPressed: () {
+                                  controller.changeLanguage('ar');
+                                  Navigator.pop(context);
+                                },
+                              ),
+                              AppButton(
+                                text: translation('english_language'),
+                                onPressed: () {
+                                  controller.changeLanguage('en');
+                                  Navigator.pop(context);
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    icon: Icon(Icons.language),
+                  ),
+                  SizedBox(height: 52.h(context)),
+                  Image.asset(
+                    'assets/images/logo.png',
+                    width: 86.w(context),
+                    height: 86.h(context),
+                  ),
+                  SizedBox(height: 19.h(context)),
+                  Text(
+                    translation('login_title'),
+                    style: AppTextStyle.s16_w700(color: AppColors.black),
+                  ),
+                  SizedBox(height: 5.h(context)),
+                  Text(
+                    translation('login_subtitle'),
+                    style: AppTextStyle.s12_w400(color: AppColors.secondary),
+                  ),
+                  SizedBox(height: 51.h(context)),
+                  AppTextField(
+                    controller: controller.emailController,
+                    hintText: translation('email_hint'),
+                    prefixIconpath: 'assets/images/email.png',
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return translation('email_required');
+                      }
+                      if (!controller.emailReq.hasMatch(value)) {
+                        return translation('email_invalid');
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: 30.h(context)),
+                  Obx(
+                    () => AppTextField(
+                      controller: controller.passwordController,
+                      hintText: translation('password_hint'),
+                      prefixIconpath: 'assets/images/lock.png',
+                      obscureText: !controller.showPassword.value,
+                      suffixIcon: InkWell(
+                        onTap: controller.toggleShowPassword,
+                        child: Icon(
+                          controller.showPassword.value
+                              ? Icons.remove_red_eye
+                              : Icons.visibility_off,
+                        ),
+                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return translation('email_required');
-                        }
-                        if (!controller.emailReq.hasMatch(value)) {
-                          return translation('email_invalid');
+                          return translation('password_required');
+                        } else if (value.length < 6) {
+                          return translation('password_min_length');
                         }
                         return null;
                       },
                     ),
-                    SizedBox(height: 30.h(context)),
-                    Obx(
-                      () => AppTextField(
-                        controller: controller.passwordController,
-                        hintText: translation('password_hint'),
-                        prefixIconpath: 'assets/images/lock.png',
-                        obscureText: controller.showPassword.value,
-                        suffixIcon: InkWell(
-                          onTap: controller.toggleShowPassword,
-                          child: Icon(
-                            controller.showPassword.value
-                                ? Icons.visibility_off
-                                : Icons.remove_red_eye,
-                          ),
+                  ),
+                  SizedBox(height: 10.h(context)),
+                  Row(
+                    children: [
+                      Obx(
+                        () => Checkbox(
+                          value: controller.rememberMe.value,
+                          onChanged: controller.toggleRememberMe,
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return translation('password_required');
-                          } else if (value.length < 6) {
-                            return translation('password_min_length');
-                          }
-                          return null;
-                        },
                       ),
-                    ),
-                    SizedBox(height: 10.h(context)),
-                    Row(
-                      children: [
-                        Obx(
-                          () => Checkbox(
-                            value: controller.rememberMe.value,
-                            onChanged: controller.toggleRememberMe,
+                      Text(
+                        translation('remember_me'),
+                        style: AppTextStyle.s12_w400(color: AppColors.black),
+                      ),
+                      const Spacer(),
+                      TextButtons(
+                        text: translation('forgot_password'),
+                        isUnderLine: false,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 30.h(context)),
+                  Obx(
+                    () => controller.isLoading
+                        ? CircularProgressIndicator()
+                        : AppButton(
+                            text: translation('login_button'),
+                            onPressed: controller.login,
                           ),
+                  ),
+                  SizedBox(height: 40.h(context)),
+                  Row(
+                    children: [
+                      Expanded(child: Divider(color: AppColors.secondary)),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w(context),
                         ),
-                        Text(
-                          translation('remember_me'),
-                          style: AppTextStyle.s12_w400(color: AppColors.black),
+                        child: Text(
+                          translation('or_continue_with'),
+                          style: AppTextStyle.s13_w400(color: AppColors.secondary),
                         ),
-                        const Spacer(),
-                        TextButtons(
-                          text: translation('forgot_password'),
-                          isUnderLine: false,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 30.h(context)),
-                    Obx(
-                      () => controller.isLoading
-                          ? CircularProgressIndicator()
-                          : AppButton(
-                              text: translation('login_button'),
-                              onPressed: controller.login,
-                            ),
-                    ),
-                    SizedBox(height: 40.h(context)),
-                    Row(
-                      children: [
-                        Expanded(child: Divider(color: AppColors.secondary)),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10.w(context),
-                          ),
-                          child: Text(
-                            translation('or_continue_with'),
-                            style: AppTextStyle.s13_w400(color: AppColors.secondary),
-                          ),
-                        ),
-                        Expanded(child: Divider(color: AppColors.secondary)),
-                      ],
-                    ),
-                    SizedBox(height: 40.h(context)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        SocialButton(
-                          text: translation('apple_button'),
-                          imagepath: 'assets/images/apple.png',
-                        ),
-                        SizedBox(width: 18.w(context)),
-                        SocialButton(
-                          text: translation('google_button'),
-                          imagepath: 'assets/images/google.png',
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 40.h(context)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          translation('no_account'),
-                          style: AppTextStyle.s10_w400(color: AppColors.black),
-                        ),
-                        SizedBox(width: 5.w(context)),
-                        TextButtons(
-                          text: translation('create_account'),
-                          widget: const CreateAccountScreen(),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                      Expanded(child: Divider(color: AppColors.secondary)),
+                    ],
+                  ),
+                  SizedBox(height: 40.h(context)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      SocialButton(
+                        text: translation('apple_button'),
+                        imagepath: 'assets/images/apple.png',
+                      ),
+                      SizedBox(width: 18.w(context)),
+                      SocialButton(
+                        text: translation('google_button'),
+                        imagepath: 'assets/images/google.png',
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 40.h(context)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        translation('no_account'),
+                        style: AppTextStyle.s10_w400(color: AppColors.black),
+                      ),
+                      SizedBox(width: 5.w(context)),
+                      TextButtons(
+                        text: translation('create_account'),
+                        widget: const CreateAccountScreen(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),

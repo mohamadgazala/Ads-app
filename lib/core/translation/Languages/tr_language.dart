@@ -1,8 +1,13 @@
 class TRLanguage {
   static Map<String, String> get map => {
     //!--- general -------
+    '400_status_error_message': 'Geçersiz istek, lütfen girilen verileri kontrol edin',
     '404_status_error_message': 'Kullanıcı mevcut değil',
     '401_status_error_message': 'Bir kimlik doğrulama hatası oluştu',
+    '500_status_error_message': 'Sunucuda bir iç hata oluştu',
+    '503_status_error_message':
+        'Servis geçici olarak kullanılamıyor, lütfen daha sonra tekrar deneyin',
+    'call_unknown_error': 'Beklenmeyen bir hata oluştu, lütfen tekrar deneyin',
 
     'general_attention': 'Dikkat',
     'general_information': 'Bilgi',

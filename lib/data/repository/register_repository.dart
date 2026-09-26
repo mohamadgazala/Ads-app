@@ -16,28 +16,26 @@ class RegisterRepository {
     required RegisterRequestModel registerRequest,
   }) async {
     try {
-      return apiService
-          .request(
-            type: RequestType.post,
-            subRoute: AuthEndpoints.register,
-            headers: NetworkConfig.getHeaders(
-              type: RequestType.post,
-              needAuth: false,
-            ),
-            body: registerRequest.toJson(),
-          )
-          .then((response) {
-            CommonResponse commonResponse =
-                CommonResponse<Map<String, dynamic>>.fromJson(response);
+      final response = await apiService.request(
+        type: RequestType.post,
+        subRoute: AuthEndpoints.register,
+        headers: NetworkConfig.getHeaders(
+          type: RequestType.post,
+          needAuth: false,
+        ),
+        body: registerRequest.toJson(),
+      );
 
-            if (commonResponse.getStatus) {
-              final data = commonResponse.data as Map<String, dynamic>;
-              final RegisterDataModel model = RegisterDataModel.fromJson(data);
-              return Right(model);
-            } else {
-              return Left(commonResponse.getError);
-            }
-          });
+      CommonResponse commonResponse =
+          CommonResponse<Map<String, dynamic>>.fromJson(response);
+
+      if (commonResponse.getStatus) {
+        final data = commonResponse.data as Map<String, dynamic>;
+        final RegisterDataModel model = RegisterDataModel.fromJson(data);
+        return Right(model);
+      } else {
+        return Left(commonResponse.getError);
+      }
     } catch (e) {
       print(e.toString());
       return Left([ErrorModel(message: e.toString())]);

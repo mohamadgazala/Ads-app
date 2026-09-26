@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/Style/app_text_style.dart';
 
@@ -20,10 +21,7 @@ class TextButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => widget ?? Text('error')),
-        );
+        Get.to(() => widget ?? const Text('error'));
       },
       child: Text(
         text,

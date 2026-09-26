@@ -1,8 +1,13 @@
 class ENLanguage {
   static Map<String, String> get map => {
     //!--- general -------
+    '400_status_error_message': 'Invalid request, please check the entered data',
     '404_status_error_message': 'User not exist',
     '401_status_error_message': 'An authentication error occurred',
+    '500_status_error_message': 'An internal server error occurred',
+    '503_status_error_message':
+        'The service is temporarily unavailable, please try again later',
+    'call_unknown_error': 'An unexpected error occurred, please try again',
 
     'general_attention': 'Attention',
     'general_information': 'Information',

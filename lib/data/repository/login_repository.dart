@@ -16,28 +16,26 @@ class LoginRepository {
     required LoginRequestModel loginRequest,
   }) async {
     try {
-      return apiService
-          .request(
-            type: RequestType.post,
-            subRoute: AuthEndpoints.login,
-            headers: NetworkConfig.getHeaders(
-              type: RequestType.post,
-              needAuth: false,
-            ),
-            body: loginRequest.toJson(),
-          )
-          .then((response) {
-            CommonResponse commonResponse =
-                CommonResponse<Map<String, dynamic>>.fromJson(response);
+      final response = await apiService.request(
+        type: RequestType.post,
+        subRoute: AuthEndpoints.login,
+        headers: NetworkConfig.getHeaders(
+          type: RequestType.post,
+          needAuth: false,
+        ),
+        body: loginRequest.toJson(),
+      );
 
-            if (commonResponse.getStatus) {
-              final data = commonResponse.data as Map<String, dynamic>;
-              final LoginDataModel model = LoginDataModel.fromJson(data);
-              return Right(model);
-            } else {
-              return Left(commonResponse.getError);
-            }
-          });
+      CommonResponse commonResponse =
+          CommonResponse<Map<String, dynamic>>.fromJson(response);
+
+      if (commonResponse.getStatus) {
+        final data = commonResponse.data as Map<String, dynamic>;
+        final LoginDataModel model = LoginDataModel.fromJson(data);
+        return Right(model);
+      } else {
+        return Left(commonResponse.getError);
+      }
     } catch (e) {
       print(e.toString());
       return Left([ErrorModel(message: e.toString())]);

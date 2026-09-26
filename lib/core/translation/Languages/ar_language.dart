@@ -1,8 +1,13 @@
 class ARLanguage {
   static Map<String, String> get map => {
     //!--- general -------
+    '400_status_error_message': 'طلب غير صالح، يرجى التحقق من البيانات المدخلة',
     '404_status_error_message': 'المستخدم غير موجود',
     '401_status_error_message': 'حدث خطأ في المصادقة',
+    '500_status_error_message': 'حدث خطأ داخلي في الخادم',
+    '503_status_error_message':
+        'الخدمة غير متاحة مؤقتاً، يرجى المحاولة مرة أخرى لاحقاً',
+    'call_unknown_error': 'حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى',
 
     'general_attention': 'تنبيه',
     'general_information': 'معلومات',

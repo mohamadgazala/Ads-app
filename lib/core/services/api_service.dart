@@ -21,31 +21,29 @@ class ApiService {
 
     switch (type) {
       case RequestType.get:
-        response = await http.get(url, headers: headers);
+        response = await http
+            .get(url, headers: headers)
+            .timeout(const Duration(seconds: 20));
 
       case RequestType.post:
-        response = await http.post(
-          url,
-          headers: headers,
-          body: json.encode(body),
-        );
+        response = await http
+            .post(url, headers: headers, body: json.encode(body))
+            .timeout(const Duration(seconds: 20));
 
       case RequestType.put:
-        response = await http.put(
-          url,
-          headers: headers,
-          body: json.encode(body),
-        );
+        response = await http
+            .put(url, headers: headers, body: json.encode(body))
+            .timeout(const Duration(seconds: 20));
 
       case RequestType.patch:
-        response = await http.patch(
-          url,
-          headers: headers,
-          body: json.encode(body),
-        );
+        response = await http
+            .patch(url, headers: headers, body: json.encode(body))
+            .timeout(const Duration(seconds: 20));
 
       case RequestType.delete:
-        response = await http.delete(url, headers: headers);
+        response = await http
+            .delete(url, headers: headers)
+            .timeout(const Duration(seconds: 20));
     }
     // final decodedJson = json.decode(response.body);
     // final x = {
@@ -54,9 +52,25 @@ class ApiService {
     // };
     // return (x);
 
-    final decodedJson = response.body.isNotEmpty
-        ? json.decode(response.body) as Map<String, dynamic>
-        : <String, dynamic>{};
+    Map<String, dynamic> decodedJson;
+    try {
+      decodedJson = response.body.isNotEmpty
+          ? json.decode(response.body) as Map<String, dynamic>
+          : <String, dynamic>{};
+    } catch (e) {
+      // The server answered with a non-JSON body (HTML error page, malformed or
+      // unexpected payload). Report it like any other unknown server error
+      // instead of letting the exception escape and freeze the caller.
+      return {
+        "statusCode": 500,
+        "response": {
+          "data": null,
+          "extraCode": "",
+          "requestId": "",
+          "errors": null,
+        },
+      };
+    }
     return {
       "statusCode": response.statusCode,
       "response": {

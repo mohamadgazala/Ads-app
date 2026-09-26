@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/controllers/base_controller.dart';
+import 'package:Ads_app/controllers/login_controller.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
@@ -73,32 +74,37 @@ class CreateAccountController extends BaseController {
 
     setRxRequestStatus(RequestStatus.loading);
 
-    final result = await registerRepository.register(
-      registerRequest: RegisterRequestModel(
-        full_name: fullNameController.text.trim(),
-        email: emailController.text.trim(),
-        password: passwordController.text,
-        password_confirmation: confirmPasswordController.text,
-      ),
-    );
+    try {
+      final result = await registerRepository.register(
+        registerRequest: RegisterRequestModel(
+          full_name: fullNameController.text.trim(),
+          email: emailController.text.trim(),
+          password: passwordController.text,
+          password_confirmation: confirmPasswordController.text,
+        ),
+      );
 
-    setRxRequestStatus(RequestStatus.sucsess);
+      result.fold(
+        (errors) {
+          final message = errors.isNotEmpty
+              ? errors.first.message ?? translation('something_went_wrong')
+              : translation('something_went_wrong');
+          Get.snackbar(translation('error_title'), translation(message));
+        },
+        (registerData) async {
+          await storage.setAccessToken(value: registerData.accessToken ?? '');
+          await storage.setRefreshToken(value: registerData.refreshToken ?? '');
+          await storage.setEmail(value: emailController.text.trim());
+          await storage.setLoggedIn(value: false);
 
-    result.fold(
-      (errors) {
-        final message = errors.isNotEmpty
-            ? errors.first.message ?? translation('something_went_wrong')
-            : translation('something_went_wrong');
-        Get.snackbar(translation('error_title'), message);
-      },
-      (registerData) async {
-        await storage.setAccessToken(value: registerData.accessToken ?? '');
-        await storage.setRefreshToken(value: registerData.refreshToken ?? '');
-        await storage.setEmail(value: emailController.text.trim());
-        await storage.setLoggedIn(value: false);
-
-        Get.off(() => const LoginScreen());
-      },
-    );
+          Get.delete<LoginController>();
+          Get.off(() => const LoginScreen());
+        },
+      );
+    } catch (e) {
+      Get.snackbar(translation('error_title'), translation(e.toString()));
+    } finally {
+      setRxRequestStatus(RequestStatus.sucsess);
+    }
   }
 }
