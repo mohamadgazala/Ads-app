@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:Ads_app/controllers/base_controller.dart';
-import 'package:Ads_app/controllers/login_controller.dart';
+import 'package:Ads_app/core/base/base_controller.dart';
+import 'package:Ads_app/screens/login/login_controller.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/data/model/apis/register_request_model.dart';
 import 'package:Ads_app/data/repository/register_repository.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/screens/login/login_screen.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 
 class CreateAccountController extends BaseController {

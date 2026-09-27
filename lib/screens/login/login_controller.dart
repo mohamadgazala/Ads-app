@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Ads_app/controllers/base_controller.dart';
+import 'package:Ads_app/core/base/base_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:Ads_app/data/model/apis/language_model.dart';
@@ -8,7 +8,7 @@ import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/core/constants/storage_keys.dart';
 import 'package:Ads_app/data/model/apis/login_request_model.dart';
 import 'package:Ads_app/data/repository/login_repository.dart';
-import 'package:Ads_app/view/screens/main_screen.dart';
+import 'package:Ads_app/screens/main/main_screen.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 
 class LoginController extends BaseController {

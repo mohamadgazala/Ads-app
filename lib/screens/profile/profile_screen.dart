@@ -7,7 +7,7 @@ import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/app_button.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/screens/login/login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

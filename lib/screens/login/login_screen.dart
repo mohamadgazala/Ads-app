@@ -6,7 +6,7 @@ import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
-import 'create_account_screen.dart';
+import 'package:Ads_app/screens/create_account/create_account_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

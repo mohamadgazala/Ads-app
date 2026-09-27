@@ -1,5 +1,5 @@
-import 'package:Ads_app/controllers/create_account_controller.dart';
-import 'package:Ads_app/controllers/login_controller.dart';
+import 'package:Ads_app/screens/create_account/create_account_controller.dart';
+import 'package:Ads_app/screens/login/login_controller.dart';
 import 'package:Ads_app/core/services/api_service.dart';
 import 'package:Ads_app/core/services/language_service.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
