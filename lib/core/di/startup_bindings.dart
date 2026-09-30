@@ -25,8 +25,8 @@ class StartupBindings extends Bindings {
 
     Get.lazyPut(
       () => LoginController(
-        loginRepository: loginRepository,
-        storage: localStorageService,
+        //! loginRepository: loginRepository,
+        //! storage: localStorageService,
       ),
       fenix: true,
     );

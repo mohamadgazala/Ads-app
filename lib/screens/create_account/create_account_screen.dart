@@ -134,14 +134,18 @@ class CreateAccountScreen extends StatelessWidget {
                     children: [
                       Text(
                         translation('by_continuing_you_agree'),
-                        style: AppTextStyle.s10_w400(color: AppColors.secondary),
+                        style: AppTextStyle.s10_w400(
+                          color: AppColors.secondary,
+                        ),
                       ),
-                      TextButtons(text: translation('terms_conditions')),
+                      AppTextButton(text: translation('terms_conditions')),
                       Text(
                         translation('and_text'),
-                        style: AppTextStyle.s10_w400(color: AppColors.secondary),
+                        style: AppTextStyle.s10_w400(
+                          color: AppColors.secondary,
+                        ),
                       ),
-                      TextButtons(text: translation('privacy_policy')),
+                      AppTextButton(text: translation('privacy_policy')),
                     ],
                   ),
                   SizedBox(height: 20.h(context)),

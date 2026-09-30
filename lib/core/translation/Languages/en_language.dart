@@ -1,7 +1,8 @@
 class ENLanguage {
   static Map<String, String> get map => {
     //!--- general -------
-    '400_status_error_message': 'Invalid request, please check the entered data',
+    '400_status_error_message':
+        'Invalid request, please check the entered data',
     '404_status_error_message': 'User not exist',
     '401_status_error_message': 'An authentication error occurred',
     '500_status_error_message': 'An internal server error occurred',
@@ -50,7 +51,7 @@ class ENLanguage {
     'password_required': 'Password is required',
     'password_min_length': 'Password must be at least 6 characters',
     'remember_me': 'Remember me',
-    'forgot_password': 'Forgot password?',
+    'forgot_password': 'Forgot password',
     'login_button': 'Login',
     'or_continue_with': 'Or continue with',
     'apple_button': 'Apple',

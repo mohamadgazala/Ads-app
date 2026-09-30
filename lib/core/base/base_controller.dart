@@ -6,8 +6,7 @@ import 'package:get/get.dart';
 
 class BaseController extends GetxController {
   final rxRequestStatus = RequestStatus.none.obs;
-  void setRxRequestStatus(RequestStatus value) =>
-      rxRequestStatus.value = value;
+  void setRxRequestStatus(RequestStatus value) => rxRequestStatus.value = value;
 
   RxList<OperationType> rxOperationTypeList = <OperationType>[].obs;
 

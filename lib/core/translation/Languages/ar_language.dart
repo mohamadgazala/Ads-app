@@ -50,7 +50,7 @@ class ARLanguage {
     'password_required': 'كلمة المرور مطلوبة',
     'password_min_length': 'كلمة المرور يجب ألا تقل عن 6 أحرف',
     'remember_me': 'تذكرني',
-    'forgot_password': 'نسيت كلمة المرور؟',
+    'forgot_password': 'نسيت كلمة المرور',
     'login_button': 'تسجيل الدخول',
     'or_continue_with': 'أو المتابعة مع',
     'apple_button': 'Apple',

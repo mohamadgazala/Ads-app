@@ -1,3 +1,5 @@
+// import 'package:Ads_app/screens/home/home_screen.dart';
+import 'package:Ads_app/screens/login/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
@@ -5,7 +7,7 @@ import 'package:Ads_app/core/services/camera_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/core/Style/app_text_style.dart';
 //import 'package:Ads_app/screens/login/login_screen.dart';
-import 'package:Ads_app/screens/splash/splash_screen.dart';
+// import 'package:Ads_app/screens/splash/splash_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
@@ -50,7 +52,8 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       initialBinding: StartupBindings(),
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      home: LoginScreen(),
+      //SplashScreen(),
       theme: ThemeData(fontFamily: 'Cairo'),
       translations: AppTranslations(),
       locale: languageService.getLocale(),

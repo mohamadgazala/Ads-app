@@ -1,3 +1,4 @@
+import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/Style/app_text_style.dart';
@@ -34,18 +35,18 @@ class AppTextField extends StatelessWidget {
         decoration: InputDecoration(
           errorText: errorText,
           hintText: hintText,
-          hintStyle: AppTextStyle.s12_w400(color: Colors.grey),
+          hintStyle: AppTextStyle.s12_w400(color: AppColors.grey),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r(context)),
           ),
           prefixIcon: prefixIconpath == null
               ? null
               : Padding(
-                  padding: EdgeInsets.all(8.0.r(context)),
+                  padding: EdgeInsets.only(right: 15.w(context)),
                   child: Image.asset(
                     prefixIconpath!,
-                    width: 23.r(context),
-                    height: 23.r(context),
+                    width: 23.w(context),
+                    height: 23.h(context),
                   ),
                 ),
 
