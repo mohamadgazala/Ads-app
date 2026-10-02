@@ -5,13 +5,19 @@ import 'package:Ads_app/core/colors/app_colors.dart';
 class SocialButton extends StatelessWidget {
   final String text;
   final String imagepath;
+  final Function()? onTap;
 
-  const SocialButton({super.key, required this.text, required this.imagepath});
+  const SocialButton({
+    super.key,
+    required this.text,
+    required this.imagepath,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         width: 168.w(context),
         height: 40.h(context),

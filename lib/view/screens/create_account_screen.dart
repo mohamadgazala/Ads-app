@@ -151,7 +151,11 @@ class CreateAccountScreen extends StatelessWidget {
                             color: AppColors.secondary,
                           ),
                         ),
-                        TextButtons(text: translation('terms_conditions')),
+                        AppTextButton(
+                          text: translation('terms_conditions'),
+                          onPressed: controller.opentermsurl,
+                          underline: true,
+                        ),
                         Text(
                           translation('and_text'),
                           style: TextStyle(
@@ -161,7 +165,11 @@ class CreateAccountScreen extends StatelessWidget {
                             color: AppColors.secondary,
                           ),
                         ),
-                        TextButtons(text: translation('privacy_policy')),
+                        AppTextButton(
+                          text: translation('privacy_policy'),
+                          onPressed: controller.openprivacyurl,
+                          underline: true,
+                        ),
                       ],
                     ),
                     SizedBox(height: 20.h(context)),

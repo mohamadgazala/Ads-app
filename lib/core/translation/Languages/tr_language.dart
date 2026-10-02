@@ -69,6 +69,25 @@ class TRLanguage {
     'and_text': ' ve ',
     'privacy_policy': 'Gizlilik Politikası',
 
+    //!--- forget password ------- //
+    'password_recavery': 'Şifre Kurtarma',
+    'Enter_your_email_address_and we_will_send_you_a_6-digit_verification_code':
+        'E-posta adresinizi girin, size 6 haneli bir doğrulama kodu göndereceğiz',
+    'send_code': 'Kod Gönder',
+    'you_remamber_your_password': 'Şifrenizi hatırlıyor musunuz?',
+    'login': 'Giriş Yap',
+    'we': 'biz',
+    'We sent a 6-digit verification code to ':
+        'Size 6 haneli bir doğrulama kodu gönderdik: ',
+    'enter the code along with your new password.':
+        'yeni şifrenizle birlikte kodu girin.',
+    'new_password_hint': 'Yeni Şifre',
+    'confirm_new_password_hint': 'Yeni Şifreyi Onayla',
+    'save_passwoerd': 'Şifreyi Kaydet',
+    'code_required': 'Lütfen doğrulama kodunu girin',
+    'resend_code': 'Kodu Tekrar Gönder',
+    'resend_after': 'Kodu tekrar gönderebilirsiniz',
+
     //!--- home -------
     'city_homs': 'Homs',
     'city_damascus': 'Dimaşk',

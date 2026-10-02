@@ -45,8 +45,8 @@ class ARLanguage {
     'password_required': 'كلمة المرور مطلوبة',
     'password_min_length': 'كلمة المرور يجب ألا تقل عن 6 أحرف',
     'remember_me': 'تذكرني',
-    'forgot_password': 'نسيت كلمة المرور؟',
-    'login_button': 'تسجيل الدخول',
+    'forgot_password': 'نسيت كلمة المرور',
+    'login_button': 'تسجيل ',
     'or_continue_with': 'أو المتابعة مع',
     'apple_button': 'Apple',
     'google_button': 'Google',
@@ -68,6 +68,26 @@ class ARLanguage {
     'terms_conditions': 'الشروط والأحكام',
     'and_text': ' و ',
     'privacy_policy': 'سياسة الخصوصية',
+
+    //!--- forget password ------- //
+    'password_recavery': 'استعادة كلمة المرور',
+    'Enter_your_email_address_and we_will_send_you_a_6-digit_verification_code':
+        'أدخل بريدك الإلكتروني وسنرسل لك رمز تحقق مكون من 6 أرقام',
+    'send_code': 'إرسال الرمز',
+    'you_remamber_your_password': 'هل تتذكر كلمة المرور؟',
+    'login': 'تسجيل الدخول',
+    'we': 'نحن',
+    'We sent a 6-digit verification code to ':
+        'لقد أرسلنا رمز تحقق مكون من 6 أرقام إلى ',
+    'enter the code along with your new password.':
+        'أدخل الرمز مع كلمة المرور الجديدة.',
+    'new_password_hint': 'كلمة المرور الجديدة',
+    'confirm_new_password_hint': 'تأكيد كلمة المرور الجديدة',
+    'save_passwoerd': 'حفظ كلمة المرور',
+    'code_required': 'يرجى إدخال رمز التحقق',
+    'resend_code': 'إعادة إرسال الرمز',
+    'resend_after': 'لم يصلك الرمز؟اعادة الارسال بعد',
+    "Didn't_receive_the_code?": "لم يصلك الرمز؟",
 
     //!--- home -------
     'city_homs': 'حمص',

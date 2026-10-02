@@ -1,3 +1,7 @@
+import 'package:Ads_app/core/services/google_sign_in_service.dart';
+import 'package:Ads_app/data/model/apis/SocialRequestModel.dart';
+import 'package:Ads_app/view/screens/create_account_screen.dart';
+import 'package:Ads_app/view/screens/forget%20password/forget_password_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/controllers/base_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
@@ -18,7 +22,6 @@ class LoginController extends BaseController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
-
   RxBool showPassword = true.obs;
   RxBool rememberMe = false.obs;
 
@@ -34,6 +37,22 @@ class LoginController extends BaseController {
 
     emailController.text = storage.getEmail();
     rememberMe.value = storage.getRememberMe();
+  }
+
+  final _googleService = GoogleAuthService();
+
+  Future<void> loginWithGoogle() async {
+    setRxRequestStatus(RequestStatus.loading);
+    final idToken = await _googleService.signInAndGetIdToken();
+    setRxRequestStatus(RequestStatus.sucsess);
+
+    if (idToken == null) {
+      Get.snackbar('خطأ', 'تم إلغاء تسجيل الدخول أو فشل');
+      return;
+    }
+
+    print('Google ID Token: $idToken');
+    loginwithsocial(idToken);
   }
 
   @override
@@ -53,6 +72,14 @@ class LoginController extends BaseController {
     }
   }
 
+  void gotoforgetpasswordscreen() {
+    Get.to(ForgetPasswordScreen());
+  }
+
+  void gotocreateaccountscreen() {
+    Get.to(CreateAccountScreen());
+  }
+
   void changeLanguage(String culture) async {
     Get.updateLocale(Locale(culture));
 
@@ -61,6 +88,30 @@ class LoginController extends BaseController {
     );
 
     languageService.refreshAppLanguage();
+  }
+
+  Future<void> loginwithsocial(String idToken) async {
+    final result = await authRepository.social(
+      socialRequestModel: SocialRequestModel(
+        provider: "google",
+        idToken: idToken,
+      ),
+    );
+
+    result.fold(
+      (errors) {
+        final message = errors.isNotEmpty
+            ? errors.first.message ?? translation('something_went_wrong')
+            : translation('something_went_wrong');
+        Get.snackbar(translation('error_title'), message);
+      },
+      (data) async {
+        await storage.setAccessToken(value: data.accessToken ?? '');
+        await storage.setRefreshToken(value: data.refreshToken ?? '');
+        await storage.setLoggedIn(value: true);
+        Get.offAll(() => MainScreen());
+      },
+    );
   }
 
   Future<void> login() async {

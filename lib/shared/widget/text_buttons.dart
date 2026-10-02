@@ -1,42 +1,36 @@
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:flutter/material.dart';
-import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 
-class TextButtons extends StatelessWidget {
-  final Widget? widget;
-  final num? fontSize;
+class AppTextButton extends StatelessWidget {
+  final Function()? onPressed;
   final String text;
-  final bool isUnderLine;
-
-  const TextButtons({
+  final bool? underline;
+  const AppTextButton({
     super.key,
-    this.widget,
+    this.onPressed,
     required this.text,
-    this.fontSize = 10,
-    this.isUnderLine = true,
+    this.underline = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => widget ?? Text('error')),
-        );
-      },
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+      ),
       child: Text(
         text,
-        style: TextStyle(
-          decoration: isUnderLine
-              ? TextDecoration.underline
-              : TextDecoration.none,
-          fontSize: fontSize!.sp(context),
-          decorationColor: AppColors.text,
-          color: AppColors.text,
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-        ),
+        style: underline!
+            ? AppTextStyle.s10_w400(color: AppColors.text).copyWith(
+                decoration: TextDecoration.underline,
+                decorationColor: AppColors.text,
+              )
+            : AppTextStyle.s10_w400(color: AppColors.text),
       ),
     );
   }

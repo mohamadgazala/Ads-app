@@ -1,3 +1,5 @@
+import 'package:Ads_app/core/di/service_locator.dart';
+import 'package:Ads_app/shared/widget/webviewwidget.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/controllers/base_controller.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
@@ -41,6 +43,7 @@ class CreateAccountController extends BaseController {
     emailController = TextEditingController();
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
+    gitlinks();
   }
 
   @override
@@ -58,6 +61,36 @@ class CreateAccountController extends BaseController {
 
   void toggleShowConfirmPassword() {
     showConfirmPassword.value = !showConfirmPassword.value;
+  }
+
+  String termsurl = '';
+  String privacyurl = '';
+
+  Future<void> gitlinks() async {
+    final result = await contentRepository.links();
+    result.fold((l) {}, (r) {
+      termsurl = r.termsUrl ?? '';
+      privacyurl = r.privacyUrl ?? '';
+    });
+  }
+
+  void opentermsurl() {
+    _openWebPage(termsurl, translation('terms_and_conditions'));
+  }
+
+  void openprivacyurl() {
+    _openWebPage(privacyurl, translation('privacy_policy'));
+  }
+
+  void _openWebPage(String url, String title) {
+    if (url.isEmpty) {
+      Get.snackbar(
+        translation('error_title'),
+        translation('something_went_wrong'),
+      );
+      return;
+    }
+    Get.to(() => WebViewScreen(url: url, title: title));
   }
 
   Future<void> createAccount() async {

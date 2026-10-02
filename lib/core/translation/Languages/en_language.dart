@@ -69,6 +69,26 @@ class ENLanguage {
     'and_text': ' and ',
     'privacy_policy': 'Privacy Policy',
 
+    //!--- forget password ------- //
+    'password_recavery': 'Password Recovery',
+    'Enter_your_email_address_and we_will_send_you_a_6-digit_verification_code':
+        'Enter your email address and we will send you a 6-digit verification code',
+    'send_code': 'Send Code',
+    'you_remamber_your_password': 'You remember your password?',
+    'login': 'Login',
+    'we': 'we',
+    'We sent a 6-digit verification code to ':
+        'We sent a 6-digit verification code to ',
+    'enter the code along with your new password.':
+        'enter the code along with your new password.',
+    'new_password_hint': 'New Password',
+    'confirm_new_password_hint': 'Confirm New Password',
+    'save_passwoerd': 'Save Password',
+    'code_required': 'Please enter the verification code',
+    'resend_the_code': 'Resend The Code',
+    'resend_after': 'You can resend the code after',
+    "Didn't_receive_the_code?":"Didn't receive the code?",
+
     //!--- home -------
     'city_homs': 'Homs',
     'city_damascus': 'Damascus',

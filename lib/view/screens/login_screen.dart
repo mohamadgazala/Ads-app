@@ -1,3 +1,4 @@
+import 'package:Ads_app/view/screens/forget%20password/forget_password_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
@@ -26,34 +27,34 @@ class LoginScreen extends StatelessWidget {
                 key: controller.formKey,
                 child: Column(
                   children: [
-                    IconButton(
-                      onPressed: () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) {
-                            return Column(
-                              children: [
-                                AppButton(
-                                  text: translation('arabic_language'),
-                                  onPressed: () {
-                                    controller.changeLanguage('ar');
-                                    Navigator.pop(context);
-                                  },
-                                ),
-                                AppButton(
-                                  text: translation('english_language'),
-                                  onPressed: () {
-                                    controller.changeLanguage('en');
-                                    Navigator.pop(context);
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      },
-                      icon: Icon(Icons.language),
-                    ),
+                    // IconButton(
+                    //   onPressed: () {
+                    //     showModalBottomSheet(
+                    //       context: context,
+                    //       builder: (context) {
+                    //         return Column(
+                    //           children: [
+                    //             AppButton(
+                    //               text: translation('arabic_language'),
+                    //               onPressed: () {
+                    //                 controller.changeLanguage('ar');
+                    //                 Navigator.pop(context);
+                    //               },
+                    //             ),
+                    //             AppButton(
+                    //               text: translation('english_language'),
+                    //               onPressed: () {
+                    //                 controller.changeLanguage('en');
+                    //                 Navigator.pop(context);
+                    //               },
+                    //             ),
+                    //           ],
+                    //         );
+                    //       },
+                    //     );
+                    //   },
+                    //   icon: Icon(Icons.language),
+                    // ),
                     SizedBox(height: 52.h(context)),
                     Image.asset(
                       'assets/images/logo.png',
@@ -76,7 +77,7 @@ class LoginScreen extends StatelessWidget {
                         fontFamily: 'Cairo',
                         fontWeight: FontWeight.w400,
                         fontSize: 12.sp(context),
-                        color: AppColors.secondary,
+                        color: AppColors.black,
                       ),
                     ),
                     SizedBox(height: 51.h(context)),
@@ -121,25 +122,28 @@ class LoginScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h(context)),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Obx(
-                          () => Checkbox(
-                            value: controller.rememberMe.value,
-                            onChanged: controller.toggleRememberMe,
-                          ),
-                        ),
-                        Text(
-                          translation('remember_me'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontSize: 12.sp(context),
-                          ),
-                        ),
-                        const Spacer(),
-                        TextButtons(
+                        // Obx(
+                        //   () => Checkbox(
+                        //     value: controller.rememberMe.value,
+                        //     onChanged: controller.toggleRememberMe,
+                        //   ),
+                        // ),
+                        // Text(
+                        //   translation('remember_me'),
+                        //   style: TextStyle(
+                        //     fontFamily: 'Cairo',
+                        //     fontSize: 12.sp(context),
+                        //   ),
+                        // ),
+                        // const Spacer(),
+                        AppTextButton(
                           text: translation('forgot_password'),
-                          isUnderLine: false,
+                          onPressed: controller.gotoforgetpasswordscreen,
+                          underline: false,
                         ),
+                        SizedBox(width: 14.w(context)),
                       ],
                     ),
                     SizedBox(height: 30.h(context)),
@@ -182,6 +186,7 @@ class LoginScreen extends StatelessWidget {
                         SocialButton(
                           text: translation('google_button'),
                           imagepath: 'assets/images/google.png',
+                          onTap: controller.loginWithGoogle,
                         ),
                       ],
                     ),
@@ -197,10 +202,10 @@ class LoginScreen extends StatelessWidget {
                             fontSize: 10.sp(context),
                           ),
                         ),
-                        SizedBox(width: 5.w(context)),
-                        TextButtons(
+                        AppTextButton(
                           text: translation('create_account'),
-                          widget: const CreateAccountScreen(),
+                          onPressed: controller.gotocreateaccountscreen,
+                          underline: true,
                         ),
                       ],
                     ),
