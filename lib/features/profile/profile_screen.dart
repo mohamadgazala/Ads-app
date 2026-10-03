@@ -1,11 +1,11 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:Ads_app/core/constants/storage_keys.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/shared/widget/app_button.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/features/auth/login/login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -43,11 +43,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             AppButton(
               text: translation('logout_button'),
               onPressed: () {
-                _localStorageService.remove(key: StorageKeys.loggedIn);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => LoginScreen()),
-                );
+                _localStorageService.removeLoggedIn();
+                // (قديم) Navigator.push(context, MaterialPageRoute(builder: (context) => LoginScreen()));
+                // ليش علقته: كان يحط Login فوق Main (وزر الرجوع بيرجّع للتطبيق بعد تسجيل الخروج)،
+                // وبيخلي Login مو أول route، فـ Get.until(route.isFirst) بشاشات النسيان كانت رح توقف على Main.
+                Get.offAll(() => const LoginScreen());
               },
             ),
           ],

@@ -3,6 +3,10 @@ class ENLanguage {
     //!--- general -------
     '404_status_error_message': 'User not exist',
     '401_status_error_message': 'An authentication error occurred',
+    '400_status_error_message': 'Bad request',
+    '500_status_error_message': 'A server error occurred',
+    '503_status_error_message': 'The service is temporarily unavailable',
+    'call_unknown_error': 'An unknown error occurred',
 
     'general_attention': 'Attention',
     'general_information': 'Information',
@@ -52,6 +56,7 @@ class ENLanguage {
     'google_button': 'Google',
     'no_account': "Don't have an account?",
     'create_account': 'Create Account',
+    'google_sign_in_cancelled': 'Sign-in was cancelled or failed',
 
     //!--- create account -------
     'create_account_title': 'Create Account',
@@ -66,6 +71,7 @@ class ENLanguage {
     'create_account_button': 'Create Account',
     'by_continuing_you_agree': 'By continuing, you agree to ',
     'terms_conditions': 'Terms and Conditions',
+    'terms_and_conditions': 'Terms and Conditions',
     'and_text': ' and ',
     'privacy_policy': 'Privacy Policy',
 
@@ -86,6 +92,7 @@ class ENLanguage {
     'save_passwoerd': 'Save Password',
     'code_required': 'Please enter the verification code',
     'resend_the_code': 'Resend The Code',
+    'resend_code': 'Resend Code',
     'resend_after': 'You can resend the code after',
     "Didn't_receive_the_code?":"Didn't receive the code?",
 
@@ -103,6 +110,10 @@ class ENLanguage {
     'best_deals_near_you': 'Best deals near you',
     'newly_arrived': 'Newly arrived',
     'ads_count_suffix': ' ads',
+    'product_nike_black_shoes': 'Black Nike shoes',
+    'product_playstation_5': 'PlayStation 5',
+    'product_canon_camera': 'Canon camera',
+    'product_rolex_watch': 'Rolex watch',
 
     //!--- profile -------
     'profile_title': 'Profile',

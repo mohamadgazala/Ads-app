@@ -3,6 +3,10 @@ class ARLanguage {
     //!--- general -------
     '404_status_error_message': 'المستخدم غير موجود',
     '401_status_error_message': 'حدث خطأ في المصادقة',
+    '400_status_error_message': 'طلب غير صالح',
+    '500_status_error_message': 'حدث خطأ في الخادم',
+    '503_status_error_message': 'الخدمة غير متاحة مؤقتاً',
+    'call_unknown_error': 'حدث خطأ غير معروف',
 
     'general_attention': 'تنبيه',
     'general_information': 'معلومات',
@@ -52,6 +56,7 @@ class ARLanguage {
     'google_button': 'Google',
     'no_account': 'ليس لديك حساب؟',
     'create_account': 'إنشاء حساب',
+    'google_sign_in_cancelled': 'تم إلغاء تسجيل الدخول أو فشل',
 
     //!--- create account -------
     'create_account_title': 'إنشاء حساب',
@@ -66,6 +71,7 @@ class ARLanguage {
     'create_account_button': 'إنشاء الحساب',
     'by_continuing_you_agree': 'بالمتابعة، أنت توافق على ',
     'terms_conditions': 'الشروط والأحكام',
+    'terms_and_conditions': 'الشروط والأحكام',
     'and_text': ' و ',
     'privacy_policy': 'سياسة الخصوصية',
 
@@ -103,6 +109,10 @@ class ARLanguage {
     'best_deals_near_you': 'أفضل الصفقات القريبة منك',
     'newly_arrived': 'وصل حديثاً',
     'ads_count_suffix': ' إعلان',
+    'product_nike_black_shoes': 'حذاء نايك اسود',
+    'product_playstation_5': 'بلاي ستيشن5',
+    'product_canon_camera': 'كاميرا كانون',
+    'product_rolex_watch': 'ساعة Rolex',
 
     //!--- profile -------
     'profile_title': 'الملف الشخصي',

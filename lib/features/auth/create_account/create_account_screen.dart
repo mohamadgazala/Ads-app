@@ -1,3 +1,4 @@
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:get/get.dart';
@@ -11,11 +12,9 @@ class CreateAccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = createAccountController;
-
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
+    return GetBuilder(
+      init: createAccountController,
+      builder: (controller) => Scaffold(
         backgroundColor: Colors.white,
         body: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -34,21 +33,12 @@ class CreateAccountScreen extends StatelessWidget {
                     SizedBox(height: 19.h(context)),
                     Text(
                       translation('create_account_title'),
-                      style: TextStyle(
-                        fontSize: 16.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: AppTextStyle.s16_w700(color: AppColors.black),
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
                       translation('create_account_subtitle'),
-                      style: TextStyle(
-                        fontSize: 12.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.secondary,
-                      ),
+                      style: AppTextStyle.s12_w400(color: AppColors.secondary),
                     ),
                     SizedBox(height: 51.h(context)),
                     AppTextField(
@@ -144,30 +134,24 @@ class CreateAccountScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('by_continuing_you_agree'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
+                          style: AppTextStyle.s10_w400(
                             color: AppColors.secondary,
                           ),
                         ),
                         AppTextButton(
                           text: translation('terms_conditions'),
-                          onPressed: controller.opentermsurl,
+                          onPressed: controller.openTermsUrl,
                           underline: true,
                         ),
                         Text(
                           translation('and_text'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
+                          style: AppTextStyle.s10_w400(
                             color: AppColors.secondary,
                           ),
                         ),
                         AppTextButton(
                           text: translation('privacy_policy'),
-                          onPressed: controller.openprivacyurl,
+                          onPressed: controller.openPrivacyUrl,
                           underline: true,
                         ),
                       ],

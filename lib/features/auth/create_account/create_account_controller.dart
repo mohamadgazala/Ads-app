@@ -1,23 +1,24 @@
-import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/shared/widget/webviewwidget.dart';
 import 'package:flutter/material.dart';
-import 'package:Ads_app/controllers/base_controller.dart';
+import 'package:Ads_app/core/base/base_controller.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:get/get.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:Ads_app/data/model/apis/register_request_model.dart';
-import 'package:Ads_app/data/repository/register_repository.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/data/repository/auth_repository.dart';
+import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 
 class CreateAccountController extends BaseController {
   CreateAccountController({
     required this.storage,
-    required this.registerRepository,
+    required this.authRepository,
+    required this.contentRepository,
   });
 
   final LocalStorageService storage;
-  final RegisterRepository registerRepository;
+  final AuthRepository authRepository;
+  final ContentRepository contentRepository;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   late final TextEditingController fullNameController;
@@ -43,7 +44,7 @@ class CreateAccountController extends BaseController {
     emailController = TextEditingController();
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
-    gitlinks();
+    getLinks();
   }
 
   @override
@@ -63,23 +64,23 @@ class CreateAccountController extends BaseController {
     showConfirmPassword.value = !showConfirmPassword.value;
   }
 
-  String termsurl = '';
-  String privacyurl = '';
+  String termsUrl = '';
+  String privacyUrl = '';
 
-  Future<void> gitlinks() async {
+  Future<void> getLinks() async {
     final result = await contentRepository.links();
     result.fold((l) {}, (r) {
-      termsurl = r.termsUrl ?? '';
-      privacyurl = r.privacyUrl ?? '';
+      termsUrl = r.termsUrl ?? '';
+      privacyUrl = r.privacyUrl ?? '';
     });
   }
 
-  void opentermsurl() {
-    _openWebPage(termsurl, translation('terms_and_conditions'));
+  void openTermsUrl() {
+    _openWebPage(termsUrl, translation('terms_and_conditions'));
   }
 
-  void openprivacyurl() {
-    _openWebPage(privacyurl, translation('privacy_policy'));
+  void openPrivacyUrl() {
+    _openWebPage(privacyUrl, translation('privacy_policy'));
   }
 
   void _openWebPage(String url, String title) {
@@ -106,7 +107,7 @@ class CreateAccountController extends BaseController {
 
     setRxRequestStatus(RequestStatus.loading);
 
-    final result = await registerRepository.register(
+    final result = await authRepository.register(
       registerRequest: RegisterRequestModel(
         full_name: fullNameController.text.trim(),
         email: emailController.text.trim(),
@@ -130,7 +131,8 @@ class CreateAccountController extends BaseController {
         await storage.setEmail(value: emailController.text.trim());
         await storage.setLoggedIn(value: false);
 
-        Get.off(() => const LoginScreen());
+        //  Get.off(() => const LoginScreen());
+        Get.until((route) => route.isFirst);
       },
     );
   }

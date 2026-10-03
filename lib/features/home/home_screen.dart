@@ -226,14 +226,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       ProductCard(
                         imagePath: 'assets/images/homeimages/download 3.png',
                         price: '   150',
-                        title: '    حذاء نايك اسود ',
+                        title: '    ${translation('product_nike_black_shoes')} ',
                       ),
                       SizedBox(width: 27.w(context)),
                       ProductCard(
                         imagePath:
                             'assets/images/homeimages/Screenshot_20260402_061011_Google 6.png',
                         price: '   700',
-                        title: '    بلاي ستيشن5',
+                        title: '    ${translation('product_playstation_5')}',
                       ),
                       SizedBox(width: 27.w(context)),
 
@@ -241,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         imagePath:
                             'assets/images/homeimages/Screenshot_20260402_061011_Google 3.png',
                         price: '   1000',
-                        title: '    كاميرا كانون',
+                        title: '    ${translation('product_canon_camera')}',
                       ),
                     ],
                   ),
@@ -266,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         imagePath:
                             'assets/images/homeimages/m126234-0051_Slide3_landscape-1024x1024 3.png',
                         price: '   15000',
-                        title: '    ساعة Rolex',
+                        title: '    ${translation('product_rolex_watch')}',
                       ),
                       SizedBox(width: 27.w(context)),
                       ProductCard(

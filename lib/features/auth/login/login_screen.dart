@@ -1,4 +1,4 @@
-import 'package:Ads_app/view/screens/forget%20password/forget_password_screen.dart';
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
@@ -6,18 +6,15 @@ import 'package:get/get.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/shared/widget/widgets.dart';
-import 'create_account_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = loginController;
-
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
+    return GetBuilder(
+      init: loginController,
+      builder: (controller) => Scaffold(
         backgroundColor: Colors.white,
         body: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -64,21 +61,12 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 19.h(context)),
                     Text(
                       translation('login_title'),
-                      style: TextStyle(
-                        fontSize: 16.sp(context),
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: AppTextStyle.s16_w700(color: AppColors.black),
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
                       translation('login_subtitle'),
-                      style: TextStyle(
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 12.sp(context),
-                        color: AppColors.black,
-                      ),
+                      style: AppTextStyle.s12_w400(color: AppColors.black),
                     ),
                     SizedBox(height: 51.h(context)),
                     AppTextField(
@@ -140,7 +128,7 @@ class LoginScreen extends StatelessWidget {
                         // const Spacer(),
                         AppTextButton(
                           text: translation('forgot_password'),
-                          onPressed: controller.gotoforgetpasswordscreen,
+                          onPressed: controller.goToForgetPasswordScreen,
                           underline: false,
                         ),
                         SizedBox(width: 14.w(context)),
@@ -165,8 +153,7 @@ class LoginScreen extends StatelessWidget {
                           ),
                           child: Text(
                             translation('or_continue_with'),
-                            style: TextStyle(
-                              fontSize: 13.sp(context),
+                            style: AppTextStyle.s13_w400(
                               color: AppColors.secondary,
                             ),
                           ),
@@ -196,15 +183,11 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('no_account'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
-                          ),
+                          style: AppTextStyle.s10_w400(color: AppColors.black),
                         ),
                         AppTextButton(
                           text: translation('create_account'),
-                          onPressed: controller.gotocreateaccountscreen,
+                          onPressed: controller.goToCreateAccountScreen,
                           underline: true,
                         ),
                       ],

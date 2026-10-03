@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:Ads_app/view/screens/add_screen.dart';
-import 'package:Ads_app/view/screens/home_screen.dart';
-import 'package:Ads_app/view/screens/masseg_screen.dart';
-import 'package:Ads_app/view/screens/profile_screen.dart';
-import 'package:Ads_app/view/screens/saved_screen.dart';
+import 'package:Ads_app/features/add/add_screen.dart';
+import 'package:Ads_app/features/home/home_screen.dart';
+import 'package:Ads_app/features/messages/masseg_screen.dart';
+import 'package:Ads_app/features/profile/profile_screen.dart';
+import 'package:Ads_app/features/saved/saved_screen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 enum BottomNavItem {

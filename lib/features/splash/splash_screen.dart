@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
-import 'package:Ads_app/view/screens/main_screen.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/features/main/main_screen.dart';
+import 'package:Ads_app/features/auth/login/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

@@ -1,17 +1,14 @@
 import 'dart:async';
 
-import 'package:Ads_app/controllers/base_controller.dart';
+import 'package:Ads_app/core/base/base_controller.dart';
 import 'package:Ads_app/core/enums/request_status_enum.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/data/model/apis/ForgotPasswordRequestModel.dart';
 import 'package:Ads_app/data/model/apis/ResetPasswordRequestModel.dart';
 import 'package:Ads_app/data/repository/auth_repository.dart';
-import 'package:Ads_app/view/screens/forget%20password/reset_password_screen.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
+import 'package:Ads_app/features/auth/forget_password/reset_password_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class ForgetPasswordController extends BaseController {
@@ -34,7 +31,7 @@ class ForgetPasswordController extends BaseController {
 
   int codeLength = 6;
   late int resendSeconds;
-  String key = '';
+  String devCode = '';
   late final PinInputController pinController;
   RxInt secondsLeft = 0.obs;
   Timer? _timer;
@@ -66,7 +63,7 @@ class ForgetPasswordController extends BaseController {
     super.onClose();
   }
 
-  Future<void> forgetpassword() async {
+  Future<void> forgetPassword() async {
     final isValid = forgetformKey.currentState?.validate() ?? false;
 
     if (!isValid) {
@@ -104,9 +101,9 @@ class ForgetPasswordController extends BaseController {
         Get.snackbar(translation('error_title'), message);
       },
       (forgetpassworddata) {
-        key = forgetpassworddata.devCode ?? '';
+        devCode = forgetpassworddata.devCode ?? '';
         resendSeconds = forgetpassworddata.resendAfterSeconds ?? 60;
-        debugPrint('dev_token: $key'); //?
+        debugPrint('dev_token: $devCode'); //?
         pinController.clear();
         _startTimer();
         if (!isResend) Get.to(() => ResetPasswordScreen());
@@ -136,11 +133,15 @@ class ForgetPasswordController extends BaseController {
     showConfirmPassword.value = !showConfirmPassword.value;
   }
 
-  void gotologinscreen() {
-    Get.to(LoginScreen());
+  void goToLoginScreen() {
+    // (قديم) Get.to(LoginScreen());
+    // ليش علقته: Login موجود أصلاً تحت بالـ stack، فهاد السطر كان يعمل نسخة ثانية منه،
+    // والنسختين بيشاركوا نفس formKey من نفس الكونترولر فبيطلع "Multiple widgets used the same GlobalKey".
+    // هلق منرجع للـ Login الموجود (أول route بالـ stack).
+    Get.until((route) => route.isFirst);
   }
 
-  Future<void> resetpassword() async {
+  Future<void> resetPassword() async {
     final isValid = resestformKey.currentState?.validate() ?? false;
 
     if (!isValid) {
@@ -162,8 +163,8 @@ class ForgetPasswordController extends BaseController {
 
     final result = await authRepository.resetpassword(
       resetPasswordRequestModel: ResetPasswordRequestModel(
-        email: emailController.text,
-        code: code, // جديد: الكود اللي كتبه المستخدم بدل key
+        email: emailController.text.trim(),
+        code: code, 
         newPassword: passwordController.text,
         newPasswordConfirmation: confirmPasswordController.text,
       ),
@@ -180,14 +181,15 @@ class ForgetPasswordController extends BaseController {
         Get.snackbar(translation('error_title'), message);
       },
       (resetPassworddata) {
-        Get.off(() => LoginScreen());
+        // (قديم) Get.off(() => LoginScreen());
+        Get.until((route) => route.isFirst);
         emailController.clear();
         passwordController.clear();
         confirmPasswordController.clear();
         pinController.clear();
         _timer?.cancel();
         secondsLeft.value = 0;
-        key = '';
+        devCode = '';
       },
     );
   }

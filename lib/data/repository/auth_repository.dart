@@ -1,4 +1,8 @@
 import 'package:Ads_app/data/model/apis/ForgotPasswordDataModel.dart';
+import 'package:Ads_app/data/model/apis/login_data_model.dart';
+import 'package:Ads_app/data/model/apis/login_request_model.dart';
+import 'package:Ads_app/data/model/apis/register_data_model.dart';
+import 'package:Ads_app/data/model/apis/register_request_model.dart';
 import 'package:Ads_app/data/model/apis/ForgotPasswordRequestModel.dart';
 import 'package:Ads_app/data/model/apis/ResetPasswordRequestModel.dart';
 import 'package:Ads_app/data/model/apis/SocialDataModel.dart';
@@ -15,11 +19,78 @@ class AuthRepository {
   final ApiService apiService;
   AuthRepository({required this.apiService});
 
+  Future<Either<List<ErrorModel>, LoginDataModel>> login({
+    required LoginRequestModel loginRequest,
+  }) async {
+    try {
+      // (قديم) return apiService
+      // ليش علقته: بدون await الـ catch ما بيمسك أخطاء الشبكة (انقطاع نت، JSON خربان)، لأن الـ Future
+      // بيرجع قبل ما يخلص ويضل الخطأ برا الـ try، فالكونترولر كان يضل على loading للأبد.
+      return await apiService
+          .request(
+            type: RequestType.post,
+            subRoute: AuthEndpoints.login,
+            headers: NetworkConfig.getHeaders(
+              type: RequestType.post,
+              needAuth: false,
+            ),
+            body: loginRequest.toJson(),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<Map<String, dynamic>>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              final data = commonResponse.data as Map<String, dynamic>;
+              final LoginDataModel model = LoginDataModel.fromJson(data);
+              return Right(model);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
+  Future<Either<List<ErrorModel>, RegisterDataModel>> register({
+    required RegisterRequestModel registerRequest,
+  }) async {
+    try {
+      return await apiService
+          .request(
+            type: RequestType.post,
+            subRoute: AuthEndpoints.register,
+            headers: NetworkConfig.getHeaders(
+              type: RequestType.post,
+              needAuth: false,
+            ),
+            body: registerRequest.toJson(),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<Map<String, dynamic>>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              final data = commonResponse.data as Map<String, dynamic>;
+              final RegisterDataModel model = RegisterDataModel.fromJson(data);
+              return Right(model);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
   Future<Either<List<ErrorModel>, ForgotPasswordDataModel>> forgetpassword({
     required ForgotPasswordRequestModel forgotPasswordRequestModel,
   }) async {
     try {
-      return apiService
+      return await apiService
           .request(
             type: RequestType.post,
             subRoute: AuthEndpoints.forgotPassword,
@@ -52,7 +123,7 @@ class AuthRepository {
     required ResetPasswordRequestModel resetPasswordRequestModel,
   }) async {
     try {
-      return apiService
+      return await apiService
           .request(
             type: RequestType.post,
             subRoute: AuthEndpoints.resetPassword,
@@ -82,7 +153,7 @@ class AuthRepository {
     required SocialRequestModel socialRequestModel,
   }) async {
     try {
-      return apiService
+      return await apiService
           .request(
             type: RequestType.post,
             subRoute: AuthEndpoints.social,

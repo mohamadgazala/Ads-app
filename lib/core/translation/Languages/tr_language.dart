@@ -3,6 +3,10 @@ class TRLanguage {
     //!--- general -------
     '404_status_error_message': 'Kullanıcı mevcut değil',
     '401_status_error_message': 'Bir kimlik doğrulama hatası oluştu',
+    '400_status_error_message': 'Geçersiz istek',
+    '500_status_error_message': 'Bir sunucu hatası oluştu',
+    '503_status_error_message': 'Hizmet geçici olarak kullanılamıyor',
+    'call_unknown_error': 'Bilinmeyen bir hata oluştu',
 
     'general_attention': 'Dikkat',
     'general_information': 'Bilgi',
@@ -52,6 +56,7 @@ class TRLanguage {
     'google_button': 'Google',
     'no_account': 'Hesabınız yok mu?',
     'create_account': 'Hesap Oluştur',
+    'google_sign_in_cancelled': 'Giriş iptal edildi veya başarısız oldu',
 
     //!--- create account -------
     'create_account_title': 'Hesap Oluştur',
@@ -66,6 +71,7 @@ class TRLanguage {
     'create_account_button': 'Hesap Oluştur',
     'by_continuing_you_agree': 'Devam ederek, ',
     'terms_conditions': 'Kullanım Şartları',
+    'terms_and_conditions': 'Kullanım Şartları',
     'and_text': ' ve ',
     'privacy_policy': 'Gizlilik Politikası',
 
@@ -86,6 +92,7 @@ class TRLanguage {
     'save_passwoerd': 'Şifreyi Kaydet',
     'code_required': 'Lütfen doğrulama kodunu girin',
     'resend_code': 'Kodu Tekrar Gönder',
+    "Didn't_receive_the_code?": "Kod size ulaşmadı mı?",
     'resend_after': 'Kodu tekrar gönderebilirsiniz',
 
     //!--- home -------
@@ -102,6 +109,10 @@ class TRLanguage {
     'best_deals_near_you': 'Sana yakın en iyi fırsatlar',
     'newly_arrived': 'Yeni gelenler',
     'ads_count_suffix': ' ilan',
+    'product_nike_black_shoes': 'Siyah Nike ayakkabı',
+    'product_playstation_5': 'PlayStation 5',
+    'product_canon_camera': 'Canon kamera',
+    'product_rolex_watch': 'Rolex saat',
 
     //!--- profile -------
     'profile_title': 'Profil',

@@ -1,6 +1,5 @@
 import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
-import 'package:Ads_app/view/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:get/get.dart';
@@ -173,7 +172,7 @@ class ResetPasswordScreen extends StatelessWidget {
                           ? CircularProgressIndicator()
                           : AppButton(
                               text: translation('save_passwoerd'),
-                              onPressed: controller.resetpassword,
+                              onPressed: controller.resetPassword,
                             ),
                     ),
 
@@ -183,16 +182,12 @@ class ResetPasswordScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('you_remamber_your_password'),
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10.sp(context),
-                          ),
+                          style: AppTextStyle.s10_w400(color: AppColors.black),
                         ),
                         SizedBox(width: 5.w(context)),
                         AppTextButton(
                           text: translation('login'),
-                          onPressed: controller.gotologinscreen,
+                          onPressed: controller.goToLoginScreen,
                           underline: true,
                         ),
                       ],

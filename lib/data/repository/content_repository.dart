@@ -14,7 +14,7 @@ class ContentRepository {
 
   Future<Either<List<ErrorModel>, LinksDataModel>> links() async {
     try {
-      return apiService
+      return await apiService
           .request(
             type: RequestType.get,
             subRoute: ContentEndpoints.links,

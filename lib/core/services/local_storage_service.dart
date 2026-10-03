@@ -1,10 +1,17 @@
 import 'dart:convert';
-import 'package:Ads_app/core/constants/storage_keys.dart';
 import 'package:Ads_app/core/enums/storage_type.dart';
 import 'package:Ads_app/data/model/apis/language_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorageService {
+  // ---- Keys ----
+  static const String _userEmailKey = 'user_email';
+  static const String _rememberMeKey = 'remember_me';
+  static const String _loggedInKey = 'loggedIn';
+  static const String _accessTokenKey = 'access_token';
+  static const String _refreshTokenKey = 'refresh_token';
+  static const String _appLanguageKey = 'language';
+
   final SharedPreferences sharedPreferences;
   LocalStorageService({required this.sharedPreferences});
 
@@ -42,48 +49,52 @@ class LocalStorageService {
     return await sharedPreferences.clear();
   }
 
-  String getEmail() => get(key: StorageKeys.userEmail) ?? '';
+  String getEmail() => get(key: _userEmailKey) ?? '';
 
   Future<bool> setEmail({required String value}) {
     return set(
       type: StorageType.string,
-      key: StorageKeys.userEmail,
+      key: _userEmailKey,
       value: value,
     );
   }
 
-  bool getLoggedIn() => get(key: StorageKeys.loggedIn) ?? false;
+  Future<bool> removeEmail() => remove(key: _userEmailKey);
+
+  Future<bool> removeLoggedIn() => remove(key: _loggedInKey);
+
+  bool getLoggedIn() => get(key: _loggedInKey) ?? false;
 
   Future<bool> setLoggedIn({required bool value}) {
-    return set(type: StorageType.bool, key: StorageKeys.loggedIn, value: value);
+    return set(type: StorageType.bool, key: _loggedInKey, value: value);
   }
 
-  bool getRememberMe() => get(key: StorageKeys.rememberMe) ?? false;
+  bool getRememberMe() => get(key: _rememberMeKey) ?? false;
 
   Future<bool> setRememberMe({required bool value}) {
     return set(
       type: StorageType.bool,
-      key: StorageKeys.rememberMe,
+      key: _rememberMeKey,
       value: value,
     );
   }
 
-  String getAccessToken() => get(key: StorageKeys.accessToken) ?? '';
+  String getAccessToken() => get(key: _accessTokenKey) ?? '';
 
   Future<bool> setAccessToken({required String value}) {
     return set(
       type: StorageType.string,
-      key: StorageKeys.accessToken,
+      key: _accessTokenKey,
       value: value,
     );
   }
 
-  String getRefreshToken() => get(key: StorageKeys.refreshToken) ?? '';
+  String getRefreshToken() => get(key: _refreshTokenKey) ?? '';
 
   Future<bool> setRefreshToken({required String value}) {
     return set(
       type: StorageType.string,
-      key: StorageKeys.refreshToken,
+      key: _refreshTokenKey,
       value: value,
     );
   }
@@ -94,15 +105,15 @@ class LocalStorageService {
     String language = jsonEncode(data);
     set(
       type: StorageType.string,
-      key: StorageKeys.app_language,
+      key: _appLanguageKey,
       value: language,
     );
   }
 
   LanguageModel? getAppLanguage() {
-    if (sharedPreferences.containsKey(StorageKeys.app_language)) {
+    if (sharedPreferences.containsKey(_appLanguageKey)) {
       Map<String, dynamic> userMap = jsonDecode(
-        get(key: StorageKeys.app_language),
+        get(key: _appLanguageKey),
       );
       LanguageModel languageModel = LanguageModel.fromJson(userMap);
       return languageModel;

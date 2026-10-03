@@ -1,3 +1,4 @@
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
@@ -33,12 +34,7 @@ class SocialButton extends StatelessWidget {
           children: [
             Text(
               text,
-              style: TextStyle(
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w400,
-                fontSize: 11.sp(context),
-                color: AppColors.black,
-              ),
+              style: AppTextStyle.s11_w400(color: AppColors.black),
             ),
             Image.asset(imagepath),
           ],

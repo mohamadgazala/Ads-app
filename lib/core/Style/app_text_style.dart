@@ -187,6 +187,16 @@ class AppTextStyle extends TextStyle {
         overflow: TextOverflow.ellipsis,
       );
 
+  // (جديد) أضفته لأن app_button كان يستخدم حجم 15 وما كان في نمط جاهز بهالحجم
+  const AppTextStyle.s15_w400({required Color color})
+    : super(
+        color: color,
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        height: fontHeight,
+        overflow: TextOverflow.ellipsis,
+      );
+
   const AppTextStyle.s16_w400({required Color color})
     : super(
         color: color,

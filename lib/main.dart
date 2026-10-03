@@ -3,8 +3,8 @@ import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
 import 'package:Ads_app/core/services/camera_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-//import 'package:Ads_app/view/screens/login_screen.dart';
-import 'package:Ads_app/view/screens/splash_screen.dart';
+//import 'package:Ads_app/features/auth/login/login_screen.dart';
+import 'package:Ads_app/features/splash/splash_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
@@ -22,8 +22,14 @@ Future<void> main() async {
   await CameraService.instance.loadAvailableCameras();
 
   final prefs = await SharedPreferences.getInstance();
-  Get.put<SharedPreferences>(prefs);
-  Get.put<LocalStorageService>(LocalStorageService(sharedPreferences: prefs));
+  Get.put<SharedPreferences>(prefs, permanent: true);
+  Get.put<LocalStorageService>(
+    LocalStorageService(sharedPreferences: prefs),
+    permanent: true,
+  );
+
+  // تسجيل كل الـ dependencies مرة وحدة قبل runApp.
+  StartupBindings().dependencies();
 
   runApp(const MyApp());
 }
@@ -47,7 +53,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      initialBinding: StartupBindings(),
+      // (قديم) initialBinding: StartupBindings(),
+      // ليش علقته: صرنا نسجل الـ dependencies من main() قبل runApp،
+      // ولو خليته رح تتنفذ مرة ثانية وبيصير تسجيل مكرر.
       debugShowCheckedModeBanner: false,
       home: SplashScreen(),
       theme: ThemeData(fontFamily: 'Cairo'),

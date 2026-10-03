@@ -1,6 +1,6 @@
+import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
-//import 'package:Ads_app/core/colors/app_colors.dart';
 
 class AppTextField extends StatelessWidget {
   final String hintText;
@@ -34,12 +34,7 @@ class AppTextField extends StatelessWidget {
         decoration: InputDecoration(
           errorText: errorText,
           hintText: hintText,
-          hintStyle: TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w400,
-            fontSize: 12.sp(context),
-            color: Colors.grey,
-          ),
+          hintStyle: AppTextStyle.s12_w400(color: Colors.grey),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r(context)),
           ),
