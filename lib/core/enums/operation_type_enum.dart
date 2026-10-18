@@ -1,1 +1,9 @@
-enum OperationType { none, categories, products }
+enum OperationType {
+  none,
+  categories,
+  products,
+  governorates,
+  stats,
+  nearbyDeals,
+  recentDeals,
+}

@@ -140,7 +140,10 @@ class CreateAccountScreen extends StatelessWidget {
                         ),
                         AppTextButton(
                           text: translation('terms_conditions'),
-                          onPressed: controller.openTermsUrl,
+                          onPressed: () => controller.openWebPage(
+                            controller.termsUrl,
+                            translation('terms_and_conditions'),
+                          ),
                           underline: true,
                         ),
                         Text(
@@ -151,7 +154,10 @@ class CreateAccountScreen extends StatelessWidget {
                         ),
                         AppTextButton(
                           text: translation('privacy_policy'),
-                          onPressed: controller.openPrivacyUrl,
+                          onPressed: () => controller.openWebPage(
+                            controller.privacyUrl,
+                            translation('privacy_policy'),
+                          ),
                           underline: true,
                         ),
                       ],

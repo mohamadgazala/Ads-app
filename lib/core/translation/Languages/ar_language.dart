@@ -113,6 +113,9 @@ class ARLanguage {
     'product_playstation_5': 'بلاي ستيشن5',
     'product_canon_camera': 'كاميرا كانون',
     'product_rolex_watch': 'ساعة Rolex',
+    'select_governorate': 'اختر المحافظة',
+    'no_ads_yet': 'لا توجد إعلانات حالياً',
+    'retry': 'إعادة المحاولة',
 
     //!--- profile -------
     'profile_title': 'الملف الشخصي',

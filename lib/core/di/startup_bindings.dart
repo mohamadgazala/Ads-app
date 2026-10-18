@@ -1,3 +1,5 @@
+import 'package:Ads_app/data/repository/home_repository.dart';
+import 'package:Ads_app/data/repository/lookups_repository.dart';
 import 'package:Ads_app/features/auth/create_account/create_account_controller.dart';
 import 'package:Ads_app/features/auth/login/login_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
@@ -7,6 +9,7 @@ import 'package:Ads_app/core/services/language_service.dart';
 import 'package:Ads_app/data/repository/auth_repository.dart';
 import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/features/auth/forget_password/forget_password_controller.dart';
+import 'package:Ads_app/features/home/home_controller.dart';
 import 'package:get/get.dart';
 
 class StartupBindings extends Bindings {
@@ -32,7 +35,8 @@ class StartupBindings extends Bindings {
     // ليش علقتهم: الريبوزيتوري مالو حالة، فمنسجله مرة وحدة permanent بدل ما ينحذف وينبني من جديد.
     Get.put(AuthRepository(apiService: apiService), permanent: true);
     Get.put(ContentRepository(apiService: apiService), permanent: true);
-
+    Get.put(HomeRepository(apiService: apiService), permanent: true);
+    Get.put(LookupsRepository(apiService: apiService), permanent: true);
     // (جديد) GoogleAuthService كان ينبني مباشرة جوا LoginController (GoogleAuthService()) خارج الـ DI.
     // permanent وليس fenix: لأن عنده حالة (_initialized) والـ GoogleSignIn.instance.initialize()
     // المفروض ينادى مرة وحدة؛ لو انحذف وانبنى من جديد (fenix) رح ينادي initialize مرة ثانية.
@@ -45,7 +49,8 @@ class StartupBindings extends Bindings {
         authRepository: authRepository,
         storage: localStorageService,
         googleAuthService: googleAuthService, // (جديد)
-        languageService: languageService, // (جديد) كان يُقرأ كـ global جوا الكونترولر
+        languageService:
+            languageService, // (جديد) كان يُقرأ كـ global جوا الكونترولر
       ),
       fenix: true,
     );
@@ -57,10 +62,19 @@ class StartupBindings extends Bindings {
       () => CreateAccountController(
         authRepository: authRepository,
         storage: localStorageService,
-        contentRepository: contentRepository, // (جديد) كان يُقرأ كـ global جوا الكونترولر
+        contentRepository:
+            contentRepository, // (جديد) كان يُقرأ كـ global جوا الكونترولر
       ),
+
       // (جديد) fenix: true — كان ناقص، وبدونه لما الشاشة بتنحذف الكونترولر بيختفي نهائياً
       // ولما ترجع تفتح الشاشة بيطلع خطأ "CreateAccountController not found".
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => HomeController(
+        homeRepository: homeRepository,
+        lookupsRepository: lookupsRepository,
+      ),
       fenix: true,
     );
 

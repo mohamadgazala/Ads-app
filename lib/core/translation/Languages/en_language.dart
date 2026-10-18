@@ -94,7 +94,7 @@ class ENLanguage {
     'resend_the_code': 'Resend The Code',
     'resend_code': 'Resend Code',
     'resend_after': 'You can resend the code after',
-    "Didn't_receive_the_code?":"Didn't receive the code?",
+    "Didn't_receive_the_code?": "Didn't receive the code?",
 
     //!--- home -------
     'city_homs': 'Homs',
@@ -114,6 +114,9 @@ class ENLanguage {
     'product_playstation_5': 'PlayStation 5',
     'product_canon_camera': 'Canon camera',
     'product_rolex_watch': 'Rolex watch',
+    'select_governorate': 'Select governorate',
+    'no_ads_yet': 'No ads available right now',
+    'retry': 'Retry',
 
     //!--- profile -------
     'profile_title': 'Profile',

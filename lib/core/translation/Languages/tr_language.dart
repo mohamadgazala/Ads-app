@@ -113,6 +113,9 @@ class TRLanguage {
     'product_playstation_5': 'PlayStation 5',
     'product_canon_camera': 'Canon kamera',
     'product_rolex_watch': 'Rolex saat',
+    'select_governorate': 'İl seçin',
+    'no_ads_yet': 'Şu anda ilan yok',
+    'retry': 'Tekrar dene',
 
     //!--- profile -------
     'profile_title': 'Profil',

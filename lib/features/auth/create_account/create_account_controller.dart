@@ -75,15 +75,9 @@ class CreateAccountController extends BaseController {
     });
   }
 
-  void openTermsUrl() {
-    _openWebPage(termsUrl, translation('terms_and_conditions'));
-  }
 
-  void openPrivacyUrl() {
-    _openWebPage(privacyUrl, translation('privacy_policy'));
-  }
 
-  void _openWebPage(String url, String title) {
+  void openWebPage(String url, String title) {
     if (url.isEmpty) {
       Get.snackbar(
         translation('error_title'),
@@ -126,8 +120,6 @@ class CreateAccountController extends BaseController {
         Get.snackbar(translation('error_title'), message);
       },
       (registerData) async {
-        await storage.setAccessToken(value: registerData.accessToken ?? '');
-        await storage.setRefreshToken(value: registerData.refreshToken ?? '');
         await storage.setEmail(value: emailController.text.trim());
         await storage.setLoggedIn(value: false);
 

@@ -3,13 +3,13 @@ import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 
 class ProductCard extends StatelessWidget {
-  final String imagePath;
+  final String? imageUrl;
   final String price;
   final String title;
 
   const ProductCard({
     super.key,
-    required this.imagePath,
+    required this.imageUrl,
     required this.price,
     required this.title,
   });
@@ -18,18 +18,35 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
         color: AppColors.white,
       ),
+      padding: const EdgeInsets.all(5),
       width: 100.w(context),
       height: 118.w(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Image.asset(imagePath),
-          Text('$price\$', style: const TextStyle(fontWeight: FontWeight.bold)),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                imageUrl ?? '',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(color: AppColors.secondary),
+              ),
+            ),
+          ),
+          Text(
+            price,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
           Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: 'Cairo',
               fontWeight: FontWeight.w800,

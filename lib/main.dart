@@ -9,10 +9,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 //late SharedPreferences globalPref;
-
-
 
 Future<void> main() async {
   ErrorWidget.builder = (FlutterErrorDetails details) {
@@ -20,6 +19,10 @@ Future<void> main() async {
   };
   WidgetsFlutterBinding.ensureInitialized();
   await CameraService.instance.loadAvailableCameras();
+  await GoogleSignIn.instance.initialize(
+    serverClientId:
+        '654638949558-lm4p956t04pu1l6pb3lg195hb1pf6om9.apps.googleusercontent.com',
+  );
 
   final prefs = await SharedPreferences.getInstance();
   Get.put<SharedPreferences>(prefs, permanent: true);
@@ -137,7 +140,10 @@ class CustomErrorScreen extends StatelessWidget {
                 },
                 child: Text(
                   translation('see_joke_button'),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
