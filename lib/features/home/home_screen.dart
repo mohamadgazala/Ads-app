@@ -1,4 +1,14 @@
+<<<<<<< Updated upstream
 import 'package:flutter/material.dart';
+=======
+import 'package:Ads_app/core/Style/app_text_style.dart';
+import 'package:Ads_app/features/home/home_widget/ProductGridCard.dart';
+import 'package:Ads_app/features/home/home_widget/category_card.dart';
+import 'package:Ads_app/features/home/home_widget/product_card.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
+>>>>>>> Stashed changes
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
@@ -48,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Row(
                     children: [
+<<<<<<< Updated upstream
                       CircleAvatar(
                         radius: 20.r(context),
                         // backgroundImage: AssetImage('assets/images/profile.png'),
@@ -55,6 +66,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       SizedBox(width: 15.w(context)),
 
+=======
+                      CircleAvatar(radius: 20.r(context)),
+                      SizedBox(width: 15.w(context)),
+>>>>>>> Stashed changes
                       Expanded(
                         child: Container(
                           height: 40.w(context),
@@ -71,6 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                           ),
                           child: Row(
+<<<<<<< Updated upstream
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               Image.asset(
@@ -111,6 +127,84 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
 
+=======
+                            children: [
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => Get.bottomSheet(
+                                  Obx(
+                                    () => ListView(
+                                      shrinkWrap: true,
+                                      children: [
+                                        for (final g
+                                            in controller.governorateList)
+                                          ListTile(
+                                            title: Text(
+                                              controller.localizedName(
+                                                ar: g.nameAr,
+                                                en: g.nameEn,
+                                              ),
+                                            ),
+                                            trailing:
+                                                g.id ==
+                                                    controller
+                                                        .selectedGovernorate
+                                                        .value
+                                                        ?.id
+                                                ? const Icon(Icons.check)
+                                                : null,
+                                            onTap: () {
+                                              controller.selectGovernorate(g);
+                                              Get.back();
+                                            },
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                  backgroundColor: AppColors.white,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Image.asset(
+                                      'assets/images/homeimages/location-pin-svgrepo (1) 1.png',
+                                      color: Colors.grey,
+                                      width: 20.w(context),
+                                      height: 20.h(context),
+                                    ),
+                                    SizedBox(width: 5.w(context)),
+                                    ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth: 70.w(context),
+                                      ),
+                                      child: Obx(() {
+                                        final g = controller
+                                            .selectedGovernorate
+                                            .value;
+                                        return Text(
+                                          g == null
+                                              ? translation(
+                                                  'select_governorate',
+                                                )
+                                              : controller.localizedName(
+                                                  ar: g.nameAr,
+                                                  en: g.nameEn,
+                                                ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTextStyle.s11_w400(
+                                            color: AppColors.black,
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                    const Icon(
+                                      Icons.keyboard_arrow_down,
+                                      color: Colors.grey,
+                                    ),
+                                  ],
+                                ),
+                              ),
+>>>>>>> Stashed changes
                               Container(
                                 height: 22.h(context),
                                 width: 1.w(context),
@@ -119,6 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   horizontal: 6,
                                 ),
                               ),
+<<<<<<< Updated upstream
 
                               Expanded(
                                 child: TextField(
@@ -132,6 +227,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     border: InputBorder.none,
                                     isDense: true,
+=======
+                              Expanded(
+                                child: Text(
+                                  translation('search_hint'),
+                                  style: AppTextStyle.s11_w400(
+                                    color: AppColors.secondary,
+>>>>>>> Stashed changes
                                   ),
                                 ),
                               ),
@@ -139,9 +241,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
+<<<<<<< Updated upstream
 
                       SizedBox(width: 15.w(context)),
 
+=======
+                      SizedBox(width: 15.w(context)),
+>>>>>>> Stashed changes
                       Container(
                         width: 40.w(context),
                         height: 40.h(context),
@@ -160,12 +266,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           icon: Image.asset(
                             'assets/images/homeimages/notification 1.png',
                           ),
+<<<<<<< Updated upstream
                           color: Colors.black87,
+=======
+>>>>>>> Stashed changes
                           onPressed: () {},
                         ),
                       ),
                     ],
                   ),
+<<<<<<< Updated upstream
 
                   SizedBox(height: 30.h(context)),
 
@@ -206,6 +316,79 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
+=======
+                  SizedBox(height: 30.h(context)),
+                  Obx(() {
+                    if (controller.isCategoryLoading ||
+                        controller.isStatsLoading) {
+                      return SizedBox(
+                        height: 267.h(context),
+                        child: const Center(child: CircularProgressIndicator()),
+                      );
+                    }
+                    // final cars = controller.categoryByName('cars');
+                    // final electronics = controller.categoryByName(
+                    //   'electronics',
+                    // );
+                    // final jobs = controller.categoryByName('jobs');
+                    // final realEstate = controller.categoryByName('real estate');
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Column(
+                          children: [
+                            CategoryCard(
+                              image: 'assets/images/homeimages/images 2.png',
+                              //imageUrl: electronics?.imageUrl,
+                              label: translation('category_electronics'),
+                              width: 102.w(context),
+                              height: 122.h(context),
+                              labelRight: 30,
+                              labelBottom: 6,
+                            ),
+                            SizedBox(height: 20.h(context)),
+                            CategoryCard(
+                              image: 'assets/images/homeimages/images 3.png',
+                              //imageUrl: jobs?.imageUrl,
+                              label: translation('category_jobs'),
+                              labelRight: 36,
+                              labelBottom: 5,
+                              width: 102.w(context),
+                              height: 132.h(context),
+                            ),
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            Productgridcard(
+                              image:
+                                  'assets/images/homeimages/car-running-on-road-city-600nw-2647951177 1.png',
+                              //imageUrl: cars?.imageUrl,
+                              label: translation('category_cars'),
+                              adsCount:
+                                  '${controller.stats.value?.carsCount ?? 0}',
+                              width: 216.w(context),
+                              height: 140.h(context),
+                            ),
+                            SizedBox(height: 20.h(context)),
+                            Productgridcard(
+                              image:
+                                  'assets/images/homeimages/image prodact 2.png',
+                              //imageUrl: realEstate?.imageUrl,
+                              label: translation('category_real_estate'),
+                              adsCount:
+                                  '${controller.stats.value?.realEstateCount ?? 0}',
+                              width: 216.w(context),
+                              height: 110.h(context),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  }),
+
+                  // أفضل العروض قربك 
+>>>>>>> Stashed changes
                   SizedBox(height: 25.h(context)),
 
                   Container(
@@ -221,6 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   SizedBox(height: 21.h(context)),
+<<<<<<< Updated upstream
                   Row(
                     children: [
                       ProductCard(
@@ -245,6 +429,57 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
+=======
+                  Obx(() {
+                    if (controller.isNearbyLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey.shade300,
+                        highlightColor: Colors.grey.shade100,
+                        child: SizedBox(
+                          height: 118.w(context),
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 4,
+                            itemBuilder: (context, index) => Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                end: 27.w(context),
+                              ),
+                              child: Container(
+                                width: 100.w(context),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return SizedBox(
+                      height: 118.w(context),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.nearbyList.length,
+                        itemBuilder: (context, index) {
+                          final ad = controller.nearbyList[index];
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: 27.w(context),
+                            ),
+                            child: ProductCard(
+                              imageUrl: ad.thumbnailUrl,
+                              price: '${ad.price ?? ''} ${ad.currency ?? ''}',
+                              title: ad.title ?? '',
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }),
+
+                  //وصل حديثاً 
+>>>>>>> Stashed changes
                   SizedBox(height: 25.h(context)),
 
                   Container(
@@ -260,6 +495,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   SizedBox(height: 21.h(context)),
+<<<<<<< Updated upstream
                   Row(
                     children: [
                       ProductCard(
@@ -284,6 +520,55 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
+=======
+                  Obx(() {
+                    if (controller.isRecentLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey.shade300,
+                        highlightColor: Colors.grey.shade100,
+                        child: SizedBox(
+                          height: 118.w(context),
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 4,
+                            itemBuilder: (context, index) => Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                end: 27.w(context),
+                              ),
+                              child: Container(
+                                width: 100.w(context),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return SizedBox(
+                      height: 118.w(context),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.recentList.length,
+                        itemBuilder: (context, index) {
+                          final ad = controller.recentList[index];
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: 27.w(context),
+                            ),
+                            child: ProductCard(
+                              imageUrl: ad.thumbnailUrl,
+                              price: '${ad.price ?? ''} ${ad.currency ?? ''}',
+                              title: ad.title ?? '',
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }),
+>>>>>>> Stashed changes
                 ],
               ),
             ),

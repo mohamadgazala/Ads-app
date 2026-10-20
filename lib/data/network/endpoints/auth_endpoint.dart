@@ -6,4 +6,8 @@ class AuthEndpoints {
   static String forgotPassword = NetworkConstants.getFullSubRoute('auth/forgot-password');
   static String resetPassword = NetworkConstants.getFullSubRoute('auth/reset-password');
   static String social = NetworkConstants.getFullSubRoute('auth/social');
+  static String refresh = NetworkConstants.getFullSubRoute('auth/refresh');
+
 }
+
+

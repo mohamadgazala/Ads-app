@@ -15,9 +15,6 @@ import 'package:get/get.dart';
 
 
 Future<void> main() async {
-  ErrorWidget.builder = (FlutterErrorDetails details) {
-    return CustomErrorScreen(errorDetails: details);
-  };
   WidgetsFlutterBinding.ensureInitialized();
   await CameraService.instance.loadAvailableCameras();
 
@@ -73,6 +70,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+<<<<<<< Updated upstream
 
 class CustomErrorScreen extends StatelessWidget {
   final FlutterErrorDetails errorDetails;
@@ -186,3 +184,5 @@ class JokeDetailsScreen extends StatelessWidget {
     );
   }
 }
+=======
+>>>>>>> Stashed changes
