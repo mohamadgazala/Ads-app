@@ -1,11 +1,10 @@
 import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/features/home/home_widget/ProductGridCard.dart';
-import 'package:Ads_app/features/home/home_widget/adslist.dart';
 import 'package:Ads_app/features/home/home_widget/category_card.dart';
-import 'package:Ads_app/features/home/home_widget/governorates_bottom_sheet.dart';
-import 'package:Ads_app/features/home/home_widget/homeheader.dart';
+import 'package:Ads_app/features/home/home_widget/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
@@ -39,24 +38,147 @@ class _HomeScreenState extends State<HomeScreen>
               ),
               child: Column(
                 children: [
-                  Obx(() {
-                    final governorate = controller.selectedGovernorate.value;
-                    return HomeHeader(
-                      governorateName: governorate == null
-                          ? translation('select_governorate')
-                          : controller.localizedName(
-                              ar: governorate.nameAr,
-                              en: governorate.nameEn,
+                  Row(
+                    children: [
+                      CircleAvatar(radius: 20.r(context)),
+                      SizedBox(width: 15.w(context)),
+                      Expanded(
+                        child: Container(
+                          height: 40.w(context),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(25),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.05),
+                                blurRadius: 10.r(context),
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => Get.bottomSheet(
+                                  Obx(
+                                    () => ListView(
+                                      shrinkWrap: true,
+                                      children: [
+                                        for (final g
+                                            in controller.governorateList)
+                                          ListTile(
+                                            title: Text(
+                                              controller.localizedName(
+                                                ar: g.nameAr,
+                                                en: g.nameEn,
+                                              ),
+                                            ),
+                                            trailing:
+                                                g.id ==
+                                                    controller
+                                                        .selectedGovernorate
+                                                        .value
+                                                        ?.id
+                                                ? const Icon(Icons.check)
+                                                : null,
+                                            onTap: () {
+                                              controller.selectGovernorate(g);
+                                              Get.back();
+                                            },
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                  backgroundColor: AppColors.white,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Image.asset(
+                                      'assets/images/homeimages/location-pin-svgrepo (1) 1.png',
+                                      color: Colors.grey,
+                                      width: 20.w(context),
+                                      height: 20.h(context),
+                                    ),
+                                    SizedBox(width: 5.w(context)),
+                                    ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth: 70.w(context),
+                                      ),
+                                      child: Obx(() {
+                                        final g = controller
+                                            .selectedGovernorate
+                                            .value;
+                                        return Text(
+                                          g == null
+                                              ? translation(
+                                                  'select_governorate',
+                                                )
+                                              : controller.localizedName(
+                                                  ar: g.nameAr,
+                                                  en: g.nameEn,
+                                                ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTextStyle.s11_w400(
+                                            color: AppColors.black,
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                    const Icon(
+                                      Icons.keyboard_arrow_down,
+                                      color: Colors.grey,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                height: 22.h(context),
+                                width: 1.w(context),
+                                color: AppColors.secondary,
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  translation('search_hint'),
+                                  style: AppTextStyle.s11_w400(
+                                    color: AppColors.secondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 15.w(context)),
+                      Container(
+                        width: 40.w(context),
+                        height: 40.h(context),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.05),
+                              blurRadius: 10.r(context),
+                              offset: const Offset(0, 2),
                             ),
-                      onGovernorateTap: () =>
-                          showGovernoratesBottomSheet(context, controller),
-                      onSearchTap: () {},
-                      onNotificationTap: () {},
-                    );
-                  }),
-
+                          ],
+                        ),
+                        child: IconButton(
+                          icon: Image.asset(
+                            'assets/images/homeimages/notification 1.png',
+                          ),
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
                   SizedBox(height: 30.h(context)),
-
                   Obx(() {
                     if (controller.isCategoryLoading ||
                         controller.isStatsLoading) {
@@ -126,6 +248,7 @@ class _HomeScreenState extends State<HomeScreen>
                     );
                   }),
 
+                  // أفضل العروض قربك 
                   SizedBox(height: 25.h(context)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -136,14 +259,55 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                   SizedBox(height: 21.h(context)),
-                  Obx(
-                    () => Adslist(
-                      context,
-                      isLoading: controller.isNearbyLoading,
-                      ads: controller.nearbyList,
-                    ),
-                  ),
+                  Obx(() {
+                    if (controller.isNearbyLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey.shade300,
+                        highlightColor: Colors.grey.shade100,
+                        child: SizedBox(
+                          height: 118.w(context),
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 4,
+                            itemBuilder: (context, index) => Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                end: 27.w(context),
+                              ),
+                              child: Container(
+                                width: 100.w(context),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return SizedBox(
+                      height: 118.w(context),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.nearbyList.length,
+                        itemBuilder: (context, index) {
+                          final ad = controller.nearbyList[index];
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: 27.w(context),
+                            ),
+                            child: ProductCard(
+                              imageUrl: ad.thumbnailUrl,
+                              price: '${ad.price ?? ''} ${ad.currency ?? ''}',
+                              title: ad.title ?? '',
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }),
 
+                  //وصل حديثاً 
                   SizedBox(height: 25.h(context)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -154,13 +318,53 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                   SizedBox(height: 21.h(context)),
-                  Obx(
-                    () => Adslist(
-                      context,
-                      isLoading: controller.isRecentLoading,
-                      ads: controller.recentList,
-                    ),
-                  ),
+                  Obx(() {
+                    if (controller.isRecentLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey.shade300,
+                        highlightColor: Colors.grey.shade100,
+                        child: SizedBox(
+                          height: 118.w(context),
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 4,
+                            itemBuilder: (context, index) => Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                end: 27.w(context),
+                              ),
+                              child: Container(
+                                width: 100.w(context),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return SizedBox(
+                      height: 118.w(context),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.recentList.length,
+                        itemBuilder: (context, index) {
+                          final ad = controller.recentList[index];
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: 27.w(context),
+                            ),
+                            child: ProductCard(
+                              imageUrl: ad.thumbnailUrl,
+                              price: '${ad.price ?? ''} ${ad.currency ?? ''}',
+                              title: ad.title ?? '',
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),

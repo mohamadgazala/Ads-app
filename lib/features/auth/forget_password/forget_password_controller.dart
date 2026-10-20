@@ -30,20 +30,8 @@ class ForgetPasswordController extends BaseController {
   );
 
   int codeLength = 6;
-  late int resendSeconds;
-  String devCode = '';
   late final PinInputController pinController;
-  RxInt secondsLeft = 0.obs;
-  Timer? _timer;
-
-  bool get canResend => secondsLeft.value == 0;
-
-  String get timerText {
-    final m = (secondsLeft.value ~/ 60).toString().padLeft(2, '0');
-    final s = (secondsLeft.value % 60).toString().padLeft(2, '0');
-    return '$m:$s';
-  }
-
+  String devCode = '';
   @override
   void onInit() {
     super.onInit();
@@ -62,6 +50,26 @@ class ForgetPasswordController extends BaseController {
     pinController.dispose();
     super.onClose();
   }
+
+
+  late int resendSeconds;
+  RxInt secondsLeft = 0.obs;
+  Timer? _timer;
+
+  bool get canResend => secondsLeft.value == 0;
+    void _startTimer() {
+    _timer?.cancel();
+    secondsLeft.value = resendSeconds;
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (secondsLeft.value <= 1) {
+        secondsLeft.value = 0;
+        t.cancel();
+      } else {
+        secondsLeft.value--;
+      }
+    });
+  }
+
 
   Future<void> forgetPassword() async {
     final isValid = forgetformKey.currentState?.validate() ?? false;
@@ -111,19 +119,7 @@ class ForgetPasswordController extends BaseController {
     );
   }
 
-  // : التايمر
-  void _startTimer() {
-    _timer?.cancel();
-    secondsLeft.value = resendSeconds;
-    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (secondsLeft.value <= 1) {
-        secondsLeft.value = 0;
-        t.cancel();
-      } else {
-        secondsLeft.value--;
-      }
-    });
-  }
+
 
   void toggleShowPassword() {
     showPassword.value = !showPassword.value;
