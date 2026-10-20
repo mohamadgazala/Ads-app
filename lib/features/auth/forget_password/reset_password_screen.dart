@@ -63,7 +63,6 @@ class ResetPasswordScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 30.h(context)),
 
-                    ///Directionality(
                     Directionality(
                       textDirection: TextDirection.ltr,
                       child: MaterialPinField(
@@ -103,7 +102,7 @@ class ResetPasswordScreen extends StatelessWidget {
                                   ],
                                 )
                               : Text(
-                                  '${translation('resend_after')} ${controller.timerText}',
+                                  '${translation('resend_after')} ${(controller.secondsLeft.value ~/ 60).toString().padLeft(2, '0')}:${(controller.secondsLeft.value % 60).toString().padLeft(2, '0')}',
                                   style: AppTextStyle.s12_w500(
                                     color: AppColors.black,
                                   ),

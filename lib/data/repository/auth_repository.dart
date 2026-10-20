@@ -1,6 +1,7 @@
 import 'package:Ads_app/data/model/apis/ForgotPasswordDataModel.dart';
 import 'package:Ads_app/data/model/apis/login_data_model.dart';
 import 'package:Ads_app/data/model/apis/login_request_model.dart';
+import 'package:Ads_app/data/model/apis/refreshmodel.dart';
 import 'package:Ads_app/data/model/apis/register_data_model.dart';
 import 'package:Ads_app/data/model/apis/register_request_model.dart';
 import 'package:Ads_app/data/model/apis/ForgotPasswordRequestModel.dart';
@@ -170,6 +171,38 @@ class AuthRepository {
             if (commonResponse.getStatus) {
               final data = commonResponse.data as Map<String, dynamic>;
               final SocialDataModel model = SocialDataModel.fromJson(data);
+              return Right(model);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+    Future<Either<List<ErrorModel>, LoginDataModel>> refresh({
+    required RefreshModel refreshModel,
+  }) async {
+    try {
+
+      return await apiService
+          .request(
+            type: RequestType.post,
+            subRoute: AuthEndpoints.refresh,
+            headers: NetworkConfig.getHeaders(
+              type: RequestType.post,
+              needAuth: false,
+            ),
+            body: refreshModel.toJson(),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<Map<String, dynamic>>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              final data = commonResponse.data as Map<String, dynamic>;
+              final LoginDataModel model = LoginDataModel.fromJson(data);
               return Right(model);
             } else {
               return Left(commonResponse.getError);

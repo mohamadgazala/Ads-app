@@ -44,8 +44,13 @@ class HomeController extends BaseController {
     super.onInit();
   }
 
+<<<<<<< HEAD
   CategoriesModel? categoryByName(String nameEn) => categoryList
       .firstWhereOrNull((c) => c.nameEn?.trim().toLowerCase() == nameEn);
+=======
+  // CategoriesModel? categoryByName(String nameEn) => categoryList
+  //     .firstWhereOrNull((c) => c.nameEn?.trim().toLowerCase() == nameEn);
+>>>>>>> add-refresh-token-and-fix-some-think-in-home-and-forget
 
   String localizedName({String? ar, String? en}) {
     final isArabic = Get.locale?.languageCode == 'ar';
