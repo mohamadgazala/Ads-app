@@ -247,10 +247,6 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     );
                   }),
-
-                  // أفضل العروض قربك 
-                  SizedBox(height: 25.h(context)),
-
                   // أفضل العروض قربك 
                   SizedBox(height: 25.h(context)),
                   Container(
