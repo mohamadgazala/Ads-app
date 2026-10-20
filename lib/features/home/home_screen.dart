@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/features/home/home_widget/ProductGridCard.dart';
 import 'package:Ads_app/features/home/home_widget/category_card.dart';
@@ -248,13 +247,9 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     );
                   }),
-<<<<<<< HEAD
-=======
 
                   // أفضل العروض قربك 
->>>>>>> Stashed changes
                   SizedBox(height: 25.h(context)),
->>>>>>> add-refresh-token-and-fix-some-think-in-home-and-forget
 
                   // أفضل العروض قربك 
                   SizedBox(height: 25.h(context)),
