@@ -1,3 +1,4 @@
+import 'package:Ads_app/data/repository/adsrepository.dart';
 import 'package:Ads_app/data/repository/home_repository.dart';
 import 'package:Ads_app/data/repository/lookups_repository.dart';
 import 'package:Ads_app/features/auth/create_account/create_account_controller.dart';
@@ -10,6 +11,7 @@ import 'package:Ads_app/data/repository/auth_repository.dart';
 import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/features/auth/forget_password/forget_password_controller.dart';
 import 'package:Ads_app/features/home/home_controller.dart';
+import 'package:Ads_app/features/search/search_controller.dart';
 import 'package:get/get.dart';
 
 class StartupBindings extends Bindings {
@@ -37,6 +39,9 @@ class StartupBindings extends Bindings {
     Get.put(ContentRepository(apiService: apiService), permanent: true);
     Get.put(HomeRepository(apiService: apiService), permanent: true);
     Get.put(LookupsRepository(apiService: apiService), permanent: true);
+    Get.put(AdsRepository(apiService: apiService), permanent: true);
+
+
     // (جديد) GoogleAuthService كان ينبني مباشرة جوا LoginController (GoogleAuthService()) خارج الـ DI.
     // permanent وليس fenix: لأن عنده حالة (_initialized) والـ GoogleSignIn.instance.initialize()
     // المفروض ينادى مرة وحدة؛ لو انحذف وانبنى من جديد (fenix) رح ينادي initialize مرة ثانية.
@@ -73,6 +78,13 @@ class StartupBindings extends Bindings {
     Get.lazyPut(
       () => HomeController(
         homeRepository: homeRepository,
+        lookupsRepository: lookupsRepository,
+      ),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => SearchController(
+        adsRepository: adsRepository,
         lookupsRepository: lookupsRepository,
       ),
       fenix: true,

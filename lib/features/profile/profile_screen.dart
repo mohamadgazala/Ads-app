@@ -44,9 +44,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               text: translation('logout_button'),
               onPressed: () {
                 _localStorageService.removeLoggedIn();
-                // (قديم) Navigator.push(context, MaterialPageRoute(builder: (context) => LoginScreen()));
-                // ليش علقته: كان يحط Login فوق Main (وزر الرجوع بيرجّع للتطبيق بعد تسجيل الخروج)،
-                // وبيخلي Login مو أول route، فـ Get.until(route.isFirst) بشاشات النسيان كانت رح توقف على Main.
                 Get.offAll(() => const LoginScreen());
               },
             ),
