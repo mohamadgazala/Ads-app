@@ -1,4 +1,4 @@
-package com.example.Ads_app
+package com.dn.store_app
 
 import io.flutter.embedding.android.FlutterActivity
 

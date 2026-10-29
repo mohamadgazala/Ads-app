@@ -1,3 +1,5 @@
+import 'package:Ads_app/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
@@ -27,6 +29,7 @@ Future<void> main() async {
     LocalStorageService(sharedPreferences: prefs),
     permanent: true,
   );
+await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // تسجيل كل الـ dependencies مرة وحدة قبل runApp.
   StartupBindings().dependencies();

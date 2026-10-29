@@ -1,5 +1,7 @@
+import 'package:Ads_app/core/services/notification_service.dart';
 import 'package:Ads_app/data/repository/home_repository.dart';
 import 'package:Ads_app/data/repository/lookups_repository.dart';
+import 'package:Ads_app/data/repository/notification_repository.dart';
 import 'package:Ads_app/features/auth/create_account/create_account_controller.dart';
 import 'package:Ads_app/features/auth/login/login_controller.dart';
 import 'package:Ads_app/core/services/api_service.dart';
@@ -28,3 +30,6 @@ GoogleAuthService get googleAuthService => Get.find<GoogleAuthService>();
 HomeRepository get homeRepository => Get.find<HomeRepository>();
 LookupsRepository get lookupsRepository => Get.find<LookupsRepository>();
 HomeController get homeController => Get.find<HomeController>();
+NotificationRepository get notificationRepository =>
+    Get.find<NotificationRepository>();
+NotificationService get notificationService => Get.find<NotificationService>();

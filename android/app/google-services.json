@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "730456555113",
-    "project_id": "ads-app-d938f",
-    "storage_bucket": "ads-app-d938f.firebasestorage.app"
+    "project_number": "228509460076",
+    "project_id": "ads-project-2682e",
+    "storage_bucket": "ads-project-2682e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:730456555113:android:3b6a827d4c8c7d0ba12cf8",
+        "mobilesdk_app_id": "1:228509460076:android:1fda22edcfafc65f185a49",
         "android_client_info": {
-          "package_name": "com.example.Ads_app"
+          "package_name": "com.dn.store_app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyASIoqkok_gC06-q-jIWxS11a-RUPQeArQ"
+          "current_key": "AIzaSyA6VI2DADZEUNr0n7P4fnvCC4Pgs7-f8eA"
         }
       ],
       "services": {

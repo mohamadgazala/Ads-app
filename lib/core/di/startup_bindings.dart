@@ -1,5 +1,7 @@
+import 'package:Ads_app/core/services/notification_service.dart';
 import 'package:Ads_app/data/repository/home_repository.dart';
 import 'package:Ads_app/data/repository/lookups_repository.dart';
+import 'package:Ads_app/data/repository/notification_repository.dart';
 import 'package:Ads_app/features/auth/create_account/create_account_controller.dart';
 import 'package:Ads_app/features/auth/login/login_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
@@ -13,44 +15,35 @@ import 'package:Ads_app/features/home/home_controller.dart';
 import 'package:get/get.dart';
 
 class StartupBindings extends Bindings {
-  // (قديم) كان ينفذ dependencies() من الـ constructor، ومرة ثانية من GetMaterialApp(initialBinding)
-  // فكان التسجيل بيصير مرتين. هلق الاستدعاء بيصير مرة وحدة من main().
-  // StartupBindings() {
-  //   dependencies();
-  // }
-
   @override
   void dependencies() {
-    // ===== خدمات ومستودعات: تعيش طول عمر التطبيق (permanent) =====
-    // (قديم) Get.lazyPut(() => ApiService());
-    // ليش علقته: كان بدون fenix وبدون permanent، فلما الشاشة الي أنشأته (مثلاً Login) بتنحذف
-    // GetX بيحذفه نهائياً، وأول ما يرجع أي ريبوزيتوري يطلبه بيطلع "ApiService not found".
+
     Get.put(ApiService(), permanent: true);
-
-    // (قديم) Get.putAsync(() async => LocalStorageService(sharedPreferences: sharedPreferences));
-    // ليش علقته: LocalStorageService مسجل أصلاً بالـ main (كان عم ينسجل مرتين).
-
-    // (قديم) Get.lazyPut(() => AuthRepository(apiService: apiService), fenix: true);
-    // (قديم) Get.lazyPut(() => ContentRepository(apiService: apiService), fenix: true);
-    // ليش علقتهم: الريبوزيتوري مالو حالة، فمنسجله مرة وحدة permanent بدل ما ينحذف وينبني من جديد.
     Get.put(AuthRepository(apiService: apiService), permanent: true);
     Get.put(ContentRepository(apiService: apiService), permanent: true);
     Get.put(HomeRepository(apiService: apiService), permanent: true);
     Get.put(LookupsRepository(apiService: apiService), permanent: true);
-    // (جديد) GoogleAuthService كان ينبني مباشرة جوا LoginController (GoogleAuthService()) خارج الـ DI.
-    // permanent وليس fenix: لأن عنده حالة (_initialized) والـ GoogleSignIn.instance.initialize()
-    // المفروض ينادى مرة وحدة؛ لو انحذف وانبنى من جديد (fenix) رح ينادي initialize مرة ثانية.
+    Get.put(NotificationRepository(apiService: apiService), permanent: true);
+
+    Get.put(
+      NotificationService(
+        notificationRepository: notificationRepository,
+        storage: localStorageService,
+      ),
+      permanent: true,
+    );
+
     Get.put(GoogleAuthService(), permanent: true);
 
-    // ===== كونترولرات: عمرها عمر الشاشة (fenix = تنبني من جديد كل مرة بنفتح الشاشة) =====
+ 
 
     Get.lazyPut(
       () => LoginController(
         authRepository: authRepository,
         storage: localStorageService,
-        googleAuthService: googleAuthService, // (جديد)
+        googleAuthService: googleAuthService,
         languageService:
-            languageService, // (جديد) كان يُقرأ كـ global جوا الكونترولر
+            languageService, 
       ),
       fenix: true,
     );
@@ -63,11 +56,9 @@ class StartupBindings extends Bindings {
         authRepository: authRepository,
         storage: localStorageService,
         contentRepository:
-            contentRepository, // (جديد) كان يُقرأ كـ global جوا الكونترولر
+            contentRepository, 
       ),
 
-      // (جديد) fenix: true — كان ناقص، وبدونه لما الشاشة بتنحذف الكونترولر بيختفي نهائياً
-      // ولما ترجع تفتح الشاشة بيطلع خطأ "CreateAccountController not found".
       fenix: true,
     );
     Get.lazyPut(
@@ -77,9 +68,6 @@ class StartupBindings extends Bindings {
       ),
       fenix: true,
     );
-
-    // (قديم) Get.put(LanguageService());
-    // ليش علقته: خدمة عامة لازم تكون permanent.
     Get.put(LanguageService(), permanent: true);
   }
 }

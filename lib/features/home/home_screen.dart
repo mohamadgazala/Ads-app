@@ -170,10 +170,46 @@ class _HomeScreenState extends State<HomeScreen>
                           ],
                         ),
                         child: IconButton(
-                          icon: Image.asset(
-                            'assets/images/homeimages/notification 1.png',
-                          ),
                           onPressed: () {},
+                          icon: Obx(() {
+                            final count = notificationService.cnt.value;
+
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Image.asset(
+                                  'assets/images/homeimages/notification 1.png',
+                                ),
+
+                                if (count > 0)
+                                  Positioned(
+                                    top: -15,
+                                    right: -15,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      constraints: const BoxConstraints(
+                                        minWidth: 18,
+                                        minHeight: 18,
+                                      ),
+                                      decoration: const BoxDecoration(
+                                        color: Colors.red,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        // count > 99 ? '99+' : '$count',
+                                        '$count',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            );
+                          }),
                         ),
                       ),
                     ],
@@ -247,7 +283,7 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     );
                   }),
-                  // أفضل العروض قربك 
+                  // أفضل العروض قربك
                   SizedBox(height: 25.h(context)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -306,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen>
                     );
                   }),
 
-                  //وصل حديثاً 
+                  //وصل حديثاً
                   SizedBox(height: 25.h(context)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18),
