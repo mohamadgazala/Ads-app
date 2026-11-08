@@ -9,6 +9,8 @@ class AppColors {
   static const Color ofwhite = Color(0xFFF8F9FA);
 
   static const Color black = Color(0xFF000000);
+  static const Color red = Color(0xFFD10007);
+
   // static const Color background = white;
   // static const Color textOnPrimary = white;
 }

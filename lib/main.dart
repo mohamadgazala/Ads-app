@@ -1,3 +1,4 @@
+import 'package:Ads_app/features/profile/profile_details/profile_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
@@ -57,7 +58,8 @@ class MyApp extends StatelessWidget {
       // ليش علقته: صرنا نسجل الـ dependencies من main() قبل runApp،
       // ولو خليته رح تتنفذ مرة ثانية وبيصير تسجيل مكرر.
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      home:ProfileDetailsScreen() ,
+      //SplashScreen(),
       theme: ThemeData(fontFamily: 'Cairo'),
       translations: AppTranslations(),
       locale: languageService.getLocale(),
