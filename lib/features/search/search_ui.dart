@@ -3,6 +3,7 @@ import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 import 'package:Ads_app/features/search/secrch_widget.dart/adscardinserch.dart';
+import 'package:Ads_app/features/search/secrch_widget.dart/category_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -32,8 +33,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     height: 45.h(context),
                     child: TextFormField(
                       controller: controller.searchfildcontroller,
-                      onChanged: (_) => controller.onSearchChanged(),
-                      //  onChanged: (value) => controller.searchText.value = value,
+                      //onChanged: (_) => controller.onSearchChanged(),
+                      onChanged: (value) => controller.searchText.value = value,
                       decoration: InputDecoration(
                         hintText: translation('search_any_think_you_want'),
                         hintStyle: AppTextStyle.s12_w400(color: Colors.grey),
@@ -54,8 +55,25 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 20),
-
+                  SizedBox(height: 15.h(context)),
+                  SizedBox(
+                    height: 50.h(context),
+                    child: ListView.builder(
+                      itemCount: controller.categoryList.length,
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      itemBuilder: (BuildContext context, int index) {
+                        return CategoryWidget(
+                          select: false,
+                          category: controller.localizedName(
+                            ar: controller.categoryList[index].nameAr,
+                            en: controller.categoryList[index].nameEn,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(height: 30.h(context)),
                   Obx(
                     () => GridView.count(
                       physics: const NeverScrollableScrollPhysics(),

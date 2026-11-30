@@ -93,13 +93,13 @@ class BaseController extends GetxController {
 
     if (isFirst) list.clear();
 
-    //final String? requestSearch = search;
+    final String? requestSearch = search;
 
     runFutureFunctionWithLoading(
       type: type,
-      function: func(search ?? "", currentPage, pageSize).then((result) {
+      function: func(requestSearch ?? "", currentPage, pageSize).then((result) {
         // البحث تغيّر قبل ما يوصل الرد، فهاد رد قديم منتجاهله
-        // if (requestSearch != search) return;
+        if (requestSearch != search) return;
 
         result.fold(
           (l) {

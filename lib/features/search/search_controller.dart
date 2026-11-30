@@ -20,20 +20,20 @@ class SearchController extends BaseController {
   late TextEditingController searchfildcontroller;
   RxList<AdCardModel> adsList = <AdCardModel>[].obs;
   RxList<CategoriesModel> categoryList = <CategoriesModel>[].obs;
-  //final RxString searchText = ''.obs;
+  final RxString searchText = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
     searchfildcontroller = TextEditingController();
-
+    getCategoryList();
     listenToScroll(getAds);
 
-    // debounce(searchText, (_) {
-    //   search = searchText.value;
-    //   reset();
-    //   getAds();
-    // }, time: const Duration(milliseconds: 500));
+    debounce(searchText, (_) {
+      search = searchText.value;
+      reset();
+      getAds();
+    }, time: const Duration(milliseconds: 500));
     getAds();
   }
 
@@ -56,10 +56,10 @@ class SearchController extends BaseController {
     );
   }
 
-  // String localizedName({String? ar, String? en}) {
-  //   final isArabic = Get.locale?.languageCode == 'ar';
-  //   return (isArabic ? ar : en) ?? ar ?? en ?? '';
-  // }
+  String localizedName({String? ar, String? en}) {
+    final isArabic = Get.locale?.languageCode == 'ar';
+    return (isArabic ? ar : en) ?? ar ?? en ?? '';
+  }
 
   void getCategoryList() {
     runFutureFunctionWithLoading(

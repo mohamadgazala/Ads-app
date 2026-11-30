@@ -13,6 +13,8 @@ class AdsRepository {
 
   Future<Either<List<ErrorModel>, GetAdsModel>> search({
     String? search,
+    String? categoryid,
+    String? governorateid,
     int page = 1,
     int pageSize = 20,
   }) async {
@@ -21,6 +23,8 @@ class AdsRepository {
         if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
         'page': page.toString(),
         'page_size': pageSize.toString(),
+        'category_id': categoryid ?? "",
+        'governorate_id': governorateid ?? "",
       };
 
       return await apiService
