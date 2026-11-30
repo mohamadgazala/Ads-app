@@ -1,4 +1,6 @@
 import 'package:Ads_app/core/Style/app_text_style.dart';
+// (جديد)
+import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 
@@ -10,6 +12,11 @@ class AppTextField extends StatelessWidget {
   final String? errorText;
   final String? Function(String?)? validator;
   final bool obscureText;
+  // (جديد) اختيارية حتى تضل الشاشات القديمة بنفس السلوك.
+  final int maxLines;
+  final TextInputType? keyboardType;
+  final String? labelText;
+  final ValueChanged<String>? onChanged;
 
   const AppTextField({
     super.key,
@@ -20,6 +27,10 @@ class AppTextField extends StatelessWidget {
     this.errorText,
     this.validator,
     this.obscureText = false,
+    this.maxLines = 1,
+    this.keyboardType,
+    this.labelText,
+    this.onChanged,
   });
 
   @override
@@ -31,9 +42,15 @@ class AppTextField extends StatelessWidget {
         controller: controller,
         validator: validator,
         obscureText: obscureText,
+        // (جديد) إخفاء كلمة السر لازم يضل بسطر واحد.
+        maxLines: obscureText ? 1 : maxLines,
+        keyboardType: keyboardType,
+        onChanged: onChanged,
         decoration: InputDecoration(
           errorText: errorText,
           hintText: hintText,
+          labelText: labelText,
+          labelStyle: AppTextStyle.s12_w400(color: AppColors.secondary),
           hintStyle: AppTextStyle.s12_w400(color: Colors.grey),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.r(context)),

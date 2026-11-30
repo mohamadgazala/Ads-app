@@ -13,6 +13,12 @@ import 'package:Ads_app/features/auth/forget_password/forget_password_controller
 import 'package:Ads_app/features/home/home_controller.dart';
 import 'package:Ads_app/features/search/search_controller.dart';
 import 'package:get/get.dart';
+// (جديد) متطلبات إضافة الإعلان، بدون تغيير التسجيلات القديمة.
+import 'package:Ads_app/core/services/ad_upload_service.dart';
+import 'package:Ads_app/core/services/location_service.dart';
+import 'package:Ads_app/data/repository/add_ad_repository.dart';
+import 'package:Ads_app/features/add_ad/add_ad_controller.dart';
+import 'package:image_picker/image_picker.dart';
 
 class StartupBindings extends Bindings {
   // (قديم) كان ينفذ dependencies() من الـ constructor، ومرة ثانية من GetMaterialApp(initialBinding)
@@ -86,6 +92,24 @@ class StartupBindings extends Bindings {
       () => SearchController(
         adsRepository: adsRepository,
         lookupsRepository: lookupsRepository,
+      ),
+      fenix: true,
+    );
+
+    // (جديد) الكاميرا والموقع والمستودع بينحقنوا بالكونترولر.
+    Get.put(AdUploadService(apiService: apiService), permanent: true);
+    Get.put(AddAdRepository(
+      apiService: apiService, uploadService: adUploadService,
+    ), permanent: true);
+    Get.put(ImagePicker(), permanent: true);
+    Get.put(LocationService(), permanent: true);
+    Get.lazyPut(
+      () => AddAdController(
+        repository: addAdRepository,
+        lookupsRepository: lookupsRepository,
+        storage: localStorageService,
+        picker: adImagePicker,
+        locationService: adLocationService,
       ),
       fenix: true,
     );

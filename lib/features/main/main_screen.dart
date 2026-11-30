@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/enums/bottom_nav_item.dart';
 import 'package:Ads_app/shared/widget/custom_bottom_navigation_bar.dart';
+// (جديد) منفتح الإضافة فوق الرئيسية وبترجع إلها عند الإغلاق.
+import 'package:Ads_app/features/add_ad/add_ad_screen.dart';
+import 'package:get/get.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -27,6 +30,16 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void _onItemTap(BottomNavItem item) {
+    // (جديد) الشريط السفلي ما بيظهر ضمن خطوات إضافة الإعلان.
+    if (item == BottomNavItem.add) {
+      setState(() {
+        _currentItem = BottomNavItem.home;
+      });
+      _pageController.jumpToPage(BottomNavItem.home.index);
+      Get.to(() => const AddAdScreen());
+      return;
+    }
+
     setState(() {
       _currentItem = item;
     });

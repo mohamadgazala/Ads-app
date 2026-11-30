@@ -7,4 +7,6 @@ enum OperationType {
   nearbyDeals,
   recentDeals,
   ads,
+  // (جديد) تحميل حقول الفئة وفروعها بواجهة الإضافة.
+  adAttributes,
 }
