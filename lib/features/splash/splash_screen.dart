@@ -1,4 +1,3 @@
-import 'package:Ads_app/features/search/search_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
@@ -20,8 +19,8 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     Future.delayed(Duration(seconds: 2)).then((value) {
-       Get.off(SearchScreen());
-      //Get.off(localStorageService.getLoggedIn() ? MainScreen() : LoginScreen());
+      // (قديم) Get.off(SearchScreen()); كان للتجربة، هلق منوصل للبحث من الهوم
+      Get.off(localStorageService.getLoggedIn() ? MainScreen() : LoginScreen());
     });
   }
 

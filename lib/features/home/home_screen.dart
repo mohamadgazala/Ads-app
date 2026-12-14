@@ -2,6 +2,7 @@ import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/features/home/home_widget/ProductGridCard.dart';
 import 'package:Ads_app/features/home/home_widget/category_card.dart';
 import 'package:Ads_app/features/home/home_widget/product_card.dart';
+import 'package:Ads_app/features/search/search_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
@@ -66,6 +67,23 @@ class _HomeScreenState extends State<HomeScreen>
                                     () => ListView(
                                       shrinkWrap: true,
                                       children: [
+                                        // "الكل": ما منبعت محافظة
+                                        ListTile(
+                                          title: Text(
+                                            translation('general_all'),
+                                          ),
+                                          trailing:
+                                              controller
+                                                      .selectedGovernorate
+                                                      .value ==
+                                                  null
+                                              ? const Icon(Icons.check)
+                                              : null,
+                                          onTap: () {
+                                            controller.selectGovernorate(null);
+                                            Get.back();
+                                          },
+                                        ),
                                         for (final g
                                             in controller.governorateList)
                                           ListTile(
@@ -111,10 +129,9 @@ class _HomeScreenState extends State<HomeScreen>
                                             .selectedGovernorate
                                             .value;
                                         return Text(
+                                          // (قديم) translation('select_governorate')
                                           g == null
-                                              ? translation(
-                                                  'select_governorate',
-                                                )
+                                              ? translation('general_all')
                                               : controller.localizedName(
                                                   ar: g.nameAr,
                                                   en: g.nameEn,
@@ -143,10 +160,20 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                               ),
                               Expanded(
-                                child: Text(
-                                  translation('search_hint'),
-                                  style: AppTextStyle.s11_w400(
-                                    color: AppColors.secondary,
+                                child: GestureDetector(
+                                  // مشان تلقط الكبسة على كل المساحة مو بس عالكتابة
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () =>
+                                      Get.to(() => const SearchScreen()),
+                                  child: Container(
+                                    height: double.infinity,
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Text(
+                                      translation('search_hint'),
+                                      style: AppTextStyle.s11_w400(
+                                        color: AppColors.secondary,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

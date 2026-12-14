@@ -15,14 +15,22 @@ class CategoryWidget extends StatelessWidget {
       height: 30.h(context),
       decoration: BoxDecoration(
         // shape: BoxShape.circle,
-        borderRadius: BorderRadius.all(Radius.circular(14.r(context))),
+        // (قديم) Radius.circular(14.r(context))
+        borderRadius: BorderRadius.all(Radius.circular(8.r(context))),
         border: Border.all(color: AppColors.secondary),
         color: !select ? AppColors.secondary : AppColors.primary,
       ),
-      margin: EdgeInsets.all(10),
+      // (قديم) margin: EdgeInsets.all(10),
+      margin: EdgeInsetsDirectional.only(
+        top: 10,
+        bottom: 10,
+        end: 10.w(context),
+      ),
       alignment: Alignment.center,
       child: Text(
         category ?? "",
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: AppTextStyle.s12_w700(
           color: select ? AppColors.white : AppColors.black,
         ),

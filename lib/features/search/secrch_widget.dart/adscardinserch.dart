@@ -40,10 +40,13 @@ class AdsCardInSearch extends StatelessWidget {
         Text(
           title ?? '',
           maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: AppTextStyle.s14_w400(color: AppColors.black),
         ),
         Text(
-          '${price ?? ''} ${currency ?? ''}',
+          // (قديم) '${price ?? ''} ${currency ?? ''}',
+          // (جديد) مشان ما يطلع 9750.0 بدل 9750
+          '${price == price?.roundToDouble() ? price?.toInt() ?? '' : price} ${currency ?? ''}',
           style: AppTextStyle.s14_w600(color: AppColors.black),
         ),
       ],

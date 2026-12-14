@@ -21,6 +21,9 @@ class SearchController extends BaseController {
   RxList<AdCardModel> adsList = <AdCardModel>[].obs;
   RxList<CategoriesModel> categoryList = <CategoriesModel>[].obs;
   final RxString searchText = ''.obs;
+  // null يعني "الكل"
+  final RxnString selectedCategoryId = RxnString();
+  final RxBool adsFailed = false.obs;
 
   @override
   void onInit() {
@@ -44,15 +47,29 @@ class SearchController extends BaseController {
     getAds();
   }
 
+  void selectCategory(String? id) {
+    if (selectedCategoryId.value == id) return;
+    selectedCategoryId.value = id;
+    reset();
+    getAds();
+  }
+
   void getAds() {
+    adsFailed.value = false;
     getadsList(
       list: adsList,
       type: OperationType.ads,
       func: (text, page, size) => adsRepository.search(
-        search: searchfildcontroller.text,
+        // (قديم) search: searchfildcontroller.text,
+        search: text,
+        categoryid: selectedCategoryId.value,
         page: page,
         pageSize: size,
       ),
+      onError: (errors) {
+        adsFailed.value = true;
+        _showError(errors);
+      },
     );
   }
 

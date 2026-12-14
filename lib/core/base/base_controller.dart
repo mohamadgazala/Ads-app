@@ -39,7 +39,9 @@ class BaseController extends GetxController {
 
     await function;
     setRxRequestStatus(RequestStatus.sucsess);
-    rxOperationTypeList.removeWhere((element) => element == type);
+    // (قديم) rxOperationTypeList.removeWhere((element) => element == type);
+    // (جديد) منشيل واحد بس، مشان رد قديم ما يخفي اللودر تبع طلب أجدد من نفس النوع
+    rxOperationTypeList.remove(type);
   }
 
   Future runFutureFunctionWithFullLoading({
@@ -60,6 +62,9 @@ class BaseController extends GetxController {
   bool hasMore = true;
   bool isFirst = true;
   String? search;
+  // (جديد) بيزيد مع كل reset (بحث أو كاتيغوري جديد) مشان نعرف الرد القديم
+  int requestVersion = 0;
+  bool isPageLoading = false;
 
   final ScrollController scrollController = ScrollController();
 
@@ -76,6 +81,8 @@ class BaseController extends GetxController {
     currentPage = 1;
     hasMore = true;
     isFirst = true;
+    requestVersion++;
+    isPageLoading = false;
   }
 
   void getadsList({
@@ -87,23 +94,31 @@ class BaseController extends GetxController {
       int pageSize,
     )
     func,
+    void Function(List<ErrorModel> errors)? onError,
   }) {
     if (!hasMore) return;
-    if (!isFirst && rxOperationTypeList.contains(type) && !hasMore) return;
+    // (قديم) if (!isFirst && rxOperationTypeList.contains(type) && !hasMore) return;
+    // (جديد) طول ما في صفحة عم تنجاب ما منطلب مرة تانية (كانت تتكرر الإعلانات مع السكرول)
+    if (isPageLoading) return;
+    isPageLoading = true;
 
     if (isFirst) list.clear();
 
-    final String? requestSearch = search;
+    // (قديم) final String? requestSearch = search;
+    final int version = requestVersion;
 
     runFutureFunctionWithLoading(
       type: type,
-      function: func(requestSearch ?? "", currentPage, pageSize).then((result) {
-        // البحث تغيّر قبل ما يوصل الرد، فهاد رد قديم منتجاهله
-        if (requestSearch != search) return;
+      function: func(search ?? "", currentPage, pageSize).then((result) {
+        // (قديم) if (requestSearch != search) return;
+        // البحث أو الكاتيغوري تغيّر قبل ما يوصل الرد، فهاد رد قديم منتجاهله
+        if (version != requestVersion) return;
+        isPageLoading = false;
 
         result.fold(
           (l) {
             print(l);
+            onError?.call(l);
           },
           (r) {
             list.addAll(r.items ?? []);

@@ -23,8 +23,11 @@ class AdsRepository {
         if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
         'page': page.toString(),
         'page_size': pageSize.toString(),
-        'category_id': categoryid ?? "",
-        'governorate_id': governorateid ?? "",
+        // (قديم) 'category_id': categoryid ?? "",
+        // (قديم) 'governorate_id': governorateid ?? "",
+        // (جديد) إذا ما في قيمة ما منبعت البارامتر أصلاً
+        if (categoryid != null) 'category_id': categoryid,
+        if (governorateid != null) 'governorate_id': governorateid,
       };
 
       return await apiService

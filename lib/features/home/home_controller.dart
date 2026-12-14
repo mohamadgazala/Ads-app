@@ -106,7 +106,8 @@ class HomeController extends BaseController {
     );
   }
 
-  void selectGovernorate(GovernorateModel governorate) {
+  // (قديم) void selectGovernorate(GovernorateModel governorate) {
+  void selectGovernorate(GovernorateModel? governorate) {
     selectedGovernorate.value = governorate;
     getNearbyList();
     getRecentList();
