@@ -123,6 +123,7 @@ class ARLanguage {
 
     //!--- saved -------
     'saved_title': 'المحفوظات',
+    'no_saved_ads': 'لا توجد إعلانات محفوظة',
 
     //!--- messages -------
     'messages_title': 'الرسائل',

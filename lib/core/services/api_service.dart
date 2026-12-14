@@ -120,7 +120,14 @@ class ApiService {
           subRoute: pending.subRoute,
           params: pending.params,
           body: pending.body,
-          headers: pending.headers,
+          // (قديم) headers: pending.headers,
+          // (جديد) الإعادة لازم تكون بالتوكن الجديد مو القديم
+          headers: {
+            ...?pending.headers,
+            if (pending.headers?.containsKey('Authorization') ?? false)
+              'Authorization':
+                  'Bearer ${localStorageService.getAccessToken()}',
+          },
         );
         istry = false;
         return retryResponse;

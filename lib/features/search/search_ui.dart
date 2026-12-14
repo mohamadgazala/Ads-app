@@ -3,7 +3,7 @@ import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:Ads_app/features/search/secrch_widget.dart/adscardinserch.dart';
+import 'package:Ads_app/shared/widget/ad_card.dart';
 import 'package:Ads_app/features/search/secrch_widget.dart/category_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -103,12 +103,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: controller.adsList.map<Widget>((ad) {
                         return GestureDetector(
                           onTap: () {},
-                          child: AdsCardInSearch(
-                            imagepath: ad.thumbnailUrl,
-                            title: ad.title,
-                            price: ad.price,
-                            currency: ad.currency,
-                          ),
+                          child: AdCard(ad: ad),
                         );
                       }).toList(),
                     ),

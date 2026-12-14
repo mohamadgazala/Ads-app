@@ -7,4 +7,5 @@ enum OperationType {
   nearbyDeals,
   recentDeals,
   ads,
+  saved,
 }

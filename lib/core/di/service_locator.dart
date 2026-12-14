@@ -12,6 +12,7 @@ import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/features/auth/forget_password/forget_password_controller.dart';
 import 'package:Ads_app/features/home/home_controller.dart';
 import 'package:Ads_app/features/search/search_controller.dart';
+import 'package:Ads_app/features/saved/saved_controller.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,3 +33,4 @@ LookupsRepository get lookupsRepository => Get.find<LookupsRepository>();
 HomeController get homeController => Get.find<HomeController>();
 AdsRepository get adsRepository => Get.find<AdsRepository>();
 SearchController get searchController => Get.find<SearchController>();
+SavedController get savedController => Get.find<SavedController>();

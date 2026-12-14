@@ -12,6 +12,7 @@ import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/features/auth/forget_password/forget_password_controller.dart';
 import 'package:Ads_app/features/home/home_controller.dart';
 import 'package:Ads_app/features/search/search_controller.dart';
+import 'package:Ads_app/features/saved/saved_controller.dart';
 import 'package:get/get.dart';
 
 class StartupBindings extends Bindings {
@@ -40,6 +41,14 @@ class StartupBindings extends Bindings {
     Get.put(HomeRepository(apiService: apiService), permanent: true);
     Get.put(LookupsRepository(apiService: apiService), permanent: true);
     Get.put(AdsRepository(apiService: apiService), permanent: true);
+    // permanent: حالة الحفظ مشتركة بين البحث والمحفوظات
+    Get.put(
+      SavedController(
+        adsRepository: adsRepository,
+        lookupsRepository: lookupsRepository,
+      ),
+      permanent: true,
+    );
 
 
     // (جديد) GoogleAuthService كان ينبني مباشرة جوا LoginController (GoogleAuthService()) خارج الـ DI.

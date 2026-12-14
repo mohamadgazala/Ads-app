@@ -1,3 +1,4 @@
+import 'package:Ads_app/data/model/apis/adcardmodel.dart';
 import 'package:Ads_app/data/model/apis/getadsmodel.dart';
 import 'package:Ads_app/data/network/endpoints/adsenddpoints.dart';
 import 'package:dartz/dartz.dart';
@@ -37,7 +38,9 @@ class AdsRepository {
             params: params,
             headers: NetworkConfig.getHeaders(
               type: RequestType.get,
-              needAuth: false,
+              // (قديم) needAuth: false,
+              // (جديد) إذا في توكن منبعته مشان السيرفر يعرف شو محفوظ (is_saved)
+              needAuth: NetworkConfig.hasToken,
             ),
           )
           .then((response) {
@@ -47,6 +50,64 @@ class AdsRepository {
             if (commonResponse.getStatus) {
               final data = commonResponse.data as Map<String, dynamic>;
               return Right(GetAdsModel.fromJson(data));
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
+  Future<Either<List<ErrorModel>, List<AdCardModel>>> savedAds() async {
+    try {
+      return await apiService
+          .request(
+            type: RequestType.get,
+            subRoute: AdsEndpoints.savedAds,
+            headers: NetworkConfig.getHeaders(type: RequestType.get),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<List<dynamic>>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              final data = commonResponse.data as List<dynamic>? ?? [];
+              final List<AdCardModel> list = data
+                  .map((e) => AdCardModel.fromJson(e as Map<String, dynamic>))
+                  .toList();
+              return Right(list);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
+  // save = true بيحفظ (POST)، و false بيلغي الحفظ (DELETE)
+  Future<Either<List<ErrorModel>, bool>> setSaved({
+    required String id,
+    required bool save,
+  }) async {
+    final type = save ? RequestType.post : RequestType.delete;
+    try {
+      return await apiService
+          .request(
+            type: type,
+            subRoute: AdsEndpoints.save(id),
+            headers: NetworkConfig.getHeaders(type: type),
+          )
+          .then((response) {
+            CommonResponse commonResponse = CommonResponse<dynamic>.fromJson(
+              response,
+            );
+
+            if (commonResponse.getStatus) {
+              return const Right(true);
             } else {
               return Left(commonResponse.getError);
             }

@@ -123,6 +123,7 @@ class TRLanguage {
 
     //!--- saved -------
     'saved_title': 'Kayıtlı',
+    'no_saved_ads': 'Henüz kayıtlı ilan yok',
 
     //!--- messages -------
     'messages_title': 'Mesajlar',

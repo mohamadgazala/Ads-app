@@ -4,6 +4,8 @@ import 'package:Ads_app/core/enums/requst_type.dart';
 class NetworkConfig {
   static const String Auth_Bearer = "Bearer ";
 
+  static bool get hasToken => localStorageService.getAccessToken().isNotEmpty;
+
   static Map<String, String> getHeaders({
     bool? needAuth = true,
     RequestType? type = RequestType.post,

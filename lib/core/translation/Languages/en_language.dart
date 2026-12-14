@@ -124,6 +124,7 @@ class ENLanguage {
 
     //!--- saved -------
     'saved_title': 'Saved',
+    'no_saved_ads': 'No saved ads yet',
 
     //!--- messages -------
     'messages_title': 'Messages',
