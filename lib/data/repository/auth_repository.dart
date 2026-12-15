@@ -181,11 +181,11 @@ class AuthRepository {
       return Left([ErrorModel(message: e.toString())]);
     }
   }
-    Future<Either<List<ErrorModel>, LoginDataModel>> refresh({
+
+  Future<Either<List<ErrorModel>, LoginDataModel>> refresh({
     required RefreshModel refreshModel,
   }) async {
     try {
-
       return await apiService
           .request(
             type: RequestType.post,
@@ -204,6 +204,62 @@ class AuthRepository {
               final data = commonResponse.data as Map<String, dynamic>;
               final LoginDataModel model = LoginDataModel.fromJson(data);
               return Right(model);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
+  // (جديد) تسجيل الخروج من السيرفر
+  Future<Either<List<ErrorModel>, Unit>> logout() async {
+    try {
+      return await apiService
+          .request(
+            type: RequestType.post,
+            subRoute: AuthEndpoints.logout,
+            headers: NetworkConfig.getHeaders(
+              type: RequestType.post,
+              needAuth: true,
+            ),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<dynamic>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              return const Right(unit);
+            } else {
+              return Left(commonResponse.getError);
+            }
+          });
+    } catch (e) {
+      print(e.toString());
+      return Left([ErrorModel(message: e.toString())]);
+    }
+  }
+
+  // (جديد) حذف الحساب بشكل نهائي من السيرفر
+  Future<Either<List<ErrorModel>, Unit>> deleteAccount() async {
+    try {
+      return await apiService
+          .request(
+            type: RequestType.post,
+            subRoute: AuthEndpoints.deleteAccount,
+            headers: NetworkConfig.getHeaders(
+              type: RequestType.post,
+              needAuth: true,
+            ),
+          )
+          .then((response) {
+            CommonResponse commonResponse =
+                CommonResponse<dynamic>.fromJson(response);
+
+            if (commonResponse.getStatus) {
+              return const Right(unit);
             } else {
               return Left(commonResponse.getError);
             }

@@ -16,25 +16,34 @@ class SettingsArrow extends StatelessWidget {
     required this.onTap,
     this.color,
     required this.icon,
-     this.lung,
+    this.lung,
   });
+
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final defaultColor = isDark ? AppColors.white : AppColors.black;
+    final itemColor = color ?? defaultColor;
+
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(8.r(context)),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+        padding: EdgeInsets.symmetric(
+          vertical: 10.h(context),
+          horizontal: 5.w(context),
+        ),
         child: Row(
           children: [
             Image.asset(icon),
-            SizedBox(width: 10.h(context)),
-            Text(
-              title,
-              style: AppTextStyle.s14_w500(color: color ?? AppColors.black),
+            SizedBox(width: 10.w(context)),
+            Text(title, style: AppTextStyle.s14_w500(color: itemColor)),
+            const Spacer(),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 14.r(context),
+              color: itemColor,
             ),
-            Spacer(),
-            Icon(Icons.arrow_forward_ios, size: 14, color: color),
           ],
         ),
       ),

@@ -1,10 +1,10 @@
-import 'package:Ads_app/features/profile/profile_details/profile_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
 import 'package:Ads_app/core/services/camera_service.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
 //import 'package:Ads_app/features/auth/login/login_screen.dart';
+//import 'package:Ads_app/features/profile/profile_details/profile_details_screen.dart';
 import 'package:Ads_app/features/splash/splash_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,19 +34,6 @@ Future<void> main() async {
 
   runApp(const MyApp());
 }
-// Future<void> main() async {
-//   ErrorWidget.builder = (FlutterErrorDetails details) {
-//     return CustomErrorScreen(errorDetails: details);
-//   };
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await CameraService.instance.loadAvailableCameras();
-
-//   WidgetsFlutterBinding.ensureInitialized();
-//   Get.putAsync(() => SharedPreferences.getInstance());
-//   //globalPref = await SharedPreferences.getInstance();
-//   runApp(const MyApp());
-//   languageService = LanguageService();
-// }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -58,12 +45,21 @@ class MyApp extends StatelessWidget {
       // ليش علقته: صرنا نسجل الـ dependencies من main() قبل runApp،
       // ولو خليته رح تتنفذ مرة ثانية وبيصير تسجيل مكرر.
       debugShowCheckedModeBanner: false,
-      home:ProfileDetailsScreen() ,
-      //SplashScreen(),
-      theme: ThemeData(fontFamily: 'Cairo'),
+      // (قديم) home: const ProfileDetailsScreen(),
+      // (جديد) رجّعنا البداية لـ SplashScreen حتى يمر التطبيق على مسار المصادقة والناف بار بشكل طبيعي
+      home: const SplashScreen(),
+      // (قديم) theme: ThemeData(fontFamily: 'Cairo'),
+      // (جديد) ربطنا الثيم الفاتح والداكن بخدمة ThemeService ليشتغل التبديل على مستوى التطبيق
+      theme: themeService.lightTheme,
+      darkTheme: themeService.darkTheme,
+      themeMode: themeService.themeMode,
       translations: AppTranslations(),
       locale: languageService.getLocale(),
-      supportedLocales: const [Locale('en', 'US'), Locale('ar', 'SA')],
+      supportedLocales: const [
+        Locale('en', 'US'),
+        Locale('ar', 'SA'),
+        Locale('tr', 'TR'),
+      ],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

@@ -11,6 +11,8 @@ class LocalStorageService {
   static const String _accessTokenKey = 'access_token';
   static const String _refreshTokenKey = 'refresh_token';
   static const String _appLanguageKey = 'language';
+  // (جديد) مفتاح حفظ وضع الثيم الداكن محلياً
+  static const String _darkModeKey = 'dark_mode';
 
   final SharedPreferences sharedPreferences;
   LocalStorageService({required this.sharedPreferences});
@@ -89,6 +91,8 @@ class LocalStorageService {
     );
   }
 
+  Future<bool> removeAccessToken() => remove(key: _accessTokenKey);
+
   String getRefreshToken() => get(key: _refreshTokenKey) ?? '';
 
   Future<bool> setRefreshToken({required String value}) {
@@ -97,6 +101,22 @@ class LocalStorageService {
       key: _refreshTokenKey,
       value: value,
     );
+  }
+
+  Future<bool> removeRefreshToken() => remove(key: _refreshTokenKey);
+
+  // (جديد) تنظيف بيانات الجلسة عند تسجيل الخروج أو حذف الحساب بدون مسح تفضيلات اللغة والثيم
+  Future<void> clearSession() async {
+    await removeLoggedIn();
+    await removeAccessToken();
+    await removeRefreshToken();
+  }
+
+  // (جديد) قراءة وحفظ حالة الوضع الداكن
+  bool getDarkMode() => get(key: _darkModeKey) ?? false;
+
+  Future<bool> setDarkMode({required bool value}) {
+    return set(type: StorageType.bool, key: _darkModeKey, value: value);
   }
 
   void saveAppLanguage({required LanguageModel langModel}) {

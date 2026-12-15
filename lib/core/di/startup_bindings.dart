@@ -1,5 +1,8 @@
+import 'package:Ads_app/core/services/image_picker_service.dart';
+import 'package:Ads_app/core/services/theme_service.dart';
 import 'package:Ads_app/data/repository/home_repository.dart';
 import 'package:Ads_app/data/repository/lookups_repository.dart';
+import 'package:Ads_app/data/repository/users_repository.dart';
 import 'package:Ads_app/features/auth/create_account/create_account_controller.dart';
 import 'package:Ads_app/features/auth/login/login_controller.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
@@ -10,6 +13,10 @@ import 'package:Ads_app/data/repository/auth_repository.dart';
 import 'package:Ads_app/data/repository/content_repository.dart';
 import 'package:Ads_app/features/auth/forget_password/forget_password_controller.dart';
 import 'package:Ads_app/features/home/home_controller.dart';
+import 'package:Ads_app/features/profile/notifications_management/notifications_management_controller.dart';
+import 'package:Ads_app/features/profile/personal_information/personal_information_controller.dart';
+import 'package:Ads_app/features/profile/profile_controller.dart';
+import 'package:Ads_app/features/profile/profile_details/profile_details_controller.dart';
 import 'package:get/get.dart';
 
 class StartupBindings extends Bindings {
@@ -37,10 +44,19 @@ class StartupBindings extends Bindings {
     Get.put(ContentRepository(apiService: apiService), permanent: true);
     Get.put(HomeRepository(apiService: apiService), permanent: true);
     Get.put(LookupsRepository(apiService: apiService), permanent: true);
+    // (جديد) مستودع وخدمات ميزة البروفايل (الثيم واختيار الصور)
+    Get.put(UsersRepository(apiService: apiService), permanent: true);
+    Get.put(ImagePickerService(), permanent: true);
+    Get.put(ThemeService(storage: localStorageService), permanent: true);
+
     // (جديد) GoogleAuthService كان ينبني مباشرة جوا LoginController (GoogleAuthService()) خارج الـ DI.
     // permanent وليس fenix: لأن عنده حالة (_initialized) والـ GoogleSignIn.instance.initialize()
     // المفروض ينادى مرة وحدة؛ لو انحذف وانبنى من جديد (fenix) رح ينادي initialize مرة ثانية.
     Get.put(GoogleAuthService(), permanent: true);
+
+    // (قديم) Get.put(LanguageService());
+    // ليش علقته: خدمة عامة لازم تكون permanent.
+    Get.put(LanguageService(), permanent: true);
 
     // ===== كونترولرات: عمرها عمر الشاشة (fenix = تنبني من جديد كل مرة بنفتح الشاشة) =====
 
@@ -77,9 +93,37 @@ class StartupBindings extends Bindings {
       ),
       fenix: true,
     );
-
-    // (قديم) Get.put(LanguageService());
-    // ليش علقته: خدمة عامة لازم تكون permanent.
-    Get.put(LanguageService(), permanent: true);
+    // (جديد) كونترولرات ميزة البروفايل الكاملة
+    Get.lazyPut(
+      () => ProfileController(
+        usersRepository: usersRepository,
+        themeService: themeService,
+      ),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => ProfileDetailsController(
+        usersRepository: usersRepository,
+        authRepository: authRepository,
+        contentRepository: contentRepository,
+        storage: localStorageService,
+        languageService: languageService,
+        themeService: themeService,
+        imagePickerService: imagePickerService,
+      ),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => PersonalInformationController(
+        usersRepository: usersRepository,
+      ),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => NotificationsManagementController(
+        usersRepository: usersRepository,
+      ),
+      fenix: true,
+    );
   }
 }

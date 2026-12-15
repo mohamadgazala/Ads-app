@@ -7,7 +7,7 @@ class AuthEndpoints {
   static String resetPassword = NetworkConstants.getFullSubRoute('auth/reset-password');
   static String social = NetworkConstants.getFullSubRoute('auth/social');
   static String refresh = NetworkConstants.getFullSubRoute('auth/refresh');
-
+  // (جديد) مسارات تسجيل الخروج وحذف الحساب من البروفايل
+  static String logout = NetworkConstants.getFullSubRoute('auth/logout');
+  static String deleteAccount = NetworkConstants.getFullSubRoute('auth/delete-account');
 }
-
-
