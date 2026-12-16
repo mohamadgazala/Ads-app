@@ -7,6 +7,8 @@ class ENLanguage {
     '500_status_error_message': 'A server error occurred',
     '503_status_error_message': 'The service is temporarily unavailable',
     'call_unknown_error': 'An unknown error occurred',
+    'search_any_think_you_want': 'Search for anything you want',
+    'session_expired': 'Your session has expired, please log in again',
 
     'general_attention': 'Attention',
     'general_information': 'Information',
@@ -174,6 +176,9 @@ class ENLanguage {
 
     //!--- saved -------
     'saved_title': 'Saved',
+
+    'no_saved_ads': 'No saved ads yet',
+    'phone_invalid': 'Invalid phone number',
 
     //!--- messages -------
     'messages_title': 'Messages',

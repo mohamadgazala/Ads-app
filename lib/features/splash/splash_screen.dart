@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
-import 'package:Ads_app/features/main/main_screen.dart';
-import 'package:Ads_app/features/auth/login/login_screen.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:Ads_app/core/theme/app_colors.dart';
+import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,29 +14,27 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-
-    Future.delayed(Duration(seconds: 2)).then((value) {
-      Get.to(localStorageService.getLoggedIn() ? MainScreen() : LoginScreen());
+    Future.delayed(const Duration(seconds: 2)).then((_) {
+      if (!mounted) return;
+      // (قديم) Get.off(localStorageService.getLoggedIn() ? MainScreen() : LoginScreen());
+      // (جديد) عبر NavigationService (go_router) بيستبدل الستاك بالكامل
+      if (localStorageService.getLoggedIn()) {
+        navigationService.goToMain();
+      } else {
+        navigationService.goToLogin();
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            alignment: Alignment.center,
-            child: Image.asset(
+      backgroundColor: AppColors.primary,
+      body: Center(child: Image.asset(
               'assets/images/logo.png',
               height: 80.h(context),
               width: 80.w(context),
-            ),
-          ),
-        ],
-      ),
+            ),),
     );
   }
 }

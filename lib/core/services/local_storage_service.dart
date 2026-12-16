@@ -1,17 +1,15 @@
 import 'dart:convert';
 import 'package:Ads_app/core/enums/storage_type.dart';
-import 'package:Ads_app/data/model/apis/language_model.dart';
+import 'package:Ads_app/data/models/apis/language_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorageService {
-  // ---- Keys ----
   static const String _userEmailKey = 'user_email';
   static const String _rememberMeKey = 'remember_me';
   static const String _loggedInKey = 'loggedIn';
   static const String _accessTokenKey = 'access_token';
   static const String _refreshTokenKey = 'refresh_token';
   static const String _appLanguageKey = 'language';
-  // (جديد) مفتاح حفظ وضع الثيم الداكن محلياً
   static const String _darkModeKey = 'dark_mode';
 
   final SharedPreferences sharedPreferences;
@@ -24,121 +22,82 @@ class LocalStorageService {
   }) async {
     switch (type) {
       case StorageType.int:
-        return await sharedPreferences.setInt(key, value as int);
+        return sharedPreferences.setInt(key, value as int);
       case StorageType.string:
-        return await sharedPreferences.setString(key, value as String);
+        return sharedPreferences.setString(key, value as String);
       case StorageType.bool:
-        return await sharedPreferences.setBool(key, value as bool);
+        return sharedPreferences.setBool(key, value as bool);
       case StorageType.double:
-        return await sharedPreferences.setDouble(key, value as double);
+        return sharedPreferences.setDouble(key, value as double);
       case StorageType.stringList:
-        return await sharedPreferences.setStringList(
-          key,
-          value as List<String>,
-        );
+        return sharedPreferences.setStringList(key, value as List<String>);
     }
   }
 
-  dynamic get({required String key}) {
-    return sharedPreferences.get(key);
-  }
+  dynamic get({required String key}) => sharedPreferences.get(key);
 
-  Future<bool> remove({required String key}) async {
-    return await sharedPreferences.remove(key);
-  }
+  Future<bool> remove({required String key}) => sharedPreferences.remove(key);
 
-  Future<bool> clear() async {
-    return await sharedPreferences.clear();
-  }
+  Future<bool> clear() => sharedPreferences.clear();
 
-  String getEmail() => get(key: _userEmailKey) ?? '';
+  String getEmail() => (get(key: _userEmailKey) as String?) ?? '';
 
-  Future<bool> setEmail({required String value}) {
-    return set(
-      type: StorageType.string,
-      key: _userEmailKey,
-      value: value,
-    );
-  }
+  Future<bool> setEmail({required String value}) =>
+      set(type: StorageType.string, key: _userEmailKey, value: value);
 
   Future<bool> removeEmail() => remove(key: _userEmailKey);
 
+  bool getLoggedIn() => (get(key: _loggedInKey) as bool?) ?? false;
+
+  Future<bool> setLoggedIn({required bool value}) =>
+      set(type: StorageType.bool, key: _loggedInKey, value: value);
+
   Future<bool> removeLoggedIn() => remove(key: _loggedInKey);
 
-  bool getLoggedIn() => get(key: _loggedInKey) ?? false;
+  bool getRememberMe() => (get(key: _rememberMeKey) as bool?) ?? false;
 
-  Future<bool> setLoggedIn({required bool value}) {
-    return set(type: StorageType.bool, key: _loggedInKey, value: value);
-  }
+  Future<bool> setRememberMe({required bool value}) =>
+      set(type: StorageType.bool, key: _rememberMeKey, value: value);
 
-  bool getRememberMe() => get(key: _rememberMeKey) ?? false;
+  String getAccessToken() => (get(key: _accessTokenKey) as String?) ?? '';
 
-  Future<bool> setRememberMe({required bool value}) {
-    return set(
-      type: StorageType.bool,
-      key: _rememberMeKey,
-      value: value,
-    );
-  }
-
-  String getAccessToken() => get(key: _accessTokenKey) ?? '';
-
-  Future<bool> setAccessToken({required String value}) {
-    return set(
-      type: StorageType.string,
-      key: _accessTokenKey,
-      value: value,
-    );
-  }
+  Future<bool> setAccessToken({required String value}) =>
+      set(type: StorageType.string, key: _accessTokenKey, value: value);
 
   Future<bool> removeAccessToken() => remove(key: _accessTokenKey);
 
-  String getRefreshToken() => get(key: _refreshTokenKey) ?? '';
+  String getRefreshToken() => (get(key: _refreshTokenKey) as String?) ?? '';
 
-  Future<bool> setRefreshToken({required String value}) {
-    return set(
-      type: StorageType.string,
-      key: _refreshTokenKey,
-      value: value,
-    );
-  }
+  Future<bool> setRefreshToken({required String value}) =>
+      set(type: StorageType.string, key: _refreshTokenKey, value: value);
 
   Future<bool> removeRefreshToken() => remove(key: _refreshTokenKey);
 
-  // (جديد) تنظيف بيانات الجلسة عند تسجيل الخروج أو حذف الحساب بدون مسح تفضيلات اللغة والثيم
+  /// تنظيف بيانات الجلسة بدون مسح تفضيلات اللغة والثيم
   Future<void> clearSession() async {
     await removeLoggedIn();
     await removeAccessToken();
     await removeRefreshToken();
   }
 
-  // (جديد) قراءة وحفظ حالة الوضع الداكن
-  bool getDarkMode() => get(key: _darkModeKey) ?? false;
+  bool getDarkMode() => (get(key: _darkModeKey) as bool?) ?? false;
 
-  Future<bool> setDarkMode({required bool value}) {
-    return set(type: StorageType.bool, key: _darkModeKey, value: value);
+  Future<bool> setDarkMode({required bool value}) =>
+      set(type: StorageType.bool, key: _darkModeKey, value: value);
+
+  Future<void> saveAppLanguage({required LanguageModel langModel}) async {
+    final encoded = jsonEncode(LanguageModel.toMap(langModel));
+    await set(type: StorageType.string, key: _appLanguageKey, value: encoded);
   }
 
-  void saveAppLanguage({required LanguageModel langModel}) {
-    Map<String, dynamic> data = <String, dynamic>{};
-    data = LanguageModel.toMap(langModel);
-    String language = jsonEncode(data);
-    set(
-      type: StorageType.string,
-      key: _appLanguageKey,
-      value: language,
-    );
-  }
-
-  LanguageModel? getAppLanguage() {
+  LanguageModel getAppLanguage() {
     if (sharedPreferences.containsKey(_appLanguageKey)) {
-      Map<String, dynamic> userMap = jsonDecode(
-        get(key: _appLanguageKey),
-      );
-      LanguageModel languageModel = LanguageModel.fromJson(userMap);
-      return languageModel;
-    } else {
-      return LanguageModel(id: "QlE9PQ==", culture: "ar", isActive: true);
+      final raw = get(key: _appLanguageKey) as String?;
+      if (raw != null && raw.isNotEmpty) {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        return LanguageModel.fromJson(map);
+      }
     }
+    return LanguageModel(id: 'QlE9PQ==', culture: 'ar', isActive: true);
   }
 }

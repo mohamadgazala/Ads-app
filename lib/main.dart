@@ -1,18 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/di/startup_bindings.dart';
+import 'package:Ads_app/core/routing/app_router.dart';
 import 'package:Ads_app/core/services/camera_service.dart';
-import 'package:Ads_app/core/translation/translation_service.dart';
-//import 'package:Ads_app/features/auth/login/login_screen.dart';
-//import 'package:Ads_app/features/profile/profile_details/profile_details_screen.dart';
-import 'package:Ads_app/features/splash/splash_screen.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:Ads_app/core/services/feedback_service.dart';
 import 'package:Ads_app/core/services/local_storage_service.dart';
+import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-
-//late SharedPreferences globalPref;
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,8 +26,8 @@ Future<void> main() async {
     permanent: true,
   );
 
-  // تسجيل كل الـ dependencies مرة وحدة قبل runApp.
-  StartupBindings().dependencies();
+  // تسجيل كل الـ dependencies مرة وحدة قبل runApp
+  StartupBindings.init();
 
   runApp(const MyApp());
 }
@@ -40,34 +37,38 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      // (قديم) initialBinding: StartupBindings(),
-      // ليش علقته: صرنا نسجل الـ dependencies من main() قبل runApp،
-      // ولو خليته رح تتنفذ مرة ثانية وبيصير تسجيل مكرر.
-      debugShowCheckedModeBanner: false,
-      // (قديم) home: const ProfileDetailsScreen(),
-      // (جديد) رجّعنا البداية لـ SplashScreen حتى يمر التطبيق على مسار المصادقة والناف بار بشكل طبيعي
-      home: const SplashScreen(),
-      // (قديم) theme: ThemeData(fontFamily: 'Cairo'),
-      // (جديد) ربطنا الثيم الفاتح والداكن بخدمة ThemeService ليشتغل التبديل على مستوى التطبيق
-      theme: themeService.lightTheme,
-      darkTheme: themeService.darkTheme,
-      themeMode: themeService.themeMode,
-      translations: AppTranslations(),
-      locale: languageService.getLocale(),
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('ar', 'SA'),
-        Locale('tr', 'TR'),
-      ],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      textDirection: languageService.getLocale() == const Locale('ar', 'SA')
-          ? TextDirection.rtl
-          : TextDirection.ltr,
+    // (قديم) كان GetMaterialApp بيدير التنقل والترجمة والثيم والـ snackbars.
+    // (جديد) MaterialApp.router مع go_router + ValueNotifier للثيم واللغة،
+    // هيك لو شلنا GetX لاحقاً ما بيتأثر التنقل ولا الثيم ولا الترجمة ولا التنبيهات.
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeService.themeModeNotifier,
+      builder: (_, themeMode, __) {
+        return ValueListenableBuilder<Locale>(
+          valueListenable: languageService.localeNotifier,
+          builder: (_, locale, __) {
+            return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              routerConfig: AppRouter.router,
+              scaffoldMessengerKey: FeedbackService.scaffoldMessengerKey,
+              builder: BotToastInit(),
+              theme: themeService.lightTheme,
+              darkTheme: themeService.darkTheme,
+              themeMode: themeMode,
+              locale: locale,
+              supportedLocales: const [
+                Locale('en', 'US'),
+                Locale('ar', 'SA'),
+                Locale('tr', 'TR'),
+              ],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

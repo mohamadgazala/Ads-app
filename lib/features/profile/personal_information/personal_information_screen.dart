@@ -1,11 +1,13 @@
-import 'package:Ads_app/core/Style/app_text_style.dart';
-import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/theme/app_colors.dart';
+import 'package:Ads_app/core/theme/app_text_styles.dart';
+import 'package:Ads_app/core/theme/app_theme_colors.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:Ads_app/data/model/apis/user_model.dart';
-import 'package:Ads_app/features/profile/personal_information/personal_information_controller.dart';
-import 'package:Ads_app/shared/widget/app_button.dart';
+import 'package:Ads_app/core/validators/app_validators.dart';
+import 'package:Ads_app/data/models/apis/user_model.dart';
+import 'package:Ads_app/features/profile/personal_information/personal_information_view_model.dart';
+import 'package:Ads_app/shared/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,37 +18,39 @@ class PersonalInformationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? AppColors.white : AppColors.black;
-    final borderColor = isDark ? Colors.white24 : const Color(0xFF9AA3B2);
+    final colors = context.appColors;
 
-    return GetBuilder<PersonalInformationController>(
-      init: personalInformationController..initWithUser(initialUser),
-      builder: (controller) => Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+    return GetBuilder<PersonalInformationViewModel>(
+      init: personalInformationViewModel,
+      // مرة وحدة عند فتح الشاشة (لو حطيناها بـ build كانت بتمسح اللي كتبه المستخدم كل ما يفتح الكيبورد)
+      initState: (state) => state.controller?.initWithUser(initialUser),
+      builder: (vm) => Scaffold(
+        backgroundColor: colors.background,
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w(context)),
             child: Form(
-              key: controller.formKey,
+              key: vm.formKey,
               child: Column(
                 children: [
                   SizedBox(height: 16.h(context)),
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () => Get.back(),
+                        onPressed: vm.goBack,
                         icon: Icon(
                           Icons.arrow_back_ios,
                           size: 20.r(context),
-                          color: textColor,
+                          color: colors.textPrimary,
                         ),
                       ),
                       Expanded(
                         child: Text(
                           translation('personal_info'),
                           textAlign: TextAlign.center,
-                          style: AppTextStyle.s18_w600(color: textColor),
+                          style: AppTextStyle.s18_w600(
+                            color: colors.textPrimary,
+                          ),
                         ),
                       ),
                       SizedBox(width: 48.w(context)),
@@ -60,42 +64,27 @@ class PersonalInformationScreen extends StatelessWidget {
                           _PersonalInfoField(
                             label: translation('full_name_hint'),
                             icon: Icons.person_outline,
-                            controller: controller.fullNameController,
-                            textColor: textColor,
-                            borderColor: borderColor,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return translation('full_name_required');
-                              }
-                              return null;
-                            },
+                            controller: vm.fullNameController,
+                            validator: (v) => AppValidators.requiredField(
+                              v,
+                              'full_name_required',
+                            ),
                           ),
                           SizedBox(height: 22.h(context)),
                           _PersonalInfoField(
                             label: translation('email_hint'),
                             icon: Icons.mail_outline,
-                            controller: controller.emailController,
+                            controller: vm.emailController,
                             keyboardType: TextInputType.emailAddress,
-                            textColor: textColor,
-                            borderColor: borderColor,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return translation('email_required');
-                              }
-                              if (!controller.emailReq.hasMatch(value.trim())) {
-                                return translation('email_invalid');
-                              }
-                              return null;
-                            },
+                            validator: AppValidators.email,
                           ),
                           SizedBox(height: 22.h(context)),
                           _PersonalInfoField(
                             label: translation('phone_number'),
                             icon: Icons.phone_outlined,
-                            controller: controller.phoneController,
+                            controller: vm.phoneController,
                             keyboardType: TextInputType.phone,
-                            textColor: textColor,
-                            borderColor: borderColor,
+                            validator: AppValidators.optionalPhone,
                           ),
                         ],
                       ),
@@ -103,19 +92,17 @@ class PersonalInformationScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 16.h(context)),
                   Obx(
-                    () => controller.isSaving
+                    () => vm.isSaving
                         ? Padding(
                             padding: EdgeInsets.only(bottom: 20.h(context)),
-                            child: const CircularProgressIndicator(
-                              color: AppColors.primary,
-                            ),
+                            child: const CircularProgressIndicator(),
                           )
                         : Padding(
                             padding: EdgeInsets.only(bottom: 20.h(context)),
                             child: AppButton(
                               height: 48.h(context),
                               text: translation('general_save'),
-                              onPressed: controller.savePersonalInfo,
+                              onPressed: vm.savePersonalInfo,
                             ),
                           ),
                   ),
@@ -134,8 +121,6 @@ class _PersonalInfoField extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.controller,
-    required this.textColor,
-    required this.borderColor,
     this.validator,
     this.keyboardType,
   });
@@ -143,42 +128,24 @@ class _PersonalInfoField extends StatelessWidget {
   final String label;
   final IconData icon;
   final TextEditingController controller;
-  final Color textColor;
-  final Color borderColor;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return TextFormField(
       controller: controller,
       validator: validator,
       keyboardType: keyboardType,
-      style: AppTextStyle.s14_w500(color: textColor),
+      style: AppTextStyle.s14_w500(color: colors.textPrimary),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: AppTextStyle.s13_w400(color: borderColor),
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        prefixIcon: Icon(icon, color: borderColor, size: 22.r(context)),
+        prefixIcon: Icon(icon, color: colors.textSecondary, size: 22.r(context)),
         contentPadding: EdgeInsets.symmetric(
           horizontal: 14.w(context),
           vertical: 16.h(context),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14.r(context)),
-          borderSide: BorderSide(color: borderColor, width: 1.2),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14.r(context)),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14.r(context)),
-          borderSide: const BorderSide(color: AppColors.red, width: 1.2),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14.r(context)),
-          borderSide: const BorderSide(color: AppColors.red, width: 1.6),
         ),
       ),
     );

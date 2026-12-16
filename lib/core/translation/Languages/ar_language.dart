@@ -7,6 +7,8 @@ class ARLanguage {
     '500_status_error_message': 'حدث خطأ في الخادم',
     '503_status_error_message': 'الخدمة غير متاحة مؤقتاً',
     'call_unknown_error': 'حدث خطأ غير معروف',
+    'search_any_think_you_want': 'ابحث عن أي شيء تريده',
+    'session_expired': 'انتهت الجلسة، الرجاء تسجيل الدخول مجدداً',
 
     'general_attention': 'تنبيه',
     'general_information': 'معلومات',
@@ -173,6 +175,9 @@ class ARLanguage {
     //!--- saved -------
     'saved_title': 'المحفوظات',
 
+    'no_saved_ads': 'لا توجد إعلانات محفوظة',
+    'phone_invalid': 'رقم الهاتف غير صالح',
+
     //!--- messages -------
     'messages_title': 'الرسائل',
     'search_conversation_hint': 'ابحث عن محادثة',
@@ -200,5 +205,6 @@ class ARLanguage {
         'هذا ليس خطأ لأن المهندس لا يرتكب أخطاء، فلتر يحب فقط أن يمزح معك!',
     'see_joke_button': 'عرض النكتة',
     'joke_details_title': 'تفاصيل النكتة',
-  };
+    'resend_the_code': 'إعادة إرسال الرمز',
+};
 }

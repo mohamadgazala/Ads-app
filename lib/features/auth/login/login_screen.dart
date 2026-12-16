@@ -1,57 +1,33 @@
-import 'package:Ads_app/core/Style/app_text_style.dart';
-import 'package:flutter/material.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
-import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:get/get.dart';
-import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
-import 'package:Ads_app/shared/widget/widgets.dart';
+import 'package:Ads_app/core/theme/app_text_styles.dart';
+import 'package:Ads_app/core/theme/app_theme_colors.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/validators/app_validators.dart';
+import 'package:Ads_app/features/auth/login/login_view_model.dart';
+import 'package:Ads_app/shared/widgets/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder(
-      init: loginController,
-      builder: (controller) => Scaffold(
-        backgroundColor: Colors.white,
+    final colors = context.appColors;
+
+    return GetBuilder<LoginViewModel>(
+      init: loginViewModel,
+      builder: (vm) => Scaffold(
+        backgroundColor: colors.background,
         body: Padding(
           padding: const EdgeInsets.all(8.0),
           child: SafeArea(
             child: SingleChildScrollView(
               child: Form(
-                key: controller.formKey,
+                key: vm.formKey,
                 child: Column(
                   children: [
-                    // IconButton(
-                    //   onPressed: () {
-                    //     showModalBottomSheet(
-                    //       context: context,
-                    //       builder: (context) {
-                    //         return Column(
-                    //           children: [
-                    //             AppButton(
-                    //               text: translation('arabic_language'),
-                    //               onPressed: () {
-                    //                 controller.changeLanguage('ar');
-                    //                 Navigator.pop(context);
-                    //               },
-                    //             ),
-                    //             AppButton(
-                    //               text: translation('english_language'),
-                    //               onPressed: () {
-                    //                 controller.changeLanguage('en');
-                    //                 Navigator.pop(context);
-                    //               },
-                    //             ),
-                    //           ],
-                    //         );
-                    //       },
-                    //     );
-                    //   },
-                    //   icon: Icon(Icons.language),
-                    // ),
                     SizedBox(height: 52.h(context)),
                     Image.asset(
                       'assets/images/logo.png',
@@ -61,92 +37,63 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 19.h(context)),
                     Text(
                       translation('login_title'),
-                      style: AppTextStyle.s16_w700(color: AppColors.black),
+                      style: AppTextStyle.s16_w700(color: colors.textPrimary),
                     ),
                     SizedBox(height: 5.h(context)),
                     Text(
                       translation('login_subtitle'),
-                      style: AppTextStyle.s12_w400(color: AppColors.black),
+                      style: AppTextStyle.s12_w400(color: colors.textSecondary),
                     ),
                     SizedBox(height: 51.h(context)),
                     AppTextField(
-                      controller: controller.emailController,
+                      controller: vm.emailController,
                       hintText: translation('email_hint'),
-                      prefixIconpath: 'assets/images/email.png',
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return translation('email_required');
-                        }
-                        if (!controller.emailReq.hasMatch(value)) {
-                          return translation('email_invalid');
-                        }
-                        return null;
-                      },
+                      prefixIconPath: 'assets/images/email.png',
+                      keyboardType: TextInputType.emailAddress,
+                      validator: AppValidators.email,
                     ),
                     SizedBox(height: 30.h(context)),
                     Obx(
                       () => AppTextField(
-                        controller: controller.passwordController,
+                        controller: vm.passwordController,
                         hintText: translation('password_hint'),
-                        prefixIconpath: 'assets/images/lock.png',
-                        obscureText: controller.showPassword.value,
+                        prefixIconPath: 'assets/images/lock.png',
+                        obscureText: !vm.isPasswordVisible.value,
                         suffixIcon: InkWell(
-                          onTap: controller.toggleShowPassword,
+                          onTap: vm.togglePasswordVisibility,
                           child: Icon(
-                            controller.showPassword.value
-                                ? Icons.visibility_off
-                                : Icons.remove_red_eye,
+                            vm.isPasswordVisible.value
+                                ? Icons.remove_red_eye
+                                : Icons.visibility_off,
                           ),
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return translation('password_required');
-                          } else if (value.length < 6) {
-                            return translation('password_min_length');
-                          }
-                          return null;
-                        },
+                        validator: AppValidators.loginPassword,
                       ),
                     ),
                     SizedBox(height: 10.h(context)),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        // Obx(
-                        //   () => Checkbox(
-                        //     value: controller.rememberMe.value,
-                        //     onChanged: controller.toggleRememberMe,
-                        //   ),
-                        // ),
-                        // Text(
-                        //   translation('remember_me'),
-                        //   style: TextStyle(
-                        //     fontFamily: 'Cairo',
-                        //     fontSize: 12.sp(context),
-                        //   ),
-                        // ),
-                        // const Spacer(),
                         AppTextButton(
                           text: translation('forgot_password'),
-                          onPressed: controller.goToForgetPasswordScreen,
-                          underline: false,
+                          onPressed: vm.goToForgetPassword,
                         ),
                         SizedBox(width: 14.w(context)),
                       ],
                     ),
                     SizedBox(height: 30.h(context)),
                     Obx(
-                      () => controller.isLoading
-                          ? CircularProgressIndicator()
+                      () => vm.isLoading
+                          ? const CircularProgressIndicator()
                           : AppButton(
                               text: translation('login_button'),
-                              onPressed: controller.login,
+                              onPressed: vm.login,
                             ),
                     ),
                     SizedBox(height: 40.h(context)),
                     Row(
                       children: [
-                        Expanded(child: Divider(color: AppColors.secondary)),
+                        Expanded(child: Divider(color: colors.divider)),
                         Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: 10.w(context),
@@ -154,11 +101,11 @@ class LoginScreen extends StatelessWidget {
                           child: Text(
                             translation('or_continue_with'),
                             style: AppTextStyle.s13_w400(
-                              color: AppColors.secondary,
+                              color: colors.textSecondary,
                             ),
                           ),
                         ),
-                        Expanded(child: Divider(color: AppColors.secondary)),
+                        Expanded(child: Divider(color: colors.divider)),
                       ],
                     ),
                     SizedBox(height: 40.h(context)),
@@ -167,13 +114,13 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         SocialButton(
                           text: translation('apple_button'),
-                          imagepath: 'assets/images/apple.png',
+                          imagePath: 'assets/images/apple.png',
                         ),
                         SizedBox(width: 18.w(context)),
                         SocialButton(
                           text: translation('google_button'),
-                          imagepath: 'assets/images/google.png',
-                          onTap: controller.loginWithGoogle,
+                          imagePath: 'assets/images/google.png',
+                          onTap: vm.loginWithGoogle,
                         ),
                       ],
                     ),
@@ -183,11 +130,13 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         Text(
                           translation('no_account'),
-                          style: AppTextStyle.s10_w400(color: AppColors.black),
+                          style: AppTextStyle.s10_w400(
+                            color: colors.textPrimary,
+                          ),
                         ),
                         AppTextButton(
                           text: translation('create_account'),
-                          onPressed: controller.goToCreateAccountScreen,
+                          onPressed: vm.goToCreateAccount,
                           underline: true,
                         ),
                       ],

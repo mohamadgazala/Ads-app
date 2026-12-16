@@ -7,6 +7,8 @@ class TRLanguage {
     '500_status_error_message': 'Bir sunucu hatası oluştu',
     '503_status_error_message': 'Hizmet geçici olarak kullanılamıyor',
     'call_unknown_error': 'Bilinmeyen bir hata oluştu',
+    'search_any_think_you_want': 'İstediğin her şeyi ara',
+    'session_expired': 'Oturumunuz sona erdi, lütfen tekrar giriş yapın',
 
     'general_attention': 'Dikkat',
     'general_information': 'Bilgi',
@@ -173,6 +175,9 @@ class TRLanguage {
     //!--- saved -------
     'saved_title': 'Kayıtlı',
 
+    'no_saved_ads': 'Henüz kayıtlı ilan yok',
+    'phone_invalid': 'Geçersiz telefon numarası',
+
     //!--- messages -------
     'messages_title': 'Mesajlar',
     'search_conversation_hint': 'Sohbet ara',
@@ -200,5 +205,6 @@ class TRLanguage {
         'Bu bir hata değil çünkü mühendis hata yapmaz, Flutter sadece sizinle şaka yapmayı sever!',
     'see_joke_button': 'Şakayı Gör',
     'joke_details_title': 'Şaka Detayları',
-  };
+    'resend_the_code': 'Kodu tekrar gönder',
+};
 }

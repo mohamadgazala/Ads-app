@@ -1,11 +1,13 @@
-import 'package:Ads_app/core/Style/app_text_style.dart';
-import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/theme/app_colors.dart';
+import 'package:Ads_app/core/theme/app_text_styles.dart';
+import 'package:Ads_app/core/theme/app_theme_colors.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:Ads_app/data/model/apis/adcardmodel.dart';
-import 'package:Ads_app/features/profile/profile_controller.dart';
-import 'package:Ads_app/shared/widget/app_button.dart';
+import 'package:Ads_app/core/utils/app_formatters.dart';
+import 'package:Ads_app/data/models/apis/ad_card_model.dart';
+import 'package:Ads_app/features/profile/profile_view_model.dart';
+import 'package:Ads_app/shared/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -15,25 +17,21 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? AppColors.white : AppColors.black;
-    final subtitleColor = isDark ? Colors.grey.shade400 : Colors.grey.shade600;
-    final cardColor = isDark ? const Color(0xFF1C2233) : AppColors.white;
+    final colors = context.appColors;
 
-    return GetBuilder<ProfileController>(
-      init: profileController,
-      builder: (controller) => Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+    return GetBuilder<ProfileViewModel>(
+      init: profileViewModel,
+      builder: (vm) => Scaffold(
+        backgroundColor: colors.background,
         body: SafeArea(
           child: Obx(() {
-            if (controller.isProfileLoading && controller.profile.value == null) {
+            if (vm.isProfileLoading && vm.profile.value == null) {
               return const Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
+                child: CircularProgressIndicator(),
               );
             }
 
-            if (controller.profile.value == null &&
-                controller.errorMessage.value != null) {
+            if (vm.profile.value == null && vm.errorMessage.value != null) {
               return Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.w(context)),
@@ -41,15 +39,15 @@ class ProfileScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        controller.errorMessage.value!,
+                        vm.errorMessage.value!,
                         textAlign: TextAlign.center,
-                        style: AppTextStyle.s14_w500(color: textColor),
+                        style: AppTextStyle.s14_w500(color: colors.textPrimary),
                       ),
                       SizedBox(height: 16.h(context)),
                       AppButton(
                         width: 180.w(context),
                         text: translation('retry'),
-                        onPressed: controller.loadAll,
+                        onPressed: vm.loadAll,
                       ),
                     ],
                   ),
@@ -57,13 +55,12 @@ class ProfileScreen extends StatelessWidget {
               );
             }
 
-            final profile = controller.profile.value;
+            final profile = vm.profile.value;
             final user = profile?.user;
-            final memberYear = controller.memberSinceYear();
+            final memberYear = vm.memberSinceYear();
 
             return RefreshIndicator(
-              onRefresh: controller.loadAll,
-              color: AppColors.primary,
+              onRefresh: vm.loadAll,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: EdgeInsets.symmetric(
@@ -72,23 +69,20 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    // ترويسة الشاشة مع زر الإعدادات بالزاوية اليسرى (في RTL)
                     Align(
                       alignment: AlignmentDirectional.topEnd,
                       child: InkWell(
-                        onTap: controller.goToProfileDetails,
+                        onTap: vm.goToProfileDetails,
                         borderRadius: BorderRadius.circular(24.r(context)),
                         child: Container(
                           width: 42.r(context),
                           height: 42.r(context),
                           decoration: BoxDecoration(
-                            color: cardColor,
+                            color: colors.card,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(
-                                  isDark ? 0.25 : 0.06,
-                                ),
+                                color: colors.shadow,
                                 blurRadius: 12,
                                 offset: const Offset(0, 3),
                               ),
@@ -97,12 +91,11 @@ class ProfileScreen extends StatelessWidget {
                           child: Icon(
                             Icons.settings_outlined,
                             size: 22.r(context),
-                            color: textColor,
+                            color: colors.textPrimary,
                           ),
                         ),
                       ),
                     ),
-                    // صورة المستخدم مع إطار وشارة التوثيق
                     Stack(
                       alignment: Alignment.center,
                       children: [
@@ -113,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.primary,
+                              color: context.appColors.accent,
                               width: 2.5,
                             ),
                           ),
@@ -123,9 +116,9 @@ class ProfileScreen extends StatelessWidget {
                                     user!.avatarUrl!,
                                     fit: BoxFit.cover,
                                     errorBuilder: (_, __, ___) =>
-                                        _AvatarFallback(),
+                                        const _AvatarFallback(),
                                   )
-                                : _AvatarFallback(),
+                                : const _AvatarFallback(),
                           ),
                         ),
                         if (user?.isVerified ?? false)
@@ -136,12 +129,10 @@ class ProfileScreen extends StatelessWidget {
                               width: 26.r(context),
                               height: 26.r(context),
                               decoration: BoxDecoration(
-                                color: AppColors.primary,
+                                color: context.appColors.accent,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: Theme.of(
-                                    context,
-                                  ).scaffoldBackgroundColor,
+                                  color: colors.background,
                                   width: 2,
                                 ),
                               ),
@@ -157,17 +148,18 @@ class ProfileScreen extends StatelessWidget {
                     SizedBox(height: 12.h(context)),
                     Text(
                       user?.fullName ?? '',
-                      style: AppTextStyle.s22_w600(color: textColor),
+                      style: AppTextStyle.s22_w600(color: colors.textPrimary),
                     ),
                     if (memberYear.isNotEmpty) ...[
                       SizedBox(height: 4.h(context)),
                       Text(
                         '${translation('member_since')}$memberYear',
-                        style: AppTextStyle.s12_w400(color: subtitleColor),
+                        style: AppTextStyle.s12_w400(
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ],
                     SizedBox(height: 22.h(context)),
-                    // بطاقة الإعلانات النشطة (البطاقة الداكنة العريضة)
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.all(20.r(context)),
@@ -180,7 +172,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.16),
+                            color: Colors.black.withValues(alpha: 0.16),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -222,31 +214,24 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 16.h(context)),
-                    // بطاقتا الإحصائيات: إجمالي المشاهدات والمنتجات المباعة
                     Row(
                       children: [
                         Expanded(
                           child: _StatCard(
-                            cardColor: cardColor,
-                            isDark: isDark,
                             iconWidget: SvgPicture.asset(
                               'assets/images/profile/Overlay.svg',
                               width: 44.r(context),
                               height: 44.r(context),
                             ),
-                            value: ProfileController.formatCompactCount(
+                            value: AppFormatters.compactCount(
                               profile?.totalViews ?? 0,
                             ),
                             label: translation('total_views'),
-                            textColor: textColor,
-                            subtitleColor: subtitleColor,
                           ),
                         ),
                         SizedBox(width: 14.w(context)),
                         Expanded(
                           child: _StatCard(
-                            cardColor: cardColor,
-                            isDark: isDark,
                             iconWidget: Container(
                               width: 44.r(context),
                               height: 44.r(context),
@@ -264,69 +249,62 @@ class ProfileScreen extends StatelessWidget {
                             ),
                             value: '${profile?.soldCount ?? 0}',
                             label: translation('sold_products'),
-                            textColor: textColor,
-                            subtitleColor: subtitleColor,
                           ),
                         ),
                       ],
                     ),
                     SizedBox(height: 24.h(context)),
-                    // عنوان قسم إعلاناتي الحالية + عرض الكل
                     Row(
                       children: [
                         Text(
                           translation('my_current_ads'),
-                          style: AppTextStyle.s18_w600(color: textColor),
+                          style: AppTextStyle.s18_w600(
+                            color: colors.textPrimary,
+                          ),
                         ),
                         const Spacer(),
-                        if (controller.myAds.length > 3)
+                        if (vm.myAds.length > 3)
                           InkWell(
-                            onTap: controller.toggleShowAllAds,
+                            onTap: vm.toggleShowAllAds,
                             child: Text(
-                              controller.showAllAds.value
+                              vm.showAllAds.value
                                   ? translation('show_less')
                                   : translation('view_all'),
                               style: AppTextStyle.s13_w600(
-                                color: isDark
-                                    ? AppColors.text
-                                    : AppColors.primary,
+                                color: colors.accent,
                               ),
                             ),
                           ),
                       ],
                     ),
                     SizedBox(height: 14.h(context)),
-                    if (controller.isMyAdsLoading && controller.myAds.isEmpty)
+                    if (vm.isMyAdsLoading && vm.myAds.isEmpty)
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 24.h(context)),
-                        child: const CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
+                        child: const CircularProgressIndicator(),
                       )
-                    else if (controller.myAds.isEmpty)
+                    else if (vm.myAds.isEmpty)
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 24.h(context)),
                         child: Text(
                           translation('no_ads_yet'),
-                          style: AppTextStyle.s14_w400(color: subtitleColor),
+                          style: AppTextStyle.s14_w400(
+                            color: colors.textSecondary,
+                          ),
                         ),
                       )
                     else
                       ListView.separated(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: controller.displayedAds.length,
+                        itemCount: vm.displayedAds.length,
                         separatorBuilder: (_, __) =>
                             SizedBox(height: 12.h(context)),
                         itemBuilder: (context, index) => _MyAdItemCard(
-                          ad: controller.displayedAds[index],
-                          timeAgo: controller.formatTimeAgo(
-                            controller.displayedAds[index].createdAt,
+                          ad: vm.displayedAds[index],
+                          timeAgo: AppFormatters.timeAgo(
+                            vm.displayedAds[index].createdAt,
                           ),
-                          cardColor: cardColor,
-                          textColor: textColor,
-                          subtitleColor: subtitleColor,
-                          isDark: isDark,
                         ),
                       ),
                     SizedBox(height: 16.h(context)),
@@ -343,33 +321,26 @@ class ProfileScreen extends StatelessWidget {
 
 class _StatCard extends StatelessWidget {
   const _StatCard({
-    required this.cardColor,
-    required this.isDark,
     required this.iconWidget,
     required this.value,
     required this.label,
-    required this.textColor,
-    required this.subtitleColor,
   });
 
-  final Color cardColor;
-  final bool isDark;
   final Widget iconWidget;
   final String value;
   final String label;
-  final Color textColor;
-  final Color subtitleColor;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Container(
       padding: EdgeInsets.all(16.r(context)),
       decoration: BoxDecoration(
-        color: cardColor,
+        color: colors.card,
         borderRadius: BorderRadius.circular(16.r(context)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.25 : 0.05),
+            color: colors.shadow,
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
@@ -380,9 +351,12 @@ class _StatCard extends StatelessWidget {
         children: [
           iconWidget,
           SizedBox(height: 12.h(context)),
-          Text(value, style: AppTextStyle.s20_w600(color: textColor)),
+          Text(value, style: AppTextStyle.s20_w600(color: colors.textPrimary)),
           SizedBox(height: 4.h(context)),
-          Text(label, style: AppTextStyle.s12_w400(color: subtitleColor)),
+          Text(
+            label,
+            style: AppTextStyle.s12_w400(color: colors.textSecondary),
+          ),
         ],
       ),
     );
@@ -390,34 +364,24 @@ class _StatCard extends StatelessWidget {
 }
 
 class _MyAdItemCard extends StatelessWidget {
-  const _MyAdItemCard({
-    required this.ad,
-    required this.timeAgo,
-    required this.cardColor,
-    required this.textColor,
-    required this.subtitleColor,
-    required this.isDark,
-  });
+  const _MyAdItemCard({required this.ad, required this.timeAgo});
 
   final AdCardModel ad;
   final String timeAgo;
-  final Color cardColor;
-  final Color textColor;
-  final Color subtitleColor;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final statusStyle = _resolveStatusBadge(ad.status);
 
     return Container(
       padding: EdgeInsets.all(12.r(context)),
       decoration: BoxDecoration(
-        color: cardColor,
+        color: colors.card,
         borderRadius: BorderRadius.circular(16.r(context)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.25 : 0.05),
+            color: colors.shadow,
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
@@ -434,9 +398,9 @@ class _MyAdItemCard extends StatelessWidget {
                     width: 72.r(context),
                     height: 72.r(context),
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _AdImagePlaceholder(),
+                    errorBuilder: (_, __, ___) => const _AdImagePlaceholder(),
                   )
-                : _AdImagePlaceholder(),
+                : const _AdImagePlaceholder(),
           ),
           SizedBox(width: 12.w(context)),
           Expanded(
@@ -450,13 +414,17 @@ class _MyAdItemCard extends StatelessWidget {
                       child: Text(
                         ad.title ?? '',
                         maxLines: 2,
-                        style: AppTextStyle.s14_w600(color: textColor),
+                        style: AppTextStyle.s14_w600(color: colors.textPrimary),
                       ),
                     ),
                     SizedBox(width: 8.w(context)),
                     Text(
-                      ProfileController.formatPrice(ad.price, ad.currency),
-                      style: AppTextStyle.s14_w800(color: textColor),
+                      AppFormatters.price(
+                        ad.price,
+                        ad.currency,
+                        withSymbol: true,
+                      ),
+                      style: AppTextStyle.s14_w800(color: colors.textPrimary),
                     ),
                   ],
                 ),
@@ -484,12 +452,14 @@ class _MyAdItemCard extends StatelessWidget {
                       Icon(
                         Icons.access_time,
                         size: 13.r(context),
-                        color: subtitleColor,
+                        color: colors.textSecondary,
                       ),
                       SizedBox(width: 4.w(context)),
                       Text(
                         timeAgo,
-                        style: AppTextStyle.s11_w400(color: subtitleColor),
+                        style: AppTextStyle.s11_w400(
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ],
                   ],
@@ -503,33 +473,33 @@ class _MyAdItemCard extends StatelessWidget {
   }
 
   _StatusBadgeStyle _resolveStatusBadge(String? status) {
-    final normalized = (status ?? '').toLowerCase();
-    if (normalized == 'active' || normalized == 'approved') {
-      return _StatusBadgeStyle(
-        label: translation('ad_status_active'),
-        bgColor: const Color(0xFFE6F0FF),
-        textColor: const Color(0xFF2B6CB0),
-      );
+    switch ((status ?? '').toLowerCase()) {
+      case 'active':
+      case 'approved':
+        return _StatusBadgeStyle(
+          label: translation('ad_status_active'),
+          bgColor: const Color(0xFFE6F0FF),
+          textColor: const Color(0xFF2B6CB0),
+        );
+      case 'sold':
+        return _StatusBadgeStyle(
+          label: translation('ad_status_sold'),
+          bgColor: const Color(0xFFE6F9ED),
+          textColor: AppColors.success,
+        );
+      case 'rejected':
+        return _StatusBadgeStyle(
+          label: translation('ad_status_rejected'),
+          bgColor: const Color(0xFFFDE8E8),
+          textColor: AppColors.red,
+        );
+      default:
+        return _StatusBadgeStyle(
+          label: translation('ad_status_pending'),
+          bgColor: const Color(0xFFFFF4DC),
+          textColor: AppColors.warning,
+        );
     }
-    if (normalized == 'sold') {
-      return _StatusBadgeStyle(
-        label: translation('ad_status_sold'),
-        bgColor: const Color(0xFFE6F9ED),
-        textColor: const Color(0xFF1F7A3E),
-      );
-    }
-    if (normalized == 'rejected') {
-      return _StatusBadgeStyle(
-        label: translation('ad_status_rejected'),
-        bgColor: const Color(0xFFFDE8E8),
-        textColor: AppColors.red,
-      );
-    }
-    return _StatusBadgeStyle(
-      label: translation('ad_status_pending'),
-      bgColor: const Color(0xFFFFF4DC),
-      textColor: const Color(0xFFD9822B),
-    );
   }
 }
 
@@ -546,28 +516,27 @@ class _StatusBadgeStyle {
 }
 
 class _AvatarFallback extends StatelessWidget {
+  const _AvatarFallback();
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.primary.withOpacity(0.12),
-      child: Icon(Icons.person, size: 48.r(context), color: AppColors.primary),
+      color: context.appColors.accent.withValues(alpha: 0.12),
+      child: Icon(Icons.person, size: 48.r(context), color: context.appColors.accent),
     );
   }
 }
 
 class _AdImagePlaceholder extends StatelessWidget {
+  const _AdImagePlaceholder();
+
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 72.r(context),
       height: 72.r(context),
-      color: AppColors.secondary.withOpacity(0.4),
+      color: AppColors.secondary.withValues(alpha: 0.4),
       child: Icon(Icons.image_outlined, color: Colors.grey, size: 28.r(context)),
     );
   }
 }
-
-// (قديم)
-// import 'package:get/get.dart';
-// import 'package:flutter/material.dart';
-// ... كان فيها زر تسجيل خروج مؤقت فقط

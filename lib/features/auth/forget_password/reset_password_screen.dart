@@ -1,11 +1,13 @@
-import 'package:Ads_app/core/Style/app_text_style.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
-import 'package:flutter/material.dart';
-import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:get/get.dart';
-import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
-import 'package:Ads_app/shared/widget/widgets.dart';
+import 'package:Ads_app/core/theme/app_text_styles.dart';
+import 'package:Ads_app/core/theme/app_theme_colors.dart';
+import 'package:Ads_app/core/translation/translation_service.dart';
+import 'package:Ads_app/core/validators/app_validators.dart';
+import 'package:Ads_app/features/auth/forget_password/forget_password_view_model.dart';
+import 'package:Ads_app/shared/widgets/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
@@ -13,16 +15,18 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder(
-      init: forgetPasswordController,
-      builder: (controller) => Scaffold(
-        backgroundColor: Colors.white,
+    final colors = context.appColors;
+
+    return GetBuilder<ForgetPasswordViewModel>(
+      init: forgetPasswordViewModel,
+      builder: (vm) => Scaffold(
+        backgroundColor: colors.background,
         body: Padding(
           padding: const EdgeInsets.all(8.0),
           child: SafeArea(
             child: SingleChildScrollView(
               child: Form(
-                key: controller.resestformKey,
+                key: vm.resetFormKey,
                 child: Column(
                   children: [
                     SizedBox(height: 52.h(context)),
@@ -34,47 +38,46 @@ class ResetPasswordScreen extends StatelessWidget {
                     SizedBox(height: 10.h(context)),
                     Text(
                       translation('password_recavery'),
-                      style: AppTextStyle.s16_w700(color: AppColors.black),
+                      style: AppTextStyle.s16_w700(color: colors.textPrimary),
                     ),
                     SizedBox(height: 7.h(context)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
                       children: [
                         Text(
-                          translation(
-                            'We sent a 6-digit verification code to ',
+                          translation('We sent a 6-digit verification code to '),
+                          style: AppTextStyle.s12_w400(
+                            color: colors.textSecondary,
                           ),
-                          style: AppTextStyle.s12_w400(color: AppColors.black),
                         ),
-                        SizedBox(width: 3.w(context)),
                         Text(
-                          controller.emailController.text,
-                          style: AppTextStyle.s12_w700(color: AppColors.black),
+                          vm.emailController.text,
+                          style: AppTextStyle.s12_w700(
+                            color: colors.textPrimary,
+                          ),
                         ),
                       ],
                     ),
                     SizedBox(height: 5.h(context)),
-
                     Text(
                       translation(
                         'enter the code along with your new password.',
                       ),
-                      style: AppTextStyle.s12_w400(color: AppColors.black),
+                      style: AppTextStyle.s12_w400(color: colors.textSecondary),
                     ),
                     SizedBox(height: 30.h(context)),
-
                     Directionality(
                       textDirection: TextDirection.ltr,
                       child: MaterialPinField(
-                        length: controller.codeLength,
-                        pinController: controller.pinController,
+                        length: ForgetPasswordViewModel.codeLength,
+                        pinController: vm.pinController,
                         theme: MaterialPinTheme(
                           shape: MaterialPinShape.outlined,
                           cellSize: Size(45.w(context), 45.h(context)),
                           spacing: 15.w(context),
                           borderRadius: BorderRadius.circular(10.r(context)),
-                          fillColor: AppColors.white,
-                          borderColor: AppColors.secondary,
+                          fillColor: colors.surface,
+                          borderColor: colors.border,
                         ),
                       ),
                     ),
@@ -83,110 +86,97 @@ class ResetPasswordScreen extends StatelessWidget {
                       children: [
                         SizedBox(width: 15.w(context)),
                         Obx(
-                          () => controller.canResend
+                          () => vm.canResend
                               ? Row(
                                   children: [
                                     Text(
                                       translation("Didn't_receive_the_code?"),
                                       style: AppTextStyle.s10_w400(
-                                        color: AppColors.black,
+                                        color: colors.textPrimary,
                                       ),
                                     ),
                                     AppTextButton(
                                       text: translation('resend_code'),
                                       underline: true,
-                                      onPressed: controller.isLoading
+                                      onPressed: vm.isLoading
                                           ? null
-                                          : controller.resendCode,
+                                          : vm.resendCode,
                                     ),
                                   ],
                                 )
                               : Text(
-                                  '${translation('resend_after')} ${(controller.secondsLeft.value ~/ 60).toString().padLeft(2, '0')}:${(controller.secondsLeft.value % 60).toString().padLeft(2, '0')}',
+                                  '${translation('resend_after')} ${(vm.secondsLeft.value ~/ 60).toString().padLeft(2, '0')}:${(vm.secondsLeft.value % 60).toString().padLeft(2, '0')}',
                                   style: AppTextStyle.s12_w500(
-                                    color: AppColors.black,
+                                    color: colors.textPrimary,
                                   ),
                                 ),
                         ),
                       ],
                     ),
                     SizedBox(height: 20.h(context)),
-                    Divider(color: AppColors.secondary),
+                    Divider(color: colors.divider),
                     SizedBox(height: 30.h(context)),
                     Obx(
                       () => AppTextField(
-                        controller: controller.passwordController,
+                        controller: vm.passwordController,
                         hintText: translation('new_password_hint'),
-                        prefixIconpath: 'assets/images/lock.png',
-                        obscureText: !controller.showPassword.value,
+                        prefixIconPath: 'assets/images/lock.png',
+                        obscureText: !vm.isPasswordVisible.value,
                         suffixIcon: InkWell(
-                          onTap: controller.toggleShowPassword,
+                          onTap: vm.togglePasswordVisibility,
                           child: Icon(
-                            controller.showPassword.value
+                            vm.isPasswordVisible.value
                                 ? Icons.remove_red_eye
                                 : Icons.visibility_off,
                           ),
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return translation('password_required');
-                          }
-                          if (!controller.passwordReq.hasMatch(value)) {
-                            return translation('password_requirements');
-                          }
-                          return null;
-                        },
+                        validator: AppValidators.strongPassword,
                       ),
                     ),
                     SizedBox(height: 30.h(context)),
                     Obx(
                       () => AppTextField(
-                        controller: controller.confirmPasswordController,
+                        controller: vm.confirmPasswordController,
                         hintText: translation('confirm_new_password_hint'),
-                        prefixIconpath: 'assets/images/lock.png',
-                        obscureText: !controller.showConfirmPassword.value,
+                        prefixIconPath: 'assets/images/lock.png',
+                        obscureText: !vm.isConfirmPasswordVisible.value,
                         suffixIcon: InkWell(
-                          onTap: controller.toggleShowConfirmPassword,
+                          onTap: vm.toggleConfirmPasswordVisibility,
                           child: Icon(
-                            controller.showConfirmPassword.value
+                            vm.isConfirmPasswordVisible.value
                                 ? Icons.remove_red_eye
                                 : Icons.visibility_off,
                           ),
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return translation('confirm_password_required');
-                          }
-                          if (value != controller.passwordController.text) {
-                            return translation('passwords_not_match');
-                          }
-                          return null;
-                        },
+                        validator: (v) => AppValidators.confirmPassword(
+                          v,
+                          vm.passwordController.text,
+                        ),
                       ),
                     ),
-
                     SizedBox(height: 45.h(context)),
                     Obx(
-                      () => controller.isLoading
-                          ? CircularProgressIndicator()
+                      () => vm.isLoading
+                          ? const CircularProgressIndicator()
                           : AppButton(
                               text: translation('save_passwoerd'),
-                              onPressed: controller.resetPassword,
+                              onPressed: vm.resetPassword,
                             ),
                     ),
-
                     SizedBox(height: 60.h(context)),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           translation('you_remamber_your_password'),
-                          style: AppTextStyle.s10_w400(color: AppColors.black),
+                          style: AppTextStyle.s10_w400(
+                            color: colors.textPrimary,
+                          ),
                         ),
                         SizedBox(width: 5.w(context)),
                         AppTextButton(
                           text: translation('login'),
-                          onPressed: controller.goToLoginScreen,
+                          onPressed: vm.goToLogin,
                           underline: true,
                         ),
                       ],

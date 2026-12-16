@@ -1,10 +1,11 @@
-import 'package:Ads_app/core/Style/app_text_style.dart';
-import 'package:Ads_app/core/colors/app_colors.dart';
 import 'package:Ads_app/core/di/service_locator.dart';
 import 'package:Ads_app/core/extensions/responsive_extension.dart';
+import 'package:Ads_app/core/theme/app_colors.dart';
+import 'package:Ads_app/core/theme/app_text_styles.dart';
+import 'package:Ads_app/core/theme/app_theme_colors.dart';
 import 'package:Ads_app/core/translation/translation_service.dart';
-import 'package:Ads_app/features/profile/notifications_management/notifications_management_controller.dart';
-import 'package:Ads_app/shared/widget/app_button.dart';
+import 'package:Ads_app/features/profile/notifications_management/notifications_management_view_model.dart';
+import 'package:Ads_app/shared/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,14 +14,12 @@ class NotificationsManagementScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? AppColors.white : AppColors.black;
-    final cardColor = isDark ? const Color(0xFF1C2233) : AppColors.white;
+    final colors = context.appColors;
 
-    return GetBuilder<NotificationsManagementController>(
-      init: notificationsManagementController,
-      builder: (controller) => Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+    return GetBuilder<NotificationsManagementViewModel>(
+      init: notificationsManagementViewModel,
+      builder: (vm) => Scaffold(
+        backgroundColor: colors.background,
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 18.w(context)),
@@ -30,18 +29,18 @@ class NotificationsManagementScreen extends StatelessWidget {
                 Row(
                   children: [
                     IconButton(
-                      onPressed: () => Get.back(),
+                      onPressed: vm.goBack,
                       icon: Icon(
                         Icons.arrow_back_ios,
                         size: 20.r(context),
-                        color: textColor,
+                        color: colors.textPrimary,
                       ),
                     ),
                     Expanded(
                       child: Text(
                         translation('customize_notifications'),
                         textAlign: TextAlign.center,
-                        style: AppTextStyle.s18_w600(color: textColor),
+                        style: AppTextStyle.s18_w600(color: colors.textPrimary),
                       ),
                     ),
                     SizedBox(width: 48.w(context)),
@@ -50,32 +49,31 @@ class NotificationsManagementScreen extends StatelessWidget {
                 SizedBox(height: 24.h(context)),
                 Expanded(
                   child: Obx(() {
-                    if (controller.isFetching &&
-                        controller.settings.value == null) {
+                    if (vm.isFetching && vm.settings.value == null) {
                       return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
+                        child: CircularProgressIndicator(),
                       );
                     }
 
-                    final current = controller.settings.value;
+                    final current = vm.settings.value;
                     if (current == null) {
                       return Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              controller.errorMessage.value ??
+                              vm.errorMessage.value ??
                                   translation('something_went_wrong'),
                               textAlign: TextAlign.center,
-                              style: AppTextStyle.s14_w500(color: textColor),
+                              style: AppTextStyle.s14_w500(
+                                color: colors.textPrimary,
+                              ),
                             ),
                             SizedBox(height: 16.h(context)),
                             AppButton(
                               width: 180.w(context),
                               text: translation('retry'),
-                              onPressed: controller.getNotificationSettings,
+                              onPressed: vm.getNotificationSettings,
                             ),
                           ],
                         ),
@@ -83,8 +81,7 @@ class NotificationsManagementScreen extends StatelessWidget {
                     }
 
                     return RefreshIndicator(
-                      onRefresh: controller.getNotificationSettings,
-                      color: AppColors.primary,
+                      onRefresh: vm.getNotificationSettings,
                       child: ListView(
                         children: [
                           _NotificationToggleSection(
@@ -95,12 +92,9 @@ class NotificationsManagementScreen extends StatelessWidget {
                               'notification_messages_desc',
                             ),
                             value: current.messages,
-                            onChanged: controller.isUpdating.value
+                            onChanged: vm.isUpdating.value
                                 ? null
-                                : controller.toggleMessages,
-                            textColor: textColor,
-                            cardColor: cardColor,
-                            isDark: isDark,
+                                : vm.toggleMessages,
                           ),
                           SizedBox(height: 20.h(context)),
                           _NotificationToggleSection(
@@ -111,12 +105,9 @@ class NotificationsManagementScreen extends StatelessWidget {
                               'notification_ad_status_desc',
                             ),
                             value: current.adStatus,
-                            onChanged: controller.isUpdating.value
+                            onChanged: vm.isUpdating.value
                                 ? null
-                                : controller.toggleAdStatus,
-                            textColor: textColor,
-                            cardColor: cardColor,
-                            isDark: isDark,
+                                : vm.toggleAdStatus,
                           ),
                           SizedBox(height: 20.h(context)),
                           _NotificationToggleSection(
@@ -127,12 +118,9 @@ class NotificationsManagementScreen extends StatelessWidget {
                               'notification_marketing_desc',
                             ),
                             value: current.marketing,
-                            onChanged: controller.isUpdating.value
+                            onChanged: vm.isUpdating.value
                                 ? null
-                                : controller.toggleMarketing,
-                            textColor: textColor,
-                            cardColor: cardColor,
-                            isDark: isDark,
+                                : vm.toggleMarketing,
                           ),
                         ],
                       ),
@@ -154,21 +142,16 @@ class _NotificationToggleSection extends StatelessWidget {
     required this.description,
     required this.value,
     required this.onChanged,
-    required this.textColor,
-    required this.cardColor,
-    required this.isDark,
   });
 
   final String sectionTitle;
   final String description;
   final bool value;
   final ValueChanged<bool>? onChanged;
-  final Color textColor;
-  final Color cardColor;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -176,7 +159,7 @@ class _NotificationToggleSection extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 4.w(context)),
           child: Text(
             sectionTitle,
-            style: AppTextStyle.s16_w600(color: textColor),
+            style: AppTextStyle.s16_w600(color: colors.textPrimary),
           ),
         ),
         SizedBox(height: 10.h(context)),
@@ -187,11 +170,11 @@ class _NotificationToggleSection extends StatelessWidget {
             vertical: 12.h(context),
           ),
           decoration: BoxDecoration(
-            color: cardColor,
+            color: colors.card,
             borderRadius: BorderRadius.circular(14.r(context)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.25 : 0.06),
+                color: colors.shadow,
                 blurRadius: 14,
                 offset: const Offset(0, 4),
               ),
@@ -203,16 +186,11 @@ class _NotificationToggleSection extends StatelessWidget {
                 child: Text(
                   description,
                   maxLines: 2,
-                  style: AppTextStyle.s14_w400(color: textColor),
+                  style: AppTextStyle.s14_w400(color: colors.textPrimary),
                 ),
               ),
               SizedBox(width: 12.w(context)),
-              Switch(
-                value: value,
-                onChanged: onChanged,
-                activeColor: AppColors.white,
-                activeTrackColor: AppColors.primary,
-              ),
+              Switch(value: value, onChanged: onChanged),
             ],
           ),
         ),
